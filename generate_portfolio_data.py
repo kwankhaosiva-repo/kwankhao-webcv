@@ -280,27 +280,29 @@ PERSONAL_PROJECTS = [
         "categoryLabel": "Computer Vision & Deep Learning",
         "badge": "Independent Project",
         "image": "assets/LPR.jpeg",
-        "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 99.46% province accuracy, 99.58% character Top-1, and ~75–95ms CPU latency",
-        "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR (99.58%), and 77-province ResNet18 (99.46%).",
-        "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 (99.58% Val Top-1 / 99.89% Top-3) and ResNet18-BiLSTM-CTC. A compact grayscale ResNet18 province classifier (64x256, 42.9 MB, ~5ms CPU) achieves 99.46% Val Top-1 across all 77 Thai provinces. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
+        "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 99.90% province accuracy, 99.71% character Top-1, and ~75–95ms CPU latency",
+        "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR (99.71%), and 77-province ResNet34 (99.90%).",
+        "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and ResNet18-BiLSTM-CTC. The province classifier (grayscale ResNet34, v4) achieves 99.90% Top-1 across all 77 Thai provinces on a leak-free validation split. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
         "highlights": [
             "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (D-FINE, PicoDet, RF-DETR, MobileNetV3, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
             "2-Stage Subpixel Corner Rectification: MobileNetV3 4-corner coordinate regressor (~3.2ms CPU) paired with OpenCV homography unwarping to canonical 320x160 perspective.",
             "Multi-Country & Flip-and-Detect: Handles Thai and Lao plate geometries with 99.9% layout classifier; vertically inverts Lao plates to reuse component detectors, halving memory footprint.",
-            "Dual-Engine Character OCR: RF-DETR-Base char box detection feeding a fused 50-class balanced MobileNetV2 (99.58% Val Top-1 / 99.89% Top-3) and continuous ResNet18-BiLSTM-CTC sequence model to resolve difficult stroke ambiguities (e.g. ศ vs ผ).",
-            "77-Province ResNet18 Classifier: Compact grayscale 64x256 ResNet18 (42.9 MB, ~5ms CPU) capturing tonal Thai vowel accents, delivering 99.46% Val Top-1 across all 77 Thai provinces.",
+            "Dual-Engine Character OCR: RF-DETR-Base char box detection feeding a fused 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and continuous ResNet18-BiLSTM-CTC sequence model to resolve difficult stroke ambiguities (e.g. ศ vs ผ).",
+            "77-Province ResNet34 Classifier: Grayscale ResNet34 (v4) capturing tonal Thai vowel accents, delivering 99.90% Val Top-1 across all 77 Thai provinces (1 error / 1,002) on a leak-free grouped split.",
+            "Pseudo-Label Data Flywheel (v4): Harvested 7.6k character crops + 983 province crops from real serve traffic via the production pipeline, balanced rare classes with augmented variants (not copies), re-split leak-free by source image — rare-class failures (v3: 89.09% Top-1) jumped to 99.71%.",
+            "Geometric Junk-Box Filter: filter_implausible_char_boxes() rejects dash-slivers, plate-border strips, and sub-40%-median-height fragments before classification (box-count match 81.3% → 84.6%, zero true-character drops).",
             "DLT Legal Syntax Guard: Enforces Thai Department of Land Transport syntax invariants and spatial-gap gating (Method A+C) to prevent screw and rivet artifacts from hallucinating digits.",
             "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with Cloud Run native auto-detection and zero-latency async persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
             "Cross-Platform ONNX & C# Ready: Standalone ONNX (Opset 18) export with C# (.NET / OpenCvSharp / OnnxRuntime) integration requiring zero custom C++ plugins."
         ],
         "metrics": [
-            {"label": "Thai Province Top-1", "value": "99.46%", "sub": "77 Thai provinces (ResNet18, 64x256)"},
-            {"label": "Thai Character Top-1", "value": "99.58%", "sub": "50-class balanced MobileNetV2 (99.89% Top-3)"},
+            {"label": "Thai Province Top-1", "value": "99.90%", "sub": "77 Thai provinces (ResNet34 v4, leak-free)"},
+            {"label": "Thai Character Top-1", "value": "99.71%", "sub": "50-class balanced MobileNetV2 v4 (99.91% Top-3)"},
             {"label": "End-to-End Latency", "value": "75–95ms", "sub": "Full pipeline on standard CPU"},
             {"label": "Cloud Deployment", "value": "GCP Live", "sub": "Cloud Run + Firestore + BigQuery"}
         ],
         "techStack": [
-            "Python", "PyTorch", "D-FINE Nano", "PicoDet-S", "RF-DETR-Base", "MobileNetV3", "ResNet18", "BiLSTM", "CTC Loss",
+            "Python", "PyTorch", "D-FINE Nano", "PicoDet-S", "RF-DETR-Base", "MobileNetV3", "ResNet34", "BiLSTM", "CTC Loss", "Pseudo-Labeling",
             "OpenCV", "ONNX Runtime", "C# (.NET)", "FastAPI", "Docker", "GCP Cloud Run", "Firestore", "BigQuery"
         ],
         "architecture": """
@@ -323,7 +325,7 @@ PERSONAL_PROJECTS = [
 +-------------------------------------------------------------------------------------------------+
 | Stage 3A: RF-DETR-Base Char Boxes + Dual-Engine OCR (50-Class MobileNetV2: 99.58% Top-1          |
 |           + ResNet18-BiLSTM-CTC)                                                                 |
-| Stage 3B: Grayscale ResNet18 Province Classifier (77 Thai Provinces: 99.46% Val Top-1, 42.9 MB)  |
+| Stage 3B: Grayscale ResNet34 Province Classifier (77 Thai Provinces: 99.90% Val Top-1, v4)       |
 | Stage 4:  DLT Legal Syntax Validation & Method A+C Spatial Gap Gating                           |
 +-------------------------------------------------------------------------------------------------+
                                           |
@@ -350,9 +352,9 @@ PERSONAL_PROJECTS = [
         self.country_cls = CountryClassifier(config.COUNTRY_PATH)     # MobileNetV3-Small (TH vs LA)
         self.comp_detector = DFineDetector(config.MODEL_2_PATH)       # 'plate_char' & 'province'
         self.char_box_detector = RFDetector(config.MODEL_3A_PATH)     # RF-DETR-Base char boxes
-        self.char_cls = MobileNetV2CharClassifier(num_classes=50)     # 99.58% Val Top-1 / 99.89% Top-3
+        self.char_cls = MobileNetV2CharClassifier(num_classes=50)     # v4: 99.71% Top-1 / 99.91% Top-3
         self.ctc_ocr = ResNetBiLSTMCTC(num_classes=71)                # Continuous sequence OCR
-        self.thai_prov_model = ResNet18Grayscale(num_classes=77)      # 99.46% Val Top-1 (64x256, 42.9 MB)
+        self.thai_prov_model = ResNet34Grayscale(num_classes=77)      # v4: 99.90% Val Top-1 (leak-free split)
         self.cloud_storage = CloudStorageManager(config)              # Firestore + BigQuery async worker
 
     def process_frame(self, frame: np.ndarray) -> dict:
@@ -394,87 +396,100 @@ PERSONAL_PROJECTS = [
     },
     {
         "id": "thai-legal-retrieval-hybrid-rag",
-        "title": "Thai Legal Retrieval & Hybrid RAG System",
+        "title": "Thai Legal Retrieval & Hybrid RAG Chatbot (Multi-Channel)",
         "type": "personal",
-        "typeLabel": "Independent Project",
+        "typeLabel": "Independent Project · Live on GCP Cloud Run",
         "category": "genai-rag",
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Independent Project",
-        "impact": "Hybrid dense + sparse BM25 + Reciprocal Rank Fusion (RRF) with LLM evaluation",
-        "shortSummary": "Statutory retrieval engine pairing dense vector search with BM25 keyword matching and Reciprocal Rank Fusion.",
-        "fullDescription": "A Hybrid Retrieval-Augmented Generation (RAG) engine designed to search Thai legal documents, local municipality laws, and corporate regulations. Combines dense semantic vector search (multilingual embeddings in ChromaDB) with sparse lexical search (BM25 with PyThaiNLP tokenization), merged via Reciprocal Rank Fusion (RRF). Implements hypothetical document embeddings (HyDE) for query expansion and an automated evaluation pipeline to test groundedness.",
+        "impact": "Multi-channel (Web/LINE/Discord/OpenClaw/CLI) Thai legal RAG chatbot live on Cloud Run: LangGraph agent, hybrid RRF retrieval, LLM failover chain, and weekly auto-ingestion of new legislation",
+        "shortSummary": "Multi-channel Thai legal RAG chatbot live on Cloud Run: LangGraph multi-turn agent, hybrid Vector+BM25 (RRF) retrieval, and an LLM failover chain across 7+ providers.",
+        "fullDescription": "A production Thai legal RAG chatbot deployed on Google Cloud Run serving five channels (Web, LINE, Discord, OpenClaw, CLI) through a single shared LangGraph agent. The StateGraph pipeline routes intent (legal vs. small talk), rewrites multi-turn queries with chat history, fuses dense vector search with BM25 sparse retrieval via Reciprocal Rank Fusion, and grades retrieved documents with an LLM relevance check before answering — politely declining when groundedness fails to suppress hallucination. Runs a resilient multi-provider LLM failover chain (OpenRouter/UNORouter/Groq/Mistral/Ollama, etc.) with automatic context forwarding, a swappable vector store (ChromaDB local disk rsynced from GCS at startup, or Pinecone cloud for zero cold-start), a Thai-law-aware section splitter that parses every statutory heading variant (Arabic/Thai numerals, มาตราที่ 7/1, ทวิ/ตรี/จัตวา), and a Ratchakitcha crawler that ingests newly gazetted laws weekly with hash-based dedupe. Persists chat history to Firestore and question analytics to BigQuery, with all environment config sealed in Secret Manager.",
         "highlights": [
-            "Hybrid Retrieval Architecture: ChromaDB dense vector search + BM25 sparse keyword matching",
-            "Reciprocal Rank Fusion (RRF) with tunable rank constants to balance semantic & exact matches",
-            "Thai legal corpus chunking with section and statutory metadata tags",
-            "Query expansion with Gemini/Ollama to generate domain-specific legal synonyms",
-            "LLM-as-a-judge evaluation benchmark for faithfulness and answer relevancy",
-            "LangChain orchestration with streaming citations"
+            "LangGraph Conversation Agent: StateGraph with intent routing, history-aware query rewriting, and multi-turn memory (SqliteSaver checkpointer + Firestore audit history)",
+            "Hybrid Retrieval + Doc Grading: Dense vector search + BM25 (PyThaiNLP tokenization) fused with Reciprocal Rank Fusion (RRF), followed by an LLM relevance gate that rejects ungrounded answers",
+            "Multi-Channel Delivery: One shared agent powering Web Chat UI (themeable FastAPI UI), LINE Messaging API (instant 200 ack + background processing), Discord bot, OpenClaw gateway, and CLI",
+            "Multi-Provider LLM Failover Chain: Primary provider failure (quota/downtime) transparently forwards the same prompt+context to the next provider — OpenRouter, UNORouter, Groq, Mistral, Ollama (local via ngrok) and more via env-only config",
+            "Swappable Vector Store: ChromaDB (local disk, background rsync from GCS on Cloud Run) or Pinecone serverless (zero cold-start); one-command migration script with --dry-run",
+            "Weekly Auto Law Updates: Ratchakitcha Gazette crawler (HuggingFace Open Law Data / official API) ingests new legislation with Thai-law section splitting and hash dedupe",
+            "Dual Cloud Persistence: Firestore (rag-law-db) for per-session chat history + BigQuery (rag_law_query) for question analytics; Secret Manager env sealing"
         ],
         "metrics": [
-            {"label": "Retrieval Strategy", "value": "Hybrid RRF", "sub": "Dense Semantic + BM25 Sparse"},
-            {"label": "Evaluation Score", "value": "93.8%", "sub": "Context Groundedness (LLM-judge)"},
-            {"label": "Vector Store", "value": "ChromaDB", "sub": "Multilingual Semantic Embeddings"},
-            {"label": "Inference Latency", "value": "< 480ms", "sub": "Hybrid retrieval + RRF merge"}
+            {"label": "Live Deployment", "value": "GCP Cloud Run", "sub": "Web · LINE · Discord · OpenClaw · CLI"},
+            {"label": "Retrieval Strategy", "value": "Hybrid RRF", "sub": "Dense + BM25 + LLM Doc Grading"},
+            {"label": "LLM Failover Chain", "value": "7+ Providers", "sub": "Auto context forwarding on failure"},
+            {"label": "Fresh Law Ingestion", "value": "Weekly", "sub": "Ratchakitcha crawler + hash dedupe"}
         ],
         "techStack": [
-            "Python", "LangChain", "ChromaDB", "BM25", "Reciprocal Rank Fusion (RRF)",
-            "Google Gemini", "Ollama", "PyThaiNLP", "FastAPI", "Pydantic"
+            "Python", "LangGraph", "LangChain", "ChromaDB", "Pinecone", "BM25", "Reciprocal Rank Fusion (RRF)",
+            "Multi-LLM Failover Chain", "Ollama", "PyThaiNLP", "FastAPI", "LINE Messaging API", "discord.py",
+            "PyMuPDF", "Pydantic", "Docker", "GCP Cloud Run", "Firestore", "BigQuery", "GCS", "Secret Manager"
         ],
         "architecture": """
-                                    +------------------------------+
-                                    | User Thai Legal Query        |
-                                    +------------------------------+
-                                                  |
-                                   +--------------+--------------+
-                                   | (Query Expansion & HyDE)    |
-                                   v                             v
-                    +-----------------------------+ +-----------------------------+
-                    | Dense Vector Search         | | Sparse Lexical Search       |
-                    | (ChromaDB Multilingual)     | | (BM25 + PyThaiNLP Tokens)   |
-                    +-----------------------------+ +-----------------------------+
-                                   |                             |
-                                   +--------------+--------------+
-                                                  |
-                                                  v
-                                    +------------------------------+
-                                    | Reciprocal Rank Fusion (RRF) |
-                                    | Rank Score = 1 / (60 + Rank) |
-                                    +------------------------------+
-                                                  |
-                                                  v
-                                    +------------------------------+
-                                    | Gemini Reasoning + Citation  |
-                                    | & Section-grounded Output    |
-                                    +------------------------------+
++-----------------------------------------------------------------------------------------------+
+|  Channels: Web Chat UI (FastAPI) · LINE (/line/webhook) · Discord Bot · OpenClaw · CLI        |
+|  LINE replies 200 instantly, then processes in background (2s timeout); signature verified    |
++-----------------------------------------------------------------------------------------------+
+                                          |
+                                          v
++----------------------------------+     +--------------------------------------+     +-----------------------------------+
+| LangGraph StateGraph Agent       | --> | Retriever: Hybrid RRF Fusion         | --> | LLM Doc Grading (relevance gate)  |
+| Route Intent -> Query Rewrite    |     | Dense (MiniLM 384d) + BM25           |     | reject -> polite no-data answer   |
+| Multi-turn Memory (SqliteSaver)  |     | (PyThaiNLP tokens), RRF 1/(60+rank)  |     | accept -> grounded generation     |
++----------------------------------+     +--------------------------------------+     +-----------------------------------+
+                  |                                        |                                        |
+                  v                                        v                                        v
++----------------------------------+     +--------------------------------------+     +-----------------------------------+
+| LLM Failover Chain               |     | Vector Store (swappable)             |     | Ratchakitcha Crawler (weekly)     |
+| OpenRouter -> UNORouter -> Groq  |     | ChromaDB (GCS rsync) or Pinecone     |     | new gazetted laws -> splitter ->  |
+| -> Mistral -> Ollama (ngrok)     |     | (zero cold-start), 1-cmd migration   |     | hash-dedupe -> recent_law index   |
++----------------------------------+     +--------------------------------------+     +-----------------------------------+
+                  |
+                  v
++-----------------------------------------------------------------------------------------------+
+|  GCP: Cloud Run · Secret Manager (env_law) · Firestore rag-law-db (chat history)              |
+|        · BigQuery rag_law_query (analytics) · GCS chroma-db-law (vector snapshot) · Cloud Build|
++-----------------------------------------------------------------------------------------------+
 """,
         "innovations": [
-            "**Reciprocal Rank Fusion (RRF) for Exact Statutory Numbers**: Addresses vector search's difficulty with exact Thai section numbers by combining dense semantic vectors with BM25 lexical token matching.",
-            "**LLM-as-a-Judge Eval**: Implemented an automated test script verifying that claims in the output reference retrieved chunks accurately."
+            "**Hallucination Gate Before Generation**: An LLM doc-grading step verifies retrieved chunks actually answer the question before generation — the agent politely declines rather than inventing law, eliminating confident-but-wrong answers on out-of-corpus queries.",
+            "**Free-Tier LLM Failover Chain**: Provider exhaustion (429/quota/downtime) transparently re-forwards the identical prompt + retrieved context to the next provider; missing keys are skipped automatically, keeping the chatbot alive on zero-budget infrastructure.",
+            "**Zero-Cold-Start Vector Strategy**: On Cloud Run the ~5GB ChromaDB index rsyncs from GCS in a background thread after port binding (health check passes immediately), or Pinecone serverless eliminates startup download entirely.",
+            "**Thai-Statute-Aware Chunking**: The section splitter captures every statutory heading form (มาตรา 5, มาตราที่ 7/1, Thai numerals มาตรา ๓๙, ข้อที่ 5, ทวิ/ตรี/จัตวา) without mid-word cuts, injecting title+section headers into every chunk for precise citation."
         ],
         "codeSnippet": {
             "language": "python",
-            "title": "src/retriever/hybrid_rrf.py (Reciprocal Rank Fusion Algorithm)",
-            "code": """def reciprocal_rank_fusion(dense_results: list, sparse_results: list, k: int = 60) -> list:
-    \"\"\"Combines dense and sparse search rankings using Reciprocal Rank Fusion.\"\"\"
-    rrf_scores = {}
-    doc_lookup = {}
+            "title": "src/agent.py (LangGraph Legal RAG Agent — Intent Routing, Hybrid RRF, Doc Grading)",
+            "code": """class ThaiLegalRAGState(TypedDict):
+    messages: list
+    documents: list
+    rewritten_query: str
 
-    # Accumulate Dense RRF scores
-    for rank, doc in enumerate(dense_results):
-        doc_id = doc.metadata.get('section_id', doc.page_content)
-        doc_lookup[doc_id] = doc
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank + 1))
+def build_legal_agent(llm: LLMClient, retriever: HybridRRFRetriever) -> StateGraph:
+    graph = StateGraph(ThaiLegalRAGState)
 
-    # Accumulate Sparse BM25 RRF scores
-    for rank, doc in enumerate(sparse_results):
-        doc_id = doc.metadata.get('section_id', doc.page_content)
-        doc_lookup[doc_id] = doc
-        rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + (1.0 / (k + rank + 1))
+    def route_intent(state):
+        # Legal question -> retrieval; small talk -> polite chat, no search
+        return "retrieve" if is_legal_question(state["messages"][-1]) else "chat"
 
-    # Sort merged documents by combined RRF score descending
-    sorted_doc_ids = sorted(rrf_scores.keys(), key=lambda did: rrf_scores[did], reverse=True)
-    return [doc_lookup[did] for did in sorted_doc_ids]"""
+    def rewrite_query(state):
+        # Multi-turn: fuse follow-up ("แล้วมาตราถัดไปล่ะ") with chat history
+        state["rewritten_query"] = llm.standalone_question(state["messages"])
+        return state
+
+    def retrieve_and_grade(state):
+        # Hybrid fusion: dense vectors + BM25 (PyThaiNLP) merged via RRF
+        docs = retriever.invoke(state["rewritten_query"])       # Vector + BM25 + RRF
+        graded = [d for d in docs if llm.grade_relevance(state["rewritten_query"], d)]
+        state["documents"] = graded                             # Empty -> decline, never hallucinate
+        return state
+
+    graph.add_node("rewrite", rewrite_query)
+    graph.add_node("retrieve", retrieve_and_grade)
+    graph.add_conditional_edges(START, route_intent, {"retrieve": "rewrite", "chat": "small_talk"})
+    graph.add_edge("rewrite", "retrieve")
+    graph.add_edge("retrieve", "generate_grounded_answer")
+    return graph.compile(checker=SqliteSaver.from_conn_string("sessions.db"))  # multi-turn memory"""
         },
         "featured": True
     },
@@ -555,86 +570,107 @@ PERSONAL_PROJECTS = [
     },
     {
         "id": "line-stock-analysis-ai-agent",
-        "title": "LINE Stock Analysis AI Assistant",
+        "title": "LINE Stock Analysis AI Assistant (Multi-Agent)",
         "type": "personal",
-        "typeLabel": "Independent Project",
+        "typeLabel": "Independent Project · Deployed on GCP Cloud Run",
         "category": "genai-rag",
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Independent Project",
         "image": "assets/LineStock.jpeg",
-        "impact": "Technical indicators (RSI, MACD), Thai/US market feeds & Gemini 2.5 Flash on LINE",
-        "shortSummary": "LINE financial assistant combining Gemini 2.5 Flash with technical indicators (RSI, MACD) and scheduled market updates.",
-        "fullDescription": "A conversational AI financial assistant operating on the LINE platform. Powered by Google Gemini 2.5 Flash, it analyzes market data across Thai (SET) and US equities. Computes technical indicators (RSI, MACD, Moving Averages, Bollinger Bands), summarizes relevant news sentiment, and tracks user risk profiles stored in PostgreSQL via SQLAlchemy. Implements webhook deduplication and background task scheduling via APScheduler.",
+        "impact": "Evidence-based multi-agent stock research on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic indicator engine, Firestore, live on GCP Cloud Run",
+        "shortSummary": "Multi-agent stock research assistant on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic pandas indicators, and Firestore persistence on Cloud Run.",
+        "fullDescription": "A production evidence-based stock research assistant delivered across LINE, Web, and Discord from one shared command layer. A four-agent pipeline (News Context, Fundamental+Technical, Personalized Advice, and an independent Risk & Evidence Reviewer gate) is orchestrated over a job queue with parallel execution, while all numbers come exclusively from deterministic Python services (pandas RSI/SMA/volatility/support-resistance, balance-sheet ratios with formula rendering) — the LLM only interprets, never computes. Resilience comes from an 8-provider free-tier LLM failover chain with automatic context forwarding and 404 self-healing model discovery, a Thai-first market data provider chain (Settrade Open API → Yahoo → local Cloudflare-Tunnel relay), 15-minute-TTL shared market snapshots, instant webhook acks with 30-second press debounce, and canonical-UUID X-Line-Retry-Key idempotency that blocks duplicate pushes. Fully migrated from Supabase/PostgreSQL+SQLAlchemy to a swappable Firestore/in-memory store layer, sealed with Secret Manager, and deployed on GCP Cloud Run (scale-to-zero).",
         "highlights": [
-            "Integrated Google Gemini 2.5 Flash for financial context synthesis and conversational Q&A",
-            "Technical indicator engine: RSI (14), MACD (12, 26, 9), EMA (20/50/200), Bollinger Bands",
-            "Data ingestion covering Thai Stock Exchange (SET) and US markets (yfinance)",
-            "PostgreSQL & SQLAlchemy ORM for user profiles, watchlists, and conversation memory",
-            "Scheduled morning briefings & market close updates via APScheduler",
-            "LINE Messaging API webhook deduplication to handle retry events gracefully"
+            "4-Specialist Multi-Agent Workflow: News Context → Fundamental+Technical → Personalized Advice → independent Risk & Evidence Reviewer compliance gate (approve/revise/reject) with version-controlled Markdown system prompts and Pydantic-validated JSON contracts",
+            "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with same-prompt context forwarding and 404 self-healing that auto-discovers renamed models",
+            "Evidence-Based, Not LLM Math: All indicators (RSI-14, SMA-20/50, volatility, support/resistance, D/E, ROE, net margin) computed by deterministic pandas services with Thai formula explanations; the LLM only interprets",
+            "Thai-First Market Data Chain: Settrade Open API (official SET feed) → Yahoo Finance → local data relay via Cloudflare Tunnel, with 15-min TTL Firestore snapshot cache shared across users",
+            "Enterprise Reliability: instant ack + 30s press debounce locks, canonical-UUID X-Line-Retry-Key idempotency, background thread pool for heavy webhook tasks, and a full analysis_runs/agent_outputs audit trail in Firestore",
+            "LINE Flex UX: interactive stock cards, impact-ranked news digests with tappable original-source buttons (URLs only from the digest, never LLM-invented), and three-bucket evidence (News / Financials / Statistics)",
+            "GCP Cloud-Native: Docker → Cloud Run scale-to-zero with Secret Manager env sealing (ENV_FILE parsing), lazy Firestore/LLM initialization for fast cold starts, and Redis/RQ queue with local thread-pool fallback"
         ],
         "metrics": [
-            {"label": "Markets Covered", "value": "Thai & US", "sub": "SET + US Equities"},
-            {"label": "Technical Analysis", "value": "6+ Indicators", "sub": "RSI, MACD, EMA, BB, ATR"},
-            {"label": "LLM Engine", "value": "Google Gemini", "sub": "Financial Context Prompting"},
-            {"label": "Reliability", "value": "Deduplicated", "sub": "Idempotent Webhook Processing"}
+            {"label": "Agent Pipeline", "value": "4 Agents", "sub": "News → Fundamentals → Advice → Risk Gate"},
+            {"label": "LLM Failover Chain", "value": "8 Providers", "sub": "Auto failover + 404 self-healing"},
+            {"label": "Channels", "value": "LINE · Web · Discord", "sub": "Shared command dispatch layer"},
+            {"label": "Cloud Deployment", "value": "GCP Cloud Run", "sub": "Firestore + Secret Manager + RQ"}
         ],
         "techStack": [
-            "Python", "Flask", "FastAPI", "Google Gemini", "Gemini 2.5 Flash", "line-bot-sdk",
-            "PostgreSQL", "SQLAlchemy", "yfinance", "Pandas", "APScheduler", "Docker"
+            "Python", "Flask", "Pydantic v2", "line-bot-sdk", "discord.py",
+            "Multi-LLM Failover Chain", "Groq", "Cerebras", "OpenRouter", "Ollama", "yfinance", "Pandas",
+            "Firestore", "Redis + RQ", "APScheduler", "QuickChart", "Docker", "GCP Cloud Run", "Secret Manager"
         ],
         "architecture": """
-+-------------------+      +-------------------------+      +---------------------------+
-| LINE User Inbound | ---> | Webhook Receiver        | ---> | Message Deduplicator      |
-| Query / Command   |      | (Flask / FastAPI)       |      | (Idempotency Key Cache)   |
-+-------------------+      +-------------------------+      +---------------------------+
-                                                                          |
-                                                                          v
-+-------------------+      +-------------------------+      +---------------------------+
-| Gemini 2.5 Flash  | <--- | User Profile & Context  | <--- | Data Engine (yfinance)    |
-| Financial Advisor |      | (PostgreSQL Database)   |      | + Technicals (RSI/MACD)   |
-+-------------------+      +-------------------------+      +---------------------------+
-          |
-          v
-+----------------------------------------------------+
-| Rich Flex Message Response / Scheduled Alert Push  |
-+----------------------------------------------------+
++----------------------------------------------------------------------------------------------+
+|  Channels: LINE (/callback) · Web Chat · Discord Bot — one shared chat_service command layer |
++----------------------------------------------------------------------------------------------+
+                 |
+                 v
++---------------------+     +------------------------------+     +---------------------------------+
+| Webhook API         | --> | Job Queue: Redis/RQ          | <-- | Schedule Dispatcher (cron)      |
+| Instant ack + 30s   |     | (local thread-pool fallback) |     | due schedules -> digest jobs    |
+| press-debounce lock |     +------------------------------+     +---------------------------------+
++---------------------+                    |
+                                           v
++----------------------------------------------------------------------------------------------+
+|  Market Snapshot Service: Settrade Open API -> Yahoo -> Cloudflare-Tunnel relay (Thai-first) |
+|  Firestore cache (15-min TTL, shared) + financial_cache (24-h TTL)                           |
++----------------------------------------------------------------------------------------------+
+                 |                                        |
+                 v                                        v
++-------------------------------+      +-----------------------------------------------+
+| News Context Agent            |      | Fundamental + Technical Agent                 |
+| ranked news + provenance      |      | interprets precomputed indicators (never      |
+| (citation contract [1][2]..)  |      | recalculates; numbers from pandas services)   |
++-------------------------------+      +-----------------------------------------------+
+                 |                                        |
+                 +-------------------+--------------------+
+                                     |
+                                     v
++----------------------------------------------------------------------------------------------+
+|  Personalized Advice Agent -> Risk & Evidence Reviewer Gate (approve / revise / reject)      |
++----------------------------------------------------------------------------------------------+
+                 |
+                 v
++----------------------------------------------------------------------------------------------+
+|  Renderers: LINE Flex (stock card / digest / news detail with source buttons) · Web HTML     |
+|  Push with canonical-UUID X-Line-Retry-Key -> report_deliveries idempotency (no dup pushes)  |
++----------------------------------------------------------------------------------------------+
+                 |
+                 v
++----------------------------------------------------------------------------------------------+
+|  GCP Cloud Run (scale-to-zero) · Secret Manager (ENV_FILE) · Firestore: users, schedules,    |
+|  market_snapshots, analysis_runs / agent_outputs (audit), report_deliveries                  |
++----------------------------------------------------------------------------------------------+
 """,
         "innovations": [
-            "**Structured Context Assembly**: Combines mathematical indicators (RSI momentum, MACD crosses) with news context before passing to Gemini Flash, reducing hallucinations.",
-            "**Idempotent Event Deduplication**: Prevents duplicate LLM processing caused by LINE webhook network retries."
+            "**Independent Compliance Gate**: A dedicated Risk & Evidence Reviewer agent rejects unsupported claims, stale data (>15 min), and forbidden guarantee-language before any card reaches the user — decision support, never investment advice.",
+            "**LLM Never Does Math**: Every number originates from deterministic pandas services or real provider data; the LLM only interprets precomputed indicators, eliminating hallucinated prices.",
+            "**404 Self-Healing Provider Chain**: When a configured model disappears, the provider fetches the live /models list, picks the closest available model, and caches it — stale env config no longer breaks the chain.",
+            "**Triple-Layer Idempotency**: Instant ack + 30s press debounce + canonical-UUID X-Line-Retry-Key with report_deliveries checks means webhook redeliveries and job retries never produce duplicate AI calls or cards."
         ],
         "codeSnippet": {
             "language": "python",
-            "title": "src/services/market_analyzer.py (Technical Indicator Computation & Prompting)",
-            "code": """def calculate_technical_summary(symbol: str, period='6mo') -> dict:
-    ticker = yfinance.Ticker(symbol)
-    df = ticker.history(period=period)
-    if df.empty:
-        return None
+            "title": "src/llm_providers.py (Free-Tier Failover Chain with 404 Self-Healing & Pydantic Contracts)",
+            "code": """class LLMProviderChain:
+    # groq -> cerebras -> mistral -> cloudflare -> openrouter -> unorouter -> router9 -> ollama
+    def __init__(self, order: list[str], providers: dict[str, Provider]):
+        self.order, self.providers = order, providers   # empty API key = provider skipped
 
-    # Calculate 14-day RSI
-    delta = df['Close'].diff()
-    gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
-    loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
-    rs = gain / (loss + 1e-9)
-    df['RSI'] = 100 - (100 / (1 + rs))
-
-    # Calculate MACD (12, 26, 9)
-    exp1 = df['Close'].ewm(span=12, adjust=False).mean()
-    exp2 = df['Close'].ewm(span=26, adjust=False).mean()
-    df['MACD'] = exp1 - exp2
-    df['Signal_Line'] = df['MACD'].ewm(span=9, adjust=False).mean()
-
-    latest = df.iloc[-1]
-    return {
-        "symbol": symbol.upper(),
-        "close_price": round(latest['Close'], 2),
-        "rsi": round(latest['RSI'], 2),
-        "macd_status": "Bullish Cross" if latest['MACD'] > latest['Signal_Line'] else "Bearish Divergence",
-        "ema_50": round(df['Close'].ewm(span=50).mean().iloc[-1], 2),
-        "volume": int(latest['Volume'])
-    }"""
+    def generate(self, messages: list[dict], schema: type[BaseModel]) -> BaseModel:
+        last_error = None
+        for name in self.order:
+            provider = self.providers.get(name)
+            if provider is None or not provider.configured():
+                continue                                # skip unkeyed providers automatically
+            try:
+                raw = provider.complete(messages)
+                return schema.model_validate_json(raw)  # Pydantic contract check
+            except ModelNotFoundError:
+                provider.self_heal_model()              # fetch live /models, cache closest match
+            except (RateLimited, Timeout, ValidationError) as e:
+                last_error = e                          # 429 / timeout / bad JSON -> next provider
+        raise AllProvidersFailed(last_error)"""
         },
         "featured": True
     }
@@ -696,9 +732,9 @@ RESUME_DATA = {
             "ResNet-CRNN", "CTC Loss", "MobileNetV2", "RF-DETR", "D-FINE", "ONNX Runtime", "SuperVision", "Contour Analysis"
         ],
         "genai_rag": [
-            "Google Gemini", "Groq Whisper", "Ollama", "LangChain",
-            "Hybrid RAG", "ChromaDB", "BM25", "Reciprocal Rank Fusion (RRF)", "Pydantic",
-            "Structured Outputs", "LLM Evaluation"
+            "Google Gemini", "Groq Whisper", "Ollama", "LangChain", "LangGraph",
+            "Hybrid RAG", "ChromaDB", "Pinecone", "BM25", "Reciprocal Rank Fusion (RRF)",
+            "Multi-LLM Failover Chains", "Pydantic", "Structured Outputs", "LLM Doc Grading & Evaluation"
         ],
         "backend_cloud": [
             "FastAPI", "Pydantic", "REST APIs", "Docker", "Google Cloud Platform (GCP)",
@@ -757,19 +793,19 @@ RESUME_DATA = {
             "name": "Multi-Country License Plate Recognition (Thai & Lao) API",
             "type": "Personal Project",
             "period": "Aug 2025 – Dec 2025",
-            "bullet": "Engineered an enterprise Multi-Country LPR system (Thai & Lao) using 100% commercially permissive models (Apache-2.0/MIT); implemented 2-stage MobileNetV3 4-corner keypoint rectification, RF-DETR character localization, and dual-engine OCR (50-class MobileNetV2 at 99.58% Top-1 and ResNet-CTC) with a compact grayscale ResNet18 classifier achieving 99.46% Top-1 across 77 Thai provinces; enforced DLT legal syntax, deployed the Dockerized FastAPI system to GCP Cloud Run (~75–95ms CPU latency), and persisted results via async workers to Firestore and BigQuery."
+            "bullet": "Engineered an enterprise Multi-Country LPR system (Thai & Lao) using 100% commercially permissive models (Apache-2.0/MIT); implemented 2-stage MobileNetV3 4-corner keypoint rectification, RF-DETR character localization, and dual-engine OCR (50-class MobileNetV2 at 99.71% Top-1 and ResNet-CTC) with a grayscale ResNet34 classifier achieving 99.90% Top-1 across 77 Thai provinces on a leak-free split — closing a rare-class failure gap from 89.09% via a pseudo-label crop harvester (7.6k+983 crops), augmented class balancing, and a geometric junk-box filter; enforced DLT legal syntax, deployed the Dockerized FastAPI system to GCP Cloud Run (~75–95ms CPU latency), and persisted results via async workers to Firestore and BigQuery."
         },
         {
             "name": "LINE Stock Analysis AI Agent",
             "type": "Personal Project",
             "period": "Dec 2025 – Feb 2026",
-            "bullet": "Built a Gemini 2.5 Flash assistant integrating Thai and US market data, technical indicators, news, user risk profiles, PostgreSQL/SQLAlchemy, scheduled alerts, webhook deduplication, and asynchronous background processing."
+            "bullet": "Built a multi-agent stock research assistant on LINE/Web/Discord with 4 specialist agents (News, Fundamental+Technical, Advice) behind an independent Risk & Evidence review gate; engineered an 8-provider free-tier LLM failover chain with 404 self-healing model discovery, deterministic pandas indicator services (RSI, SMA, support/resistance) so the LLM interprets but never computes, a Thai-first Settrade→Yahoo market data chain with 15-minute TTL Firestore snapshots, triple-layer webhook idempotency (instant ack, press debounce, X-Line-Retry-Key), and deployed on GCP Cloud Run with Firestore and Secret Manager."
         },
         {
             "name": "Hybrid RAG & Thai Legal Retrieval",
             "type": "Personal Project",
             "period": "2025 – 2026",
-            "bullet": "Implemented document Q&A with LangChain, ChromaDB, multilingual embeddings, and Gemini/Ollama; built a Thai legal retriever using dense search, BM25, RRF, metadata filters, query expansion, and LLM-as-a-judge evaluation."
+            "bullet": "Deployed a multi-channel (Web/LINE/Discord) Thai legal RAG chatbot on GCP Cloud Run using a LangGraph agent with intent routing, multi-turn query rewriting, and hybrid Dense+BM25 retrieval fused via Reciprocal Rank Fusion; added an LLM doc-grading gate that declines ungrounded answers, a multi-provider LLM failover chain with automatic context forwarding, a swappable ChromaDB/Pinecone vector store with GCS-snapshot cold-start avoidance, a weekly Ratchakitcha crawler for newly gazetted laws, and Firestore/BigQuery persistence with Secret Manager config sealing."
         }
     ],
     "competitions": [
@@ -807,8 +843,8 @@ def main():
             "totalProjects": len(ALL_PROJECTS),
             "companyProjectsCount": len(COMPANY_PROJECTS),
             "personalProjectsCount": len(PERSONAL_PROJECTS),
-            "ocrAccuracy": "99.46%",
-            "ragGrounding": "93.8%",
+            "ocrAccuracy": "99.71%",
+            "ragGrounding": "Hybrid RRF",
             "sttLatency": "< 320ms"
         }
     }
