@@ -19,3 +19,4 @@ Thumbs.db
 
 .freebuff/
 *.pdf
+!assets/*.pdf

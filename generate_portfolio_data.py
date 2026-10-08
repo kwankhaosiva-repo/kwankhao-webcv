@@ -16,11 +16,8 @@ DOCS_DIR = os.path.join(BASE_DIR, "Kwankhao's Docs")
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
-# Copy PDF resume to assets if exists
-pdf_src = os.path.join(DOCS_DIR, "RESUME_Kwankhao_Sivasomboon.pdf")
-pdf_dst = os.path.join(ASSETS_DIR, "RESUME_Kwankhao_Sivasomboon.pdf")
-if os.path.exists(pdf_src):
-    shutil.copyfile(pdf_src, pdf_dst)
+# (PDF resume is now managed manually: assets/Kwankhao_Sivasomboon_Resume.pdf — the new design version)
+# Do not auto-copy the old detailed PDF over it.
 
 # ==============================================================================
 # 1. COMPANY WORK & INDUSTRY SYSTEMS (Priority 1: Production Experience)
@@ -280,11 +277,12 @@ PERSONAL_PROJECTS = [
         "categoryLabel": "Computer Vision & Deep Learning",
         "badge": "Independent Project",
         "image": "assets/LPR.jpeg",
-        "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 99.90% province accuracy, 99.71% character Top-1, and ~75–95ms CPU latency",
-        "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR (99.71%), and 77-province ResNet34 (99.90%).",
-        "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and ResNet18-BiLSTM-CTC. The province classifier (grayscale ResNet34, v4) achieves 99.90% Top-1 across all 77 Thai provinces on a leak-free validation split. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
+        "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 92.47% province accuracy & 81.80% character recall on 1,872 unseen real vehicle plates, ~75–95ms CPU latency",
+        "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR, and end-to-end accuracy measured on 1,872 unseen real plates.",
+        "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Measured end-to-end on 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — honest, production-representative numbers. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
         "highlights": [
             "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (D-FINE, PicoDet, RF-DETR, MobileNetV3, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
+            "End-to-End Honest Evaluation: On 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — measured through the exact serve path, not component-level validation splits.",
             "2-Stage Subpixel Corner Rectification: MobileNetV3 4-corner coordinate regressor (~3.2ms CPU) paired with OpenCV homography unwarping to canonical 320x160 perspective.",
             "Multi-Country & Flip-and-Detect: Handles Thai and Lao plate geometries with 99.9% layout classifier; vertically inverts Lao plates to reuse component detectors, halving memory footprint.",
             "Dual-Engine Character OCR: RF-DETR-Base char box detection feeding a fused 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and continuous ResNet18-BiLSTM-CTC sequence model to resolve difficult stroke ambiguities (e.g. ศ vs ผ).",
@@ -296,8 +294,8 @@ PERSONAL_PROJECTS = [
             "Cross-Platform ONNX & C# Ready: Standalone ONNX (Opset 18) export with C# (.NET / OpenCvSharp / OnnxRuntime) integration requiring zero custom C++ plugins."
         ],
         "metrics": [
-            {"label": "Thai Province Top-1", "value": "99.90%", "sub": "77 Thai provinces (ResNet34 v4, leak-free)"},
-            {"label": "Thai Character Top-1", "value": "99.71%", "sub": "50-class balanced MobileNetV2 v4 (99.91% Top-3)"},
+            {"label": "Province Accuracy (E2E)", "value": "92.47%", "sub": "1,872 unseen real vehicle plates"},
+            {"label": "Character Recall (E2E)", "value": "81.80%", "sub": "1,872 unseen real vehicle plates"},
             {"label": "End-to-End Latency", "value": "75–95ms", "sub": "Full pipeline on standard CPU"},
             {"label": "Cloud Deployment", "value": "GCP Live", "sub": "Cloud Run + Firestore + BigQuery"}
         ],
@@ -714,35 +712,31 @@ STARTUP_LEARNINGS = [
 
 RESUME_DATA = {
     "name": "Kwankhao Sivasomboon",
-    "title": "Junior AI Engineer",
-    "headline": "Junior AI Engineer · Computer Vision · GenAI/RAG · Backend & Cloud",
-    "photo": "assets/profile_photo.jpg",
+    "title": "AI Engineer",
+    "headline": "AI Engineer · Computer Vision · GenAI/RAG · Backend & Cloud",
+    "photo": "assets/profile_photo.png",
     "contact": {
         "email": "Kwankhaosiva@gmail.com",
         "phone": "(+66) 95-959-6921",
         "linkedin": "https://linkedin.com/in/kwankhao-sivasomboon",
-        "github": "https://github.com/Kwankhao-Sivasomboon",
+        "github": "https://github.com/kwankhaosiva-repo",
+        "website": "https://kwankhaosiva-repo.github.io/Kwankhao_WebCVPort",
         "location": "Bangkok, Thailand"
     },
-    "summary": "Junior AI Engineer with 6 months of hands-on startup experience building practical AI systems across Computer Vision, GenAI/RAG, and backend microservices. Experienced in deploying model pipelines with Python, FastAPI, PyTorch, Docker, and GCP.",
+    "summary": "AI Engineer with hands-on experience building and deploying production AI systems across computer vision, GenAI/RAG, and AI backend services. Experienced with Python, PyTorch, FastAPI, Docker, and GCP, including deploying AI applications to production environments with real-time inference and cloud-based services.",
     "skills": {
-        "programming": ["Python", "SQL", "PostgreSQL", "MySQL", "Pandas", "NumPy", "MATLAB", "JavaScript", "HTML/CSS"],
+        "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB"],
         "computer_vision": [
-            "PyTorch", "YOLOv11", "YOLO11-Pose", "OpenCV", "OpenVINO (FP16)", "InsightFace", "ArcFace",
-            "ResNet-CRNN", "CTC Loss", "MobileNetV2", "RF-DETR", "D-FINE", "ONNX Runtime", "SuperVision", "Contour Analysis"
+            "PyTorch", "scikit-learn", "OpenCV", "YOLO", "OpenVINO", "CTC", "Computer Vision"
         ],
         "genai_rag": [
-            "Google Gemini", "Groq Whisper", "Ollama", "LangChain", "LangGraph",
-            "Hybrid RAG", "ChromaDB", "Pinecone", "BM25", "Reciprocal Rank Fusion (RRF)",
-            "Multi-LLM Failover Chains", "Pydantic", "Structured Outputs", "LLM Doc Grading & Evaluation"
+            "LLMs", "RAG", "LangChain/LangGraph", "Embeddings", "BM25", "RRF"
         ],
         "backend_cloud": [
-            "FastAPI", "Pydantic", "REST APIs", "Docker", "Google Cloud Platform (GCP)",
-            "Cloud Run", "Cloud Build", "Artifact Registry", "Firestore", "BigQuery", "Secret Manager",
-            "SSE (Server-Sent Events)", "Git / GitHub Actions", "Linux / Bash"
+            "FastAPI", "REST APIs", "Docker", "GCP (Cloud Run, Firestore, Secret Manager)", "Git"
         ],
         "data_automation": [
-            "Playwright", "Requests", "SSHTunnel", "PyTest", "Postman Collections", "Web Scraping"
+            "Playwright", "PyTest", "Postman Collections", "Web Scraping"
         ],
         "geospatial_3d": [
             "Satellite Remote Sensing (NDVI / EVI)", "Drone Aerial Imagery", "LiDAR Analysis",
@@ -751,17 +745,15 @@ RESUME_DATA = {
     },
     "experience": [
         {
-            "role": "AI Engineer (Junior)",
+            "role": "AI Engineer",
             "company": "Yourhome Platform",
-            "period": "Mar 2026 – Aug 2026 (6 mos)",
+            "period": "Mar 2026 – Aug 2026",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Developed **StaffLenz AI**, an edge computer vision platform for workplace analytics using multi-camera RTSP, YOLOv11-Pose, InsightFace ArcFace, and OpenVINO FP16 inference.",
-                "Stabilized worker identity recognition using cosine similarity thresholding, head-pose angle filtering, and polygon desk zone containment logic.",
-                "Streamed live workplace telemetries and alert triggers to management dashboards using Server-Sent Events (SSE) and LINE Notify webhooks.",
-                "Built an asynchronous Thai speech-to-search pipeline using Groq Whisper STT (<350ms) and Gemini structured output extraction with Pydantic validation.",
-                "Engineered an automated test framework with Playwright and SSH-tunneled MySQL verification to catch backend regressions before production release.",
-                "Containerized and prepared microservices for GCP deployment using Docker, Cloud Build, and Cloud Run."
+                "Developed **StaffLenz AI**, an edge-first workplace analytics system using multi-camera RTSP streams, YOLOv11-Pose, InsightFace/ArcFace, OpenVINO FP16 inference, and desk-zone logic.",
+                "Improved worker identity stability with face embeddings, head-pose filtering, identity caching, and multi-angle enrollment; connected recognition with activity-state logic.",
+                "Built AI-assisted Thai speech/text-to-search and backend QA workflows using LLMs, Pydantic, Playwright, and Python.",
+                "Configured Docker-based CI/CD with Google Cloud Build, Artifact Registry, and Cloud Run."
             ]
         },
         {
@@ -770,8 +762,7 @@ RESUME_DATA = {
             "period": "May 2024 – Jul 2024",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Designed a computer vision pipeline with CNN classification and OpenCV tracking to detect structural cracks on drone pipe inspection footage.",
-                "Trained Random Forest and Gradient Boosting regression models to forecast agricultural crop yields from Sentinel-2 multispectral satellite data (NDVI/EVI)."
+                "Applied YOLO and OpenCV to drone imagery for structural crack detection and developed Random Forest and Gradient Boosting models in MATLAB for crop-yield prediction from geospatial data."
             ]
         }
     ],
@@ -782,31 +773,33 @@ RESUME_DATA = {
             "period": "2021 – 2025",
             "coursework": [
                 "Artificial Intelligence for Engineers",
-                "Geospatial Data Science and Analysis",
-                "Photogrammetry & Remote Sensing",
-                "Computer Programming & Algorithms"
+                "Geospatial Data Science and Analysis"
             ]
         }
     ],
     "projects": [
         {
-            "name": "Multi-Country License Plate Recognition (Thai & Lao) API",
+            "name": "Thai & Lao License Plate Recognition API",
             "type": "Personal Project",
-            "period": "Aug 2025 – Dec 2025",
-            "bullet": "Engineered an enterprise Multi-Country LPR system (Thai & Lao) using 100% commercially permissive models (Apache-2.0/MIT); implemented 2-stage MobileNetV3 4-corner keypoint rectification, RF-DETR character localization, and dual-engine OCR (50-class MobileNetV2 at 99.71% Top-1 and ResNet-CTC) with a grayscale ResNet34 classifier achieving 99.90% Top-1 across 77 Thai provinces on a leak-free split — closing a rare-class failure gap from 89.09% via a pseudo-label crop harvester (7.6k+983 crops), augmented class balancing, and a geometric junk-box filter; enforced DLT legal syntax, deployed the Dockerized FastAPI system to GCP Cloud Run (~75–95ms CPU latency), and persisted results via async workers to Firestore and BigQuery."
+            "period": "Sep 2025 – Sep 2026",
+            "bullet": "Designed a multi-stage Thai/Lao LPR pipeline where plate detection, component detection, character detection, character classification, province recognition, and OCR fallback work sequentially to produce the final plate result. Evaluated multiple models to balance recognition accuracy and CPU inference speed; the current stack uses PicoDet-S, D-FINE Small, MobileNetV2, ResNet18, and CTC OCR fallback. Improved robustness for dark, blurred, and angled plates using 4-point perspective rectification, with character bounding boxes as the primary recognition path and OCR recovering missed characters. On an evaluation set of 1,872 real vehicle plates, achieved 81.80% character recall and 92.47% Thai province accuracy; optimized the full pipeline for CPU deployment on GCP Cloud Run."
         },
         {
             "name": "LINE Stock Analysis AI Agent",
             "type": "Personal Project",
-            "period": "Dec 2025 – Feb 2026",
-            "bullet": "Built a multi-agent stock research assistant on LINE/Web/Discord with 4 specialist agents (News, Fundamental+Technical, Advice) behind an independent Risk & Evidence review gate; engineered an 8-provider free-tier LLM failover chain with 404 self-healing model discovery, deterministic pandas indicator services (RSI, SMA, support/resistance) so the LLM interprets but never computes, a Thai-first Settrade→Yahoo market data chain with 15-minute TTL Firestore snapshots, triple-layer webhook idempotency (instant ack, press debounce, X-Line-Retry-Key), and deployed on GCP Cloud Run with Firestore and Secret Manager."
+            "period": "Dec 2025 – Sep 2026",
+            "bullet": "Built an AI stock research assistant combining financial data, technical statistics, and company news to classify signals as Positive, Negative, or Watch. Connected cloud LLM providers through API keys managed with GCP Secret Manager and implemented structured outputs and fallback handling. Deployed the application on GCP Cloud Run with Firestore for data storage."
         },
         {
-            "name": "Hybrid RAG & Thai Legal Retrieval",
+            "name": "Thai Legal RAG Chatbot",
             "type": "Personal Project",
-            "period": "2025 – 2026",
-            "bullet": "Deployed a multi-channel (Web/LINE/Discord) Thai legal RAG chatbot on GCP Cloud Run using a LangGraph agent with intent routing, multi-turn query rewriting, and hybrid Dense+BM25 retrieval fused via Reciprocal Rank Fusion; added an LLM doc-grading gate that declines ungrounded answers, a multi-provider LLM failover chain with automatic context forwarding, a swappable ChromaDB/Pinecone vector store with GCS-snapshot cold-start avoidance, a weekly Ratchakitcha crawler for newly gazetted laws, and Firestore/BigQuery persistence with Secret Manager config sealing."
+            "period": "Mar 2026 – Sep 2026",
+            "bullet": "Built a Thai legal RAG chatbot on GCP Cloud Run using dense retrieval, BM25, LangGraph workflows, and response validation. Implemented Pinecone-based vector retrieval, LLM fallback handling, and a swappable retrieval architecture to support legal-article-level retrieval."
         }
+    ],
+    "additional": [
+        "TOEIC: 580",
+        "Freelance Musician: Performed in a band for paid events; developed teamwork and presentation skills."
     ],
     "competitions": [
         {
@@ -843,7 +836,7 @@ def main():
             "totalProjects": len(ALL_PROJECTS),
             "companyProjectsCount": len(COMPANY_PROJECTS),
             "personalProjectsCount": len(PERSONAL_PROJECTS),
-            "ocrAccuracy": "99.71%",
+            "ocrAccuracy": "81.80%",
             "ragGrounding": "Hybrid RRF",
             "sttLatency": "< 320ms"
         }

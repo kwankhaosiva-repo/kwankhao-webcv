@@ -887,7 +887,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span><i class="fa-solid fa-phone"></i> ${r.contact.phone}</span>
             <span><i class="fa-solid fa-envelope"></i> ${r.contact.email}</span>
             <span><i class="fa-brands fa-linkedin"></i> linkedin.com/in/kwankhao-sivasomboon</span>
-            <span><i class="fa-brands fa-github"></i> github.com/Kwankhao-Sivasomboon</span>
+            <span><i class="fa-brands fa-github"></i> github.com/${(r.contact.github || '').replace('https://github.com/', '')}</span>
           </div>
         </div>
 
@@ -947,6 +947,17 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             `).join('')}
           </div>
+        </div>
+        ` : ''}
+
+        ${(r.additional && r.additional.length > 0) ? `
+        <div>
+          <h3 style="font-size: 1.1rem; border-bottom: 2px solid var(--border-color); padding-bottom: 6px; margin-bottom: 12px; color: var(--accent-cyan);">
+            ADDITIONAL
+          </h3>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
+            ${r.additional.map(item => `<li>${item}</li>`).join('')}
+          </ul>
         </div>
         ` : ''}
 
