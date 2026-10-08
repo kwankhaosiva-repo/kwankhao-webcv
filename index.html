@@ -3,63 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kwankhao Sivasomboon | Junior AI Engineer Portfolio</title>
-  <meta name="description" content="Junior AI Engineer with 6 months startup experience in Computer Vision, GenAI / RAG, Multi-Agent Systems, and Backend Cloud Engineering. Graduate of Chulalongkorn University (B.Eng. Survey Engineering).">
+  <title>Kwankhao Sivasomboon — AI &amp; Software Engineering Portfolio</title>
+  <meta name="description" content="Junior AI Engineer with startup experience in Computer Vision, Hybrid RAG, Multi-Agent Systems, and Backend Cloud Engineering. Graduate of Chulalongkorn University (B.Eng.).">
   <meta name="author" content="Kwankhao Sivasomboon">
   <meta name="keywords" content="Junior AI Engineer, Computer Vision, YOLOv11, OpenVINO, GenAI, RAG, Gemini, LangChain, FastAPI, Docker, GCP, Kwankhao Sivasomboon, Chulalongkorn University">
-  
+
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kwankhao Sivasomboon | Junior AI Engineer Portfolio">
-  <meta property="og:description" content="Computer Vision, GenAI / RAG, Multi-Agent Systems, Edge AI & Cloud Engineering Portfolio.">
+  <meta property="og:title" content="Kwankhao Sivasomboon — AI &amp; Software Engineering Portfolio">
+  <meta property="og:description" content="Computer Vision, Hybrid RAG, Multi-Agent Systems, Edge AI &amp; Cloud Engineering.">
   <meta property="og:image" content="assets/profile_photo.png">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
+
   <!-- Styles -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Background Animated Canvas -->
-  <canvas id="neural-canvas"></canvas>
-
-  <!-- Sticky Glass Navigation Header -->
+  <!-- Top Command Bar -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#" class="brand-logo" aria-label="Kwankhao Home">
+      <a href="#about" class="brand-logo" aria-label="Kwankhao Sivasomboon Home">
         <span class="brand-badge">KS</span>
         <div class="brand-text">
-          <span class="brand-name">Kwankhao S.</span>
-          <span class="brand-role"><span class="pulse-dot"></span> Junior AI Engineer</span>
+          <span class="brand-name">Kwankhao Sivasomboon</span>
+          <span class="brand-role">AI &amp; Software Engineering</span>
         </div>
       </a>
 
-      <nav class="nav-links" id="nav-links">
-        <a href="#about" class="nav-item">About</a>
-        <a href="#skills" class="nav-item">Skills Matrix</a>
-        <a href="#learnings" class="nav-item">Startup Experience</a>
-        <a href="#projects" class="nav-item">Projects <span class="nav-badge" id="project-count-badge">15</span></a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-item">Overview</a>
+        <a href="#projects" class="nav-item">
+          <span>Projects</span>
+          <span class="nav-badge" id="project-count-badge">14</span>
+        </a>
         <a href="#experience" class="nav-item">Experience</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#learnings" class="nav-item">Engineering Habits</a>
         <a href="#education" class="nav-item">Education</a>
         <a href="#contact" class="nav-item">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Toggle Theme">
-          <i class="fa-solid fa-moon theme-icon-dark"></i>
-          <i class="fa-solid fa-sun theme-icon-light"></i>
+        <button type="button" class="btn-tool" id="nav-resume-btn" onclick="document.getElementById('open-resume-modal-btn')?.click()">
+          <span class="indicator-dot emerald"></span>
+          <span>Resume</span>
         </button>
-        <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-sm btn-primary download-cv-btn" id="nav-download-cv">
-          <i class="fa-solid fa-file-arrow-down"></i> <span>Download CV</span>
+
+        <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn-tool" id="nav-download-cv">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>PDF</span>
         </a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open mobile menu">
+
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Switch Theme">
+          <svg class="theme-icon-light" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-dark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">Light</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -70,133 +95,135 @@
   <div class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-drawer-header">
       <span class="brand-name">Navigation</span>
-      <button class="close-drawer-btn" id="close-drawer-btn"><i class="fa-solid fa-xmark"></i></button>
+      <button class="close-drawer-btn" id="close-drawer-btn" aria-label="Close navigation menu"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="mobile-drawer-links">
-      <a href="#about" class="mobile-nav-link"><i class="fa-solid fa-user"></i> About</a>
-      <a href="#skills" class="mobile-nav-link"><i class="fa-solid fa-microchip"></i> Skills Matrix</a>
-      <a href="#learnings" class="mobile-nav-link"><i class="fa-solid fa-lightbulb"></i> Startup Experience</a>
-      <a href="#projects" class="mobile-nav-link"><i class="fa-solid fa-diagram-project"></i> Projects</a>
-      <a href="#experience" class="mobile-nav-link"><i class="fa-solid fa-briefcase"></i> Experience</a>
-      <a href="#education" class="mobile-nav-link"><i class="fa-solid fa-graduation-cap"></i> Education</a>
-      <a href="#contact" class="mobile-nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
-      <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download class="mobile-nav-link highlight-link"><i class="fa-solid fa-file-pdf"></i> Download Resume PDF</a>
+      <a href="#about" class="mobile-nav-link">Overview</a>
+      <a href="#projects" class="mobile-nav-link">Projects &amp; Systems</a>
+      <a href="#experience" class="mobile-nav-link">Work Experience</a>
+      <a href="#skills" class="mobile-nav-link">Technical Skills</a>
+      <a href="#learnings" class="mobile-nav-link">Engineering Habits</a>
+      <a href="#education" class="mobile-nav-link">Education</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download class="mobile-nav-link highlight-link">Download Resume PDF</a>
     </div>
   </div>
 
   <main>
-    <!-- HERO SECTION WITH PROFILE PHOTO -->
+    <!-- EXECUTIVE DOSSIER HERO SECTION -->
     <section class="hero-section" id="about">
       <div class="hero-container">
         <div class="hero-main-layout">
-          <!-- Left Hero Intro -->
+          <!-- Left Dossier Content -->
           <div class="hero-content">
-            <div class="hero-badge animate-fade-in">
-              <span class="badge-icon"><i class="fa-solid fa-code"></i></span>
-              <span>Junior AI Engineer · 6 Months Startup Experience</span>
+            <div class="hero-badge">
+              <span class="indicator-dot emerald"></span>
+              <span>Junior AI Engineer · 6 Months Startup Experience · Chulalongkorn University (B.Eng.)</span>
             </div>
 
-            <h1 class="hero-title animate-fade-up">
-              Hi, I'm <span class="gradient-text">Kwankhao Sivasomboon</span><br>
-              Building Practical AI Systems from Edge to Cloud
+            <h1 class="hero-title">
+              Kwankhao Sivasomboon
             </h1>
-
-            <p class="hero-subtitle animate-fade-up delay-1">
-              Junior AI Engineer with 6 months of startup experience building practical AI systems — from real-time Edge Computer Vision and Hybrid RAG pipelines to cloud microservices on GCP.
+            <p class="hero-lead">
+              Building production computer vision, hybrid RAG pipelines, and cloud microservices from edge to GCP.
             </p>
 
-            <!-- Contact Quick Badges -->
-            <div class="hero-contact-row animate-fade-up delay-2">
+            <p class="hero-subtitle">
+              Junior AI Engineer with 6 months of startup experience shipping real-time edge inference (YOLOv11-Pose, OpenVINO FP16), multi-agent financial and Thai legal RAG architectures, and containerized FastAPI backends.
+            </p>
+
+            <!-- Contact Metadata Strip -->
+            <div class="hero-contact-row">
               <a href="mailto:Kwankhaosiva@gmail.com" class="contact-pill" title="Send Email">
-                <i class="fa-solid fa-envelope"></i> Kwankhaosiva@gmail.com
+                <i class="fa-regular fa-envelope"></i>
+                <span>Kwankhaosiva@gmail.com</span>
               </a>
               <a href="tel:+66959596921" class="contact-pill" title="Call">
-                <i class="fa-solid fa-phone"></i> (+66) 95-959-6921
+                <i class="fa-solid fa-phone"></i>
+                <span>(+66) 95-959-6921</span>
               </a>
               <a href="https://linkedin.com/in/kwankhao-sivasomboon" target="_blank" rel="noopener noreferrer" class="contact-pill" title="LinkedIn Profile">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>linkedin.com/in/kwankhao-sivasomboon</span>
               </a>
               <a href="https://github.com/kwankhaosiva-repo" target="_blank" rel="noopener noreferrer" class="contact-pill" title="GitHub Profile">
-                <i class="fa-brands fa-github"></i> GitHub
+                <i class="fa-brands fa-github"></i>
+                <span>github.com/kwankhaosiva-repo</span>
               </a>
               <span class="contact-pill location-pill">
-                <i class="fa-solid fa-location-dot"></i> Bangkok, Thailand
+                <span>Bangkok, Thailand</span>
               </span>
             </div>
 
-            <!-- Hero Action CTAs -->
-            <div class="hero-cta-group animate-fade-up delay-3">
-              <a href="#projects" class="btn btn-lg btn-primary">
-                <i class="fa-solid fa-rocket"></i> Explore Projects
+            <!-- Action Bar -->
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
               </a>
-              <button class="btn btn-lg btn-secondary" id="open-resume-modal-btn">
-                <i class="fa-solid fa-file-lines"></i> View Resume
+              <button type="button" class="btn btn-secondary" id="open-resume-modal-btn">
+                <span>View Resume</span>
               </button>
-              <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-lg btn-glass">
-                <i class="fa-solid fa-download"></i> PDF
+              <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-secondary">
+                <span>Download PDF</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Profile Photo Card -->
-          <div class="hero-avatar-card animate-fade-in" data-tilt>
-            <div class="hero-avatar-glow"></div>
+          <!-- Right Profile Portrait Card -->
+          <div class="hero-avatar-card">
             <div class="avatar-image-frame">
-              <img src="assets/profile_photo.png" alt="Kwankhao Sivasomboon - AI Engineer" class="avatar-image" loading="eager">
+              <img src="assets/profile_photo.png" alt="Kwankhao Sivasomboon" class="avatar-image" loading="eager">
             </div>
             <div class="avatar-info">
-              <h3 class="avatar-name">Kwankhao S.</h3>
-              <div class="avatar-education"><i class="fa-solid fa-graduation-cap"></i> Chulalongkorn University (B.Eng)</div>
+              <div class="avatar-name">Kwankhao Sivasomboon</div>
+              <div class="avatar-education">B.Eng. Survey Engineering · Chulalongkorn</div>
               <div class="avatar-status-pill">
-                <span class="pulse-dot"></span> Open for Opportunities
+                <span class="indicator-dot emerald"></span>
+                <span>Open for Opportunities</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Hero KPI Metrics Grid -->
-        <div class="hero-stats-grid animate-fade-up delay-3">
-          <div class="stat-card" data-tilt>
-            <div class="stat-icon-wrap cv-icon"><i class="fa-solid fa-cubes"></i></div>
-            <div class="stat-number"><span class="counter" data-target="15">0</span>+</div>
-            <div class="stat-label">Projects & Modules Built</div>
-            <div class="stat-sub">Production Experience + Independent Research</div>
+        <!-- Telemetry / Key Engineering Metrics Strip -->
+        <div class="hero-stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Systems &amp; Modules</div>
+            <div class="stat-number"><span class="counter" data-target="14">14</span></div>
+            <div class="stat-sub">11 industry modules · 3 open-source repos</div>
           </div>
 
-          <div class="stat-card" data-tilt>
-            <div class="stat-icon-wrap rag-icon"><i class="fa-solid fa-brain"></i></div>
-            <div class="stat-number"><span class="counter" data-target="99">0</span>.1%</div>
+          <div class="stat-card">
             <div class="stat-label">Thai Province OCR Top-1</div>
-            <div class="stat-sub">77 Provinces · ResNet34 Grayscale</div>
+            <div class="stat-number"><span class="counter" data-target="99">99</span>.1%</div>
+            <div class="stat-sub">77 provinces · ResNet34 grayscale classifier</div>
           </div>
 
-          <div class="stat-card" data-tilt>
-            <div class="stat-icon-wrap edge-icon"><i class="fa-solid fa-bolt"></i></div>
-            <div class="stat-number">&lt; <span class="counter" data-target="45">0</span>ms</div>
+          <div class="stat-card">
             <div class="stat-label">Edge Inference Latency</div>
-            <div class="stat-sub">OpenVINO FP16 + YOLOv11-Pose</div>
+            <div class="stat-number">&lt; <span class="counter" data-target="45">45</span>ms</div>
+            <div class="stat-sub">OpenVINO FP16 · YOLOv11-Pose RTSP</div>
           </div>
 
-          <div class="stat-card" data-tilt>
-            <div class="stat-icon-wrap cloud-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <div class="stat-number"><span class="counter" data-target="94">0</span>%</div>
+          <div class="stat-card">
             <div class="stat-label">Hybrid RAG Groundedness</div>
-            <div class="stat-sub">Dense + BM25 + RRF Evaluation</div>
+            <div class="stat-number"><span class="counter" data-target="94">94</span>%</div>
+            <div class="stat-sub">Dense Qdrant + BM25 + RRF evaluation</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= LINEAR BAR SECTIONS ================= -->
+    <!-- ================= LINEAR COLLAPSIBLE WORKBENCH SECTIONS ================= -->
     <div class="linear-sections-container">
-      
+
       <!-- 1. PROJECTS & SYSTEMS PORTFOLIO -->
       <section class="section-bar-item" id="projects">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Projects">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Projects & Systems Portfolio">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
             <h2 class="bar-title">Projects &amp; Systems Portfolio</h2>
-            <span class="bar-count">14 Projects</span>
+            <span class="bar-count">14 Systems</span>
           </div>
           <div class="bar-right">
             <span class="bar-icon">+</span>
@@ -204,7 +231,7 @@
         </div>
 
         <div class="section-bar-content">
-          <!-- Controls: Category Filters & Real-time Search -->
+          <!-- Control Surface: Filters & Search -->
           <div class="projects-control-bar">
             <div class="category-filters" id="category-filters-container">
               <!-- Dynamically rendered via app.js -->
@@ -212,23 +239,21 @@
 
             <div class="search-box-wrapper">
               <i class="fa-solid fa-magnifying-glass search-icon"></i>
-              <input type="text" id="project-search-input" class="project-search-input" placeholder="Search by technology or keyword (e.g. YOLO, Gemini, RAG, OpenVINO, FastAPI, Docker)...">
-              <button id="search-clear-btn" class="search-clear-btn" title="Clear search"><i class="fa-solid fa-circle-xmark"></i></button>
+              <input type="text" id="project-search-input" class="project-search-input" placeholder="Filter by technology or keyword (e.g. YOLO, Gemini, RAG, OpenVINO, FastAPI, Docker)...">
+              <button type="button" id="search-clear-btn" class="search-clear-btn" title="Clear search"><i class="fa-solid fa-xmark"></i></button>
             </div>
           </div>
 
-          <!-- Results Indicator -->
+          <!-- Results Telemetry Indicator -->
           <div class="results-info-bar">
             <span id="results-count-text">Showing all projects</span>
-            <button id="reset-filter-btn" class="btn btn-xs btn-outline hidden">Reset Filters</button>
+            <button type="button" id="reset-filter-btn" class="btn btn-xs btn-secondary hidden">Reset Filters</button>
           </div>
 
           <!-- SECTION 1: PRODUCTION & INDUSTRY EXPERIENCE -->
           <div class="project-part-section" id="company-projects-part">
             <div class="part-header">
-              <div class="part-badge company-part-badge">
-                <i class="fa-solid fa-briefcase"></i> Production &amp; Industry Experience
-              </div>
+              <div class="part-badge company-part-badge">Production &amp; Industry Experience</div>
               <h3 class="part-title">Industry Systems &amp; Microservices</h3>
               <p class="part-desc">Real-time edge computer vision (RTSP/OpenVINO), QA test automation, VLM web scraping, and backend APIs developed at Yourhome &amp; SKYVIV.</p>
             </div>
@@ -240,18 +265,16 @@
           <!-- VISUAL LINE DIVIDER -->
           <div class="part-divider" id="projects-part-divider">
             <div class="divider-line"></div>
-            <div class="divider-icon" title="Independent Projects Section"><i class="fa-solid fa-code-branch"></i></div>
+            <span class="divider-label">Independent Research</span>
             <div class="divider-line"></div>
           </div>
 
           <!-- SECTION 2: INDEPENDENT PROJECTS & DEEP DIVES -->
           <div class="project-part-section" id="personal-projects-part">
             <div class="part-header">
-              <div class="part-badge personal-part-badge">
-                <i class="fa-solid fa-flask"></i> Independent Projects &amp; Deep Dives
-              </div>
-              <h3 class="part-title">Personal Research &amp; Open Source Projects</h3>
-              <p class="part-desc">Independent projects featuring PyTorch deep learning training, Hybrid RAG with Reciprocal Rank Fusion, and LangChain agents with implementation code.</p>
+              <div class="part-badge personal-part-badge">Independent Projects &amp; Deep Dives</div>
+              <h3 class="part-title">Personal Research &amp; Open Source</h3>
+              <p class="part-desc">End-to-end systems featuring PyTorch deep learning training, Hybrid RAG with Reciprocal Rank Fusion, and multi-agent architectures with full source code.</p>
             </div>
             <div class="projects-grid" id="personal-projects-grid">
               <!-- Dynamically rendered via app.js -->
@@ -262,11 +285,11 @@
 
       <!-- 2. WORK EXPERIENCE -->
       <section class="section-bar-item" id="experience">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Work Experience">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Work Experience">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
             <h2 class="bar-title">Work Experience</h2>
-            <span class="bar-count">Yourhome &amp; SKYVIV</span>
+            <span class="bar-count">Yourhome · SKYVIV</span>
           </div>
           <div class="bar-right">
             <span class="bar-icon">+</span>
@@ -282,7 +305,7 @@
 
       <!-- 3. TECHNICAL SKILLS MATRIX -->
       <section class="section-bar-item" id="skills">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Technical Skills Matrix">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Technical Skills Matrix">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
             <h2 class="bar-title">Technical Skills Matrix</h2>
@@ -300,13 +323,13 @@
         </div>
       </section>
 
-      <!-- 4. STARTUP EXPERIENCE & WORK ETHIC -->
+      <!-- 4. STARTUP EXPERIENCE & CORE STRENGTHS -->
       <section class="section-bar-item" id="learnings">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Startup Experience">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Startup Experience & Core Strengths">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
-            <h2 class="bar-title">Startup Experience &amp; Core Strengths</h2>
-            <span class="bar-count">5 Practical Habits</span>
+            <h2 class="bar-title">Startup Experience &amp; Engineering Habits</h2>
+            <span class="bar-count">5 Practices</span>
           </div>
           <div class="bar-right">
             <span class="bar-icon">+</span>
@@ -320,9 +343,9 @@
         </div>
       </section>
 
-      <!-- 5. EDUCATION & ACTIVITIES -->
+      <!-- 5. EDUCATION & COMPETITIONS -->
       <section class="section-bar-item" id="education">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Education">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Education & Competitions">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
             <h2 class="bar-title">Education &amp; Competitions</h2>
@@ -342,7 +365,7 @@
 
       <!-- 6. CONTACT & CONNECT -->
       <section class="section-bar-item contact-section" id="contact">
-        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Click to unfold Contact">
+        <div class="section-bar-header" role="button" tabindex="0" aria-expanded="false" title="Toggle Contact & Connect">
           <div class="bar-left">
             <span class="bar-prefix">&gt;</span>
             <h2 class="bar-title">Contact &amp; Connect</h2>
@@ -355,49 +378,45 @@
 
         <div class="section-bar-content">
           <div class="contact-channels-grid">
-            <div class="contact-channel-box" onclick="navigator.clipboard.writeText('Kwankhaosiva@gmail.com'); showToast('Email copied to clipboard!');">
-              <div class="channel-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-channel-box" onclick="navigator.clipboard.writeText('Kwankhaosiva@gmail.com'); showToast('Email copied to clipboard');">
               <div class="channel-info">
                 <span class="channel-name">Email</span>
                 <span class="channel-value">Kwankhaosiva@gmail.com</span>
               </div>
-              <button class="channel-action-btn" title="Copy email"><i class="fa-solid fa-copy"></i></button>
+              <button type="button" class="channel-action-btn" title="Copy email">Copy</button>
             </div>
 
-            <div class="contact-channel-box" onclick="navigator.clipboard.writeText('(+66) 95-959-6921'); showToast('Phone number copied to clipboard!');">
-              <div class="channel-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-channel-box" onclick="navigator.clipboard.writeText('(+66) 95-959-6921'); showToast('Phone number copied to clipboard');">
               <div class="channel-info">
                 <span class="channel-name">Phone</span>
                 <span class="channel-value">(+66) 95-959-6921</span>
               </div>
-              <button class="channel-action-btn" title="Copy phone"><i class="fa-solid fa-copy"></i></button>
+              <button type="button" class="channel-action-btn" title="Copy phone">Copy</button>
             </div>
 
             <a href="https://linkedin.com/in/kwankhao-sivasomboon" target="_blank" rel="noopener noreferrer" class="contact-channel-box">
-              <div class="channel-icon"><i class="fa-brands fa-linkedin-in"></i></div>
               <div class="channel-info">
                 <span class="channel-name">LinkedIn</span>
                 <span class="channel-value">linkedin.com/in/kwankhao-sivasomboon</span>
               </div>
-              <span class="channel-action-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              <span class="channel-action-btn">Open ↗</span>
             </a>
 
             <a href="https://github.com/kwankhaosiva-repo" target="_blank" rel="noopener noreferrer" class="contact-channel-box">
-              <div class="channel-icon"><i class="fa-brands fa-github"></i></div>
               <div class="channel-info">
                 <span class="channel-name">GitHub</span>
                 <span class="channel-value">github.com/kwankhaosiva-repo</span>
               </div>
-              <span class="channel-action-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              <span class="channel-action-btn">Open ↗</span>
             </a>
           </div>
 
-          <div class="contact-actions" style="margin-top: 24px;">
-            <a href="mailto:Kwankhaosiva@gmail.com?subject=Opportunity%20-%20Kwankhao%20Sivasomboon" class="btn btn-lg btn-primary">
-              <i class="fa-solid fa-envelope-open-text"></i> Send Email
+          <div class="contact-actions">
+            <a href="mailto:Kwankhaosiva@gmail.com?subject=Opportunity%20-%20Kwankhao%20Sivasomboon" class="btn btn-primary">
+              <span>Send Email</span>
             </a>
-            <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-lg btn-secondary">
-              <i class="fa-solid fa-file-pdf"></i> Download Resume
+            <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-secondary">
+              <span>Download Resume PDF</span>
             </a>
           </div>
         </div>
@@ -416,7 +435,7 @@
         <span>© 2026 Kwankhao Sivasomboon</span>
       </div>
       <div class="footer-right">
-        <a href="#about" class="back-to-top-btn" title="Back to top"><i class="fa-solid fa-arrow-up"></i> Top</a>
+        <a href="#about" class="back-to-top-btn" title="Back to top">Top ↑</a>
       </div>
     </div>
   </footer>
@@ -429,7 +448,7 @@
           <span class="badge" id="modal-category-badge">Category</span>
           <span class="badge badge-sub" id="modal-badge-tag">Badge</span>
         </div>
-        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">✕</button>
       </div>
 
       <div class="modal-body" id="modal-body-content">
@@ -443,14 +462,13 @@
     <div class="modal-dialog resume-modal-dialog">
       <div class="modal-header">
         <div class="resume-modal-title-wrap">
-          <i class="fa-solid fa-file-user"></i>
-          <h3>Resume · Kwankhao Sivasomboon</h3>
+          <h3>Resume — Kwankhao Sivasomboon</h3>
         </div>
         <div class="resume-modal-actions">
           <a href="assets/Kwankhao_Sivasomboon_Resume.pdf" download="Kwankhao_Sivasomboon_Resume.pdf" class="btn btn-sm btn-primary">
-            <i class="fa-solid fa-download"></i> Download PDF
+            <span>Download PDF</span>
           </a>
-          <button class="modal-close-btn" id="resume-modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" class="modal-close-btn" id="resume-modal-close-btn" aria-label="Close modal">✕</button>
         </div>
       </div>
 
