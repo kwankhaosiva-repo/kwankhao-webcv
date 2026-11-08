@@ -721,20 +721,20 @@ RESUME_DATA = {
         "website": "https://kwankhaosiva-repo.github.io/Kwankhao_WebCVPort",
         "location": "Bangkok, Thailand"
     },
-    "summary": "AI Engineer with hands-on experience building and deploying production AI systems across computer vision, GenAI/RAG, and AI backend services. Experienced with Python, PyTorch, FastAPI, Docker, and GCP, including deploying AI applications to production environments with real-time inference and cloud-based services.",
+    "summary": "AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.",
     "skills": {
-        "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB"],
+        "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB", "Bash"],
         "computer_vision": [
-            "PyTorch", "scikit-learn", "OpenCV", "YOLO", "OpenVINO", "CTC", "Computer Vision"
+            "PyTorch", "OpenCV", "OpenVINO (FP16)", "ONNX Runtime", "PicoDet-S", "LibreDFINE", "YOLOv11/v8", "InsightFace (ArcFace 512D)", "MobileNetV2/V3/V4", "ResNet18", "CTC OCR", "Planar Homography (BEV)"
         ],
         "genai_rag": [
-            "LLMs", "RAG", "LangChain/LangGraph", "Embeddings", "BM25", "RRF"
+            "Hybrid RAG", "LangChain", "LangGraph", "Multi-Agent Orchestration", "Pinecone Serverless", "Dense Embeddings", "BM25", "Reciprocal Rank Fusion (RRF)", "Multi-Provider LLM Routers", "Function Calling / JSON Mode"
         ],
         "backend_cloud": [
-            "FastAPI", "REST APIs", "Docker", "GCP (Cloud Run, Firestore, Secret Manager)", "Git"
+            "FastAPI", "Uvicorn", "Docker", "Google Cloud Run", "Cloud Firestore", "Google BigQuery", "GCP Secret Manager", "Cloud Build", "MySQL (SSH Tunneling)", "Git"
         ],
         "data_automation": [
-            "Playwright", "PyTest", "Postman Collections", "Web Scraping"
+            "Playwright", "PyTest", "Postman Collections", "Web Scraping", "Data Ingestion & Automation", "Pydantic", "Regex"
         ],
         "geospatial_3d": [
             "Satellite Remote Sensing (NDVI / EVI)", "Drone Aerial Imagery", "LiDAR Analysis",
@@ -748,10 +748,10 @@ RESUME_DATA = {
             "period": "Mar 2026 – Aug 2026",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Developed **StaffLenz AI**, an edge-first workplace analytics system using multi-camera RTSP streams, YOLOv11-Pose, InsightFace/ArcFace, OpenVINO FP16 inference, and desk-zone logic.",
-                "Improved worker identity stability with face embeddings, head-pose filtering, identity caching, and multi-angle enrollment; connected recognition with activity-state logic.",
-                "Built AI-assisted Thai speech/text-to-search and backend QA workflows using LLMs, Pydantic, Playwright, and Python.",
-                "Configured Docker-based CI/CD with Google Cloud Build, Artifact Registry, and Cloud Run."
+                "Developed and benchmarked **StaffLenz AI**, an edge-to-cloud vision pipeline combining multi-stream RTSP cameras, YOLOv11-Pose (17 keypoints), and ArcFace (512D embeddings) compiled via Intel OpenVINO FP16, delivering real-time pose tracking and identity matching at 60+ FPS on edge CPUs with sub-50ms inference latency — demonstrating potential to avoid an estimated $750–$1,260/month in cloud GPU costs at a 100-camera scale.",
+                "Developed an 8-profile multi-angle face enrollment system and cosine similarity indexing with head-pose angle filtering (Yaw/Pitch/Roll) validated across 10 subjects to minimize identity mismatches, alongside ray-casting point-in-polygon desk zoning; prototyped automated attendance tracking for a 100-employee requirement, projected to save ~34 minutes of manual HR check-in cycles daily.",
+                "Built asynchronous real estate query pipeline utilizing in-memory FFmpeg stream transcoding, Groq Whisper-large-v3 (<1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode <0.5s with Gemini fallback), mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.",
+                "Developed automated verification framework using Playwright, regex pattern validation, and secure SSH tunneling to audit production Feng Shui/numerology compatibility scoring against Python reference math across ~1,000 test cases, compressing QA cycle time from ~3 hours of manual validation to ~30 minutes (6× faster)."
             ]
         },
         {
@@ -760,7 +760,8 @@ RESUME_DATA = {
             "period": "May 2024 – Jul 2024",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Applied YOLO and OpenCV to drone imagery for structural crack detection and developed Random Forest and Gradient Boosting models in MATLAB for crop-yield prediction from geospatial data."
+                "Trained and evaluated YOLO and OpenCV object detection models on high-resolution aerial drone imagery for automated structural crack and defect detection.",
+                "Developed Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield forecasting and NDVI vegetation index analysis across multi-temporal satellite datasets."
             ]
         }
     ],
@@ -771,28 +772,30 @@ RESUME_DATA = {
             "period": "2021 – 2025",
             "coursework": [
                 "Artificial Intelligence for Engineers",
-                "Geospatial Data Science and Analysis"
+                "Geospatial Data Science and Analysis",
+                "Numerical Methods",
+                "Spatial Database Systems"
             ]
         }
     ],
     "projects": [
         {
-            "name": "Thai & Lao License Plate Recognition API",
-            "type": "Personal Project",
+            "name": "Thai & Lao License Plate Recognition & Traffic Analytics",
+            "type": "Applied Computer Vision",
             "period": "Sep 2025 – Sep 2026",
-            "bullet": "Designed a multi-stage Thai/Lao LPR pipeline where plate detection, component detection, character detection, character classification, province recognition, and OCR fallback work sequentially to produce the final plate result. Evaluated multiple models to balance recognition accuracy and CPU inference speed; the current stack uses PicoDet-S, D-FINE Small, MobileNetV2, ResNet18, and CTC OCR fallback. Improved robustness for dark, blurred, and angled plates using 4-point perspective rectification, with character bounding boxes as the primary recognition path and OCR recovering missed characters. On an evaluation set of 1,872 real vehicle plates, achieved 81.80% character recall and 92.47% Thai province accuracy; optimized the full pipeline for CPU deployment on GCP Cloud Run."
+            "bullet": "Engineered modular multi-stage LPR pipeline using commercially permissive models (PicoDet-S [Apache-2.0], LibreDFINE-Nano [MIT], MobileNetV4, CTC OCR) exported to ONNX (Opset 18), avoiding copyleft AGPL licensing constraints. Resolved train-serve distribution shift via input resolution parity and ambient median padding (+5.8% accuracy); achieved ~200ms full-pipeline CPU inference (<95ms per component). Benchmarked across 8,296 validation crops, achieving 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus); prototyped a 4-point homography lane-straddling detection engine."
         },
         {
-            "name": "LINE Stock Analysis AI Agent",
-            "type": "Personal Project",
+            "name": "Multi-Agent Financial Research Assistant",
+            "type": "Personal Project • Autonomous Agents",
             "period": "Dec 2025 – Sep 2026",
-            "bullet": "Built an AI stock research assistant combining financial data, technical statistics, and company news to classify signals as Positive, Negative, or Watch. Connected cloud LLM providers through API keys managed with GCP Secret Manager and implemented structured outputs and fallback handling. Deployed the application on GCP Cloud Run with Firestore for data storage."
+            "bullet": "Architected multi-agent equity analysis workflow coordinating specialized agents (Fundamental Valuation, Technical Analysis with EMA/RSI/MACD, News Sentiment, and Risk Reviewer Gatekeeper). Decoupled quantitative calculations from LLM inference by enforcing deterministic Pandas computation for all financial indicators to reduce mathematical errors from LLM-generated outputs; implemented resilient multi-provider LLM failover router deployed on GCP Cloud Run with Cloud Firestore caching."
         },
         {
-            "name": "Thai Legal RAG Chatbot",
-            "type": "Personal Project",
+            "name": "Thai Legal Advisory Assistant (RagLaw)",
+            "type": "Personal Project • Hybrid RAG & LLMs",
             "period": "Mar 2026 – Sep 2026",
-            "bullet": "Built a Thai legal RAG chatbot on GCP Cloud Run using dense retrieval, BM25, LangGraph workflows, and response validation. Implemented Pinecone-based vector retrieval, LLM fallback handling, and a swappable retrieval architecture to support legal-article-level retrieval."
+            "bullet": "Built production-ready Thai legal RAG system indexing 660,000+ legal text vectors on Pinecone Serverless using regex-based hierarchical statutory chunking (thai_law_splitter). Developed automated Statutory Query Transformation converting informal colloquial speech into structured legal search queries and formal articles, bridging semantic search gaps. Implemented hybrid search combining dense embeddings with sparse BM25 (RRF) and doc grading; implemented a LangGraph-based workflow with multi-LLM failover routing across 4 cloud providers on GCP Cloud Run."
         }
     ],
     "additional": [
