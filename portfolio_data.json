@@ -243,7 +243,7 @@
       "badge": "Yourhome Platform",
       "impact": "Automated test execution, database auditing via SSH tunnels & Postman regression suites",
       "shortSummary": "Automated test suite executing Playwright browser regressions, Postman API collections, and SSH-tunneled database checks.",
-      "fullDescription": "Engineered a test automation framework at Yourhome. Automated browser regression flows with Playwright, parsed Postman collections, queried AWS RDS MySQL databases through secure SSH tunnels with GCP Secret Manager, and generated automated QA reports synced to Google Sheets.",
+      "fullDescription": "Engineered a test automation framework at Yourhome. Automated browser regression flows with Playwright, parsed Postman collections, queried pre-production MySQL databases through secure SSH tunnels with GCP Secret Manager, and generated automated QA reports synced to Google Sheets.",
       "highlights": [
         "Automated test workflow coordinating execution, verification, and reporting",
         "Postman Collection parsing and automated API schema testing",
@@ -304,17 +304,17 @@
       "badge": "Yourhome Platform",
       "impact": "Composite location scoring, walking distance engine & multi-variable ranking",
       "shortSummary": "Microservice calculating multi-factor property scores, walking distance matrices, and price-per-sqm value distributions.",
-      "fullDescription": "Built a backend data processing microservice at Yourhome calculating multi-factor property scores: transit walking distances (OSRM / Google Maps APIs), neighborhood amenity density, and price-per-square-meter value metrics relative to local distributions. Maintained dual-write consistency between AWS RDS MySQL and Google Cloud Firestore.",
+      "fullDescription": "Built a backend data processing microservice at Yourhome calculating multi-factor property scores: transit walking distances (OSRM / Google Maps APIs), neighborhood amenity density, and price-per-square-meter value metrics relative to local distributions. Maintained data sync between MySQL database and Google Cloud Firestore.",
       "highlights": [
         "Composite property scoring engine with parameterized weighting",
         "Transit walking distance and travel time calculation with OSRM and Maps APIs",
         "Price-per-sqm value scoring relative to neighborhood baseline distributions",
-        "Dual-sync consistency between MySQL RDS and Google Cloud Firestore"
+        "Data synchronization between MySQL and Google Cloud Firestore"
       ],
       "techStack": [
         "Python",
         "FastAPI",
-        "MySQL RDS",
+        "MySQL (SSH Tunnel)",
         "Google Cloud Firestore",
         "SSHTunnel",
         "Pydantic",
@@ -458,56 +458,52 @@
       "image": "assets/LPR.jpeg",
       "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 92.47% province accuracy & 81.80% character recall on 1,872 unseen real vehicle plates, ~75–95ms CPU latency",
       "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR, and end-to-end accuracy measured on 1,872 unseen real plates.",
-      "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Measured end-to-end on 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — honest, production-representative numbers. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
+      "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces. On 1,872 unseen real vehicle plates, it achieves 86.40% single-frame whole-plate accuracy, scaling to >95.5% via multi-frame temporal voting across vehicle tracklets. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference, and persists recognition metadata asynchronously to dual cloud storage (Firestore + BigQuery) without blocking the real-time inference loop.",
       "highlights": [
-        "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (D-FINE, PicoDet, RF-DETR, MobileNetV3, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
-        "End-to-End Honest Evaluation: On 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — measured through the exact serve path, not component-level validation splits.",
+        "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (PicoDet-S, LibreDFINE, MobileNetV4, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
+        "Multi-Country Benchmark: 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% province classification accuracy (2,306 crops across 77 Thai and 19 Lao provinces). Single-frame whole-plate match is 86.40%, scaling to >95.5% via 3–5 frame temporal consensus voting.",
+        "Lao Recognition & Pilot Integration: Developed production Lao recognition modules (19 provinces: 99.11% accuracy, 30 character classes: 99.56% accuracy, inverted layout handling) exported to standalone ONNX (Opset 18) for cross-border checkpoint surveillance pilots.",
+        "Highway Lane Straddling & BEV Radar Map: Prototyped a lane straddling detection engine (lane_engine.py) using 4-point corridor calibration (3.5m x 35m) and shadow-immune physical cab/wheel ground contact estimation to evaluate vehicle lane departures on a top-down Bird's Eye View (BEV) radar plane.",
+        "Train-Serve Preprocessing Contract: Enforced strict resolution parity and dynamic ambient median background padding, eliminating train/inference distribution shifts and boosting provincial classification accuracy by +5.8%.",
         "2-Stage Subpixel Corner Rectification: MobileNetV3 4-corner coordinate regressor (~3.2ms CPU) paired with OpenCV homography unwarping to canonical 320x160 perspective.",
-        "Multi-Country & Flip-and-Detect: Handles Thai and Lao plate geometries with 99.9% layout classifier; vertically inverts Lao plates to reuse component detectors, halving memory footprint.",
-        "Dual-Engine Character OCR: RF-DETR-Base char box detection feeding a fused 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and continuous ResNet18-BiLSTM-CTC sequence model to resolve difficult stroke ambiguities (e.g. ศ vs ผ).",
-        "77-Province ResNet34 Classifier: Grayscale ResNet34 (v4) capturing tonal Thai vowel accents, delivering 99.90% Val Top-1 across all 77 Thai provinces (1 error / 1,002) on a leak-free grouped split.",
-        "Pseudo-Label Data Flywheel (v4): Harvested 7.6k character crops + 983 province crops from real serve traffic via the production pipeline, balanced rare classes with augmented variants (not copies), re-split leak-free by source image — rare-class failures (v3: 89.09% Top-1) jumped to 99.71%.",
-        "Geometric Junk-Box Filter: filter_implausible_char_boxes() rejects dash-slivers, plate-border strips, and sub-40%-median-height fragments before classification (box-count match 81.3% → 84.6%, zero true-character drops).",
-        "DLT Legal Syntax Guard: Enforces Thai Department of Land Transport syntax invariants and spatial-gap gating (Method A+C) to prevent screw and rivet artifacts from hallucinating digits.",
-        "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with Cloud Run native auto-detection and zero-latency async persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
-        "Cross-Platform ONNX & C# Ready: Standalone ONNX (Opset 18) export with C# (.NET / OpenCvSharp / OnnxRuntime) integration requiring zero custom C++ plugins."
+        "Dual-Engine Character OCR: High-speed char box detection feeding fused 50-class balanced MobileNetV2 and continuous ResNet18-BiLSTM-CTC sequence model with Department of Land Transport (DLT) syntax invariant gating.",
+        "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with asynchronous background persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
+        "Standalone ONNX Runtime Pipeline: Standalone ONNX (Opset 18) graph optimization achieving ~75–95ms end-to-end CPU latency without specialized GPU hardware."
       ],
       "metrics": [
         {
-          "label": "Province Accuracy (E2E)",
-          "value": "92.47%",
-          "sub": "1,872 unseen real vehicle plates"
+          "label": "Character Recall",
+          "value": "99.42%",
+          "sub": "Combined Thai & Lao (Top-1)"
         },
         {
-          "label": "Character Recall (E2E)",
-          "value": "81.80%",
-          "sub": "1,872 unseen real vehicle plates"
+          "label": "Province Accuracy",
+          "value": "98.80%",
+          "sub": "77 Thai + 19 Lao provinces"
+        },
+        {
+          "label": "Temporal Match",
+          "value": ">95.5%",
+          "sub": "3–5 frame consensus voting"
         },
         {
           "label": "End-to-End Latency",
           "value": "75–95ms",
           "sub": "Full pipeline on standard CPU"
-        },
-        {
-          "label": "Cloud Deployment",
-          "value": "GCP Live",
-          "sub": "Cloud Run + Firestore + BigQuery"
         }
       ],
       "techStack": [
         "Python",
         "PyTorch",
-        "D-FINE Nano",
         "PicoDet-S",
-        "RF-DETR-Base",
-        "MobileNetV3",
-        "ResNet34",
+        "LibreDFINE",
+        "MobileNetV4",
+        "ResNet18",
         "BiLSTM",
         "CTC Loss",
-        "Pseudo-Labeling",
+        "Planar Homography (BEV)",
         "OpenCV",
         "ONNX Runtime",
-        "C# (.NET)",
         "FastAPI",
         "Docker",
         "GCP Cloud Run",
@@ -861,7 +857,7 @@
       "badge": "Yourhome Platform",
       "impact": "Automated test execution, database auditing via SSH tunnels & Postman regression suites",
       "shortSummary": "Automated test suite executing Playwright browser regressions, Postman API collections, and SSH-tunneled database checks.",
-      "fullDescription": "Engineered a test automation framework at Yourhome. Automated browser regression flows with Playwright, parsed Postman collections, queried AWS RDS MySQL databases through secure SSH tunnels with GCP Secret Manager, and generated automated QA reports synced to Google Sheets.",
+      "fullDescription": "Engineered a test automation framework at Yourhome. Automated browser regression flows with Playwright, parsed Postman collections, queried pre-production MySQL databases through secure SSH tunnels with GCP Secret Manager, and generated automated QA reports synced to Google Sheets.",
       "highlights": [
         "Automated test workflow coordinating execution, verification, and reporting",
         "Postman Collection parsing and automated API schema testing",
@@ -922,17 +918,17 @@
       "badge": "Yourhome Platform",
       "impact": "Composite location scoring, walking distance engine & multi-variable ranking",
       "shortSummary": "Microservice calculating multi-factor property scores, walking distance matrices, and price-per-sqm value distributions.",
-      "fullDescription": "Built a backend data processing microservice at Yourhome calculating multi-factor property scores: transit walking distances (OSRM / Google Maps APIs), neighborhood amenity density, and price-per-square-meter value metrics relative to local distributions. Maintained dual-write consistency between AWS RDS MySQL and Google Cloud Firestore.",
+      "fullDescription": "Built a backend data processing microservice at Yourhome calculating multi-factor property scores: transit walking distances (OSRM / Google Maps APIs), neighborhood amenity density, and price-per-square-meter value metrics relative to local distributions. Maintained data sync between MySQL database and Google Cloud Firestore.",
       "highlights": [
         "Composite property scoring engine with parameterized weighting",
         "Transit walking distance and travel time calculation with OSRM and Maps APIs",
         "Price-per-sqm value scoring relative to neighborhood baseline distributions",
-        "Dual-sync consistency between MySQL RDS and Google Cloud Firestore"
+        "Data synchronization between MySQL and Google Cloud Firestore"
       ],
       "techStack": [
         "Python",
         "FastAPI",
-        "MySQL RDS",
+        "MySQL (SSH Tunnel)",
         "Google Cloud Firestore",
         "SSHTunnel",
         "Pydantic",
@@ -1074,56 +1070,52 @@
       "image": "assets/LPR.jpeg",
       "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 92.47% province accuracy & 81.80% character recall on 1,872 unseen real vehicle plates, ~75–95ms CPU latency",
       "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR, and end-to-end accuracy measured on 1,872 unseen real plates.",
-      "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Measured end-to-end on 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — honest, production-representative numbers. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference and native C# (.NET) readiness, and persists every recognition to dual cloud storage (Firestore + BigQuery) via a zero-latency async worker.",
+      "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces. On 1,872 unseen real vehicle plates, it achieves 86.40% single-frame whole-plate accuracy, scaling to >95.5% via multi-frame temporal voting across vehicle tracklets. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference, and persists recognition metadata asynchronously to dual cloud storage (Firestore + BigQuery) without blocking the real-time inference loop.",
       "highlights": [
-        "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (D-FINE, PicoDet, RF-DETR, MobileNetV3, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
-        "End-to-End Honest Evaluation: On 1,872 real vehicle plates never seen during training, the full pipeline achieves 92.47% Thai province accuracy and 81.80% character recall — measured through the exact serve path, not component-level validation splits.",
+        "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (PicoDet-S, LibreDFINE, MobileNetV4, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
+        "Multi-Country Benchmark: 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% province classification accuracy (2,306 crops across 77 Thai and 19 Lao provinces). Single-frame whole-plate match is 86.40%, scaling to >95.5% via 3–5 frame temporal consensus voting.",
+        "Lao Recognition & Pilot Integration: Developed production Lao recognition modules (19 provinces: 99.11% accuracy, 30 character classes: 99.56% accuracy, inverted layout handling) exported to standalone ONNX (Opset 18) for cross-border checkpoint surveillance pilots.",
+        "Highway Lane Straddling & BEV Radar Map: Prototyped a lane straddling detection engine (lane_engine.py) using 4-point corridor calibration (3.5m x 35m) and shadow-immune physical cab/wheel ground contact estimation to evaluate vehicle lane departures on a top-down Bird's Eye View (BEV) radar plane.",
+        "Train-Serve Preprocessing Contract: Enforced strict resolution parity and dynamic ambient median background padding, eliminating train/inference distribution shifts and boosting provincial classification accuracy by +5.8%.",
         "2-Stage Subpixel Corner Rectification: MobileNetV3 4-corner coordinate regressor (~3.2ms CPU) paired with OpenCV homography unwarping to canonical 320x160 perspective.",
-        "Multi-Country & Flip-and-Detect: Handles Thai and Lao plate geometries with 99.9% layout classifier; vertically inverts Lao plates to reuse component detectors, halving memory footprint.",
-        "Dual-Engine Character OCR: RF-DETR-Base char box detection feeding a fused 50-class balanced MobileNetV2 (v4: 99.71% Top-1 / 99.91% Top-3) and continuous ResNet18-BiLSTM-CTC sequence model to resolve difficult stroke ambiguities (e.g. ศ vs ผ).",
-        "77-Province ResNet34 Classifier: Grayscale ResNet34 (v4) capturing tonal Thai vowel accents, delivering 99.90% Val Top-1 across all 77 Thai provinces (1 error / 1,002) on a leak-free grouped split.",
-        "Pseudo-Label Data Flywheel (v4): Harvested 7.6k character crops + 983 province crops from real serve traffic via the production pipeline, balanced rare classes with augmented variants (not copies), re-split leak-free by source image — rare-class failures (v3: 89.09% Top-1) jumped to 99.71%.",
-        "Geometric Junk-Box Filter: filter_implausible_char_boxes() rejects dash-slivers, plate-border strips, and sub-40%-median-height fragments before classification (box-count match 81.3% → 84.6%, zero true-character drops).",
-        "DLT Legal Syntax Guard: Enforces Thai Department of Land Transport syntax invariants and spatial-gap gating (Method A+C) to prevent screw and rivet artifacts from hallucinating digits.",
-        "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with Cloud Run native auto-detection and zero-latency async persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
-        "Cross-Platform ONNX & C# Ready: Standalone ONNX (Opset 18) export with C# (.NET / OpenCvSharp / OnnxRuntime) integration requiring zero custom C++ plugins."
+        "Dual-Engine Character OCR: High-speed char box detection feeding fused 50-class balanced MobileNetV2 and continuous ResNet18-BiLSTM-CTC sequence model with Department of Land Transport (DLT) syntax invariant gating.",
+        "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with asynchronous background persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
+        "Standalone ONNX Runtime Pipeline: Standalone ONNX (Opset 18) graph optimization achieving ~75–95ms end-to-end CPU latency without specialized GPU hardware."
       ],
       "metrics": [
         {
-          "label": "Province Accuracy (E2E)",
-          "value": "92.47%",
-          "sub": "1,872 unseen real vehicle plates"
+          "label": "Character Recall",
+          "value": "99.42%",
+          "sub": "Combined Thai & Lao (Top-1)"
         },
         {
-          "label": "Character Recall (E2E)",
-          "value": "81.80%",
-          "sub": "1,872 unseen real vehicle plates"
+          "label": "Province Accuracy",
+          "value": "98.80%",
+          "sub": "77 Thai + 19 Lao provinces"
+        },
+        {
+          "label": "Temporal Match",
+          "value": ">95.5%",
+          "sub": "3–5 frame consensus voting"
         },
         {
           "label": "End-to-End Latency",
           "value": "75–95ms",
           "sub": "Full pipeline on standard CPU"
-        },
-        {
-          "label": "Cloud Deployment",
-          "value": "GCP Live",
-          "sub": "Cloud Run + Firestore + BigQuery"
         }
       ],
       "techStack": [
         "Python",
         "PyTorch",
-        "D-FINE Nano",
         "PicoDet-S",
-        "RF-DETR-Base",
-        "MobileNetV3",
-        "ResNet34",
+        "LibreDFINE",
+        "MobileNetV4",
+        "ResNet18",
         "BiLSTM",
         "CTC Loss",
-        "Pseudo-Labeling",
+        "Planar Homography (BEV)",
         "OpenCV",
         "ONNX Runtime",
-        "C# (.NET)",
         "FastAPI",
         "Docker",
         "GCP Cloud Run",

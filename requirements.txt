@@ -1,3 +1,4 @@
 # Optional Python server dependencies (for running via FastAPI / Uvicorn)
 fastapi>=0.110.0
 uvicorn>=0.27.1
+python-docx==1.2.0

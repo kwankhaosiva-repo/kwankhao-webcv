@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kwankhao Sivasomboon — AI Engineer Portfolio &amp; WebCV</title>
+  <meta name="description" content="AI Engineer specializing in Edge Computer Vision (OpenVINO, ONNX, YOLO, ArcFace), Hybrid RAG (Pinecone, BM25, LangGraph), and High-Performance Backend Microservices.">
+  <meta name="author" content="Kwankhao Sivasomboon">
+
+  <style>
+    /* =====================================================================
+       EXECUTIVE ENGINEERING WORKBENCH DESIGN SYSTEM
+       Aesthetic: Carbon Dark & Swiss Paper Light
+       Guidelines: Professional, restrained, zero clutter, no cartoon emojis.
+       ===================================================================== */
+    :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+      /* Carbon Dark (Default) */
+      --bg: #090a0d;
+      --surface: #121317;
+      --surface-elevated: #171920;
+      --surface-hover: #1c1e27;
+      --border: #20222a;
+      --border-strong: #2e323e;
+      
+      --text: #f0f1f4;
+      --text-muted: #8c919d;
+      --text-subtle: #5f636e;
+
+      --accent: #38bdf8;
+      --accent-muted: rgba(56, 189, 248, 0.12);
+      --emerald: #10b981;
+      --emerald-muted: rgba(16, 185, 129, 0.12);
+
+      --radius: 6px;
+      --radius-lg: 10px;
+      --transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-elevated: #f1f3f6;
+      --surface-hover: #e9ecf0;
+      --border: #e2e4e9;
+      --border-strong: #cbd0d8;
+
+      --text: #0f141c;
+      --text-muted: #5e6470;
+      --text-subtle: #8a919e;
+
+      --accent: #0284c7;
+      --accent-muted: rgba(2, 132, 199, 0.08);
+      --emerald: #059669;
+      --emerald-muted: rgba(5, 150, 105, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 90px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, kbd, samp, pre {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Command Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(9, 10, 13, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s ease;
+    }
+    [data-theme="light"] .top-bar {
+      background-color: rgba(248, 249, 250, 0.94);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .brand-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-left: 6px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      line-height: 1;
+    }
+    .action-btn:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+    .action-btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="light"] .action-btn.primary {
+      color: #ffffff;
+    }
+    .action-btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Hero Identity Profile */
+    .hero-profile {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-lg);
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+    }
+    .profile-photo-fallback {
+      display: none;
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .profile-details h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .verified-badge {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background-color: var(--emerald-muted);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .profile-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .contact-bar a {
+      color: var(--text);
+    }
+    .contact-bar a:hover {
+      color: var(--accent);
+    }
+
+    /* Telemetry / Verified Stat Strip */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .telemetry-cell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+    .telemetry-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+    .telemetry-spec {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+
+    /* Master Controls (Simple, Clean Toolbar) */
+    .controls-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+    .toolbar-hint {
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-family: var(--font-mono);
+    }
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       LINEAR ACCORDION BARS (The User's Preferred Layout)
+       Hi, My name is.....
+       -------------------
+       > Projects
+       -------------------
+       > Work Experience
+       ===================================================================== */
+    .accordion-bar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .accordion-bar:hover {
+      border-color: var(--border-strong);
+    }
+
+    .bar-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text);
+      text-align: left;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+    .bar-trigger:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .bar-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bar-indicator {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .bar-indicator svg {
+      width: 14px;
+      height: 14px;
+      transform: rotate(0deg);
+      transition: transform 0.2s ease;
+    }
+    .accordion-bar.is-collapsed .bar-indicator svg {
+      transform: rotate(-90deg);
+    }
+
+    .bar-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+    .bar-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .bar-body {
+      padding: 0 22px 22px 22px;
+      border-top: 1px solid var(--border);
+      display: block;
+    }
+    .accordion-bar.is-collapsed .bar-body {
+      display: none;
+    }
+
+    /* Content Styling within Bars */
+    .lead-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 16px 0 14px;
+      line-height: 1.6;
+      max-width: 80ch;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-item {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .bullet-item::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .bullet-bold {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Uniform Item Sub-Block (Work Experience & Projects) */
+    .entry-block {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .entry-block:first-child {
+      padding-top: 14px;
+    }
+    .entry-block:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .entry-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .entry-role {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+    .entry-location {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Architecture Flow Box (Technical Schematics) */
+    .flow-schematic {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 10px 0 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .flow-label {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    /* Technical Badge Chips */
+    .badge-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .badge-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+    .badge-chip.active {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      background-color: var(--accent-muted);
+    }
+
+    /* Benchmark Minimalist Table */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .spec-table th {
+      text-align: left;
+      padding: 6px 10px;
+      background-color: var(--surface-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Skills Grid */
+    .skills-quad {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .skill-cell {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .skill-cell-heading {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+
+    /* Modal for Resume Document Inspection */
+    .resume-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .resume-modal.active {
+      display: flex;
+    }
+    .modal-sheet {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    }
+    .modal-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-sheet-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .modal-sheet-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+    .modal-sheet-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .modal-sheet-body pre {
+      white-space: pre-wrap;
+      font-family: var(--font-mono);
+      background-color: var(--bg);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .telemetry-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-quad {
+        grid-template-columns: 1fr;
+      }
+      .profile-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .profile-photo {
+        margin: 0 auto;
+      }
+      .profile-details h1 {
+        justify-content: center;
+      }
+      .contact-bar {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .telemetry-strip {
+        grid-template-columns: 1fr;
+      }
+      .brand-role {
+        display: none;
+      }
+      .top-actions {
+        gap: 5px;
+      }
+      .action-btn {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Command Header -->
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand-group">
+        <div class="brand-mark">KS</div>
+        <div>
+          <span class="brand-name">Kwankhao Sivasomboon</span>
+          <span class="brand-role">AI Engineer</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="resume.docx" download="Kwankhao_Sivasomboon_AI_Engineer_Resume.docx" class="action-btn primary" title="Download Official Word Resume">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="lbl">DOCX (2-Page)</span>
+        </a>
+        <a href="resume_1page.docx" download="Kwankhao_Sivasomboon_Resume_1Page.docx" class="action-btn" title="Download 1-Page Word Resume">
+          <span class="lbl">DOCX (1-Page)</span>
+        </a>
+        <button id="theme-btn" class="action-btn" aria-label="Toggle Theme">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text" class="lbl">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero Identity Profile -->
+    <section class="hero-profile">
+      <div class="profile-layout">
+        <div>
+          <img src="../assets/profile_photo.png" alt="Kwankhao Sivasomboon" class="profile-photo" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';">
+          <div id="avatar-fallback" class="profile-photo-fallback">KS</div>
+        </div>
+
+        <div class="profile-details">
+          <h1>
+            Kwankhao Sivasomboon
+            <span class="verified-badge">Available for AI Engineering Roles</span>
+          </h1>
+          <div class="profile-sub">
+            AI Engineer specializing in Edge Computer Vision, Hybrid RAG &amp; Multi-Agent Systems
+          </div>
+          <div class="contact-bar">
+            <span>Bangkok, Thailand</span>
+            <span>•</span>
+            <a href="mailto:Kwankhaosiva@gmail.com">Kwankhaosiva@gmail.com</a>
+            <span>•</span>
+            <span>(+66) 95-959-6921</span>
+            <span>•</span>
+            <a href="https://linkedin.com/in/kwankhao-sivasomboon" target="_blank" rel="noopener">LinkedIn</a>
+            <span>•</span>
+            <a href="https://github.com/kwankhaosiva-repo" target="_blank" rel="noopener">GitHub</a>
+            <span>•</span>
+            <a href="#" onclick="openResumeModal(event)">View Markdown Resume</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry Strip (Restrained, Monospace figures) -->
+      <div class="telemetry-strip">
+        <div class="telemetry-cell">
+          <div class="telemetry-val">&lt;95ms</div>
+          <div class="telemetry-label">CPU End-to-End Latency</div>
+          <div class="telemetry-spec">Thai/Lao LPR (ONNX 18)</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">60+ FPS</div>
+          <div class="telemetry-label">Edge Pose &amp; Re-ID</div>
+          <div class="telemetry-spec">OpenVINO FP16 (YOLO+ArcFace)</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">660K+</div>
+          <div class="telemetry-label">Indexed Legal Vectors</div>
+          <div class="telemetry-spec">Pinecone Serverless RAG</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">92.5%</div>
+          <div class="telemetry-label">Province Accuracy</div>
+          <div class="telemetry-spec">1,872 Vehicle Plate Benchmark</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">&lt;1.0s</div>
+          <div class="telemetry-label">Voice-to-Search Speed</div>
+          <div class="telemetry-spec">Groq Whisper + Llama 3.3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master Toolbar Controls -->
+    <div class="controls-toolbar">
+      <div class="toolbar-hint">SECTIONS (BAR VIEW)</div>
+      <div class="toolbar-actions">
+        <button type="button" class="action-btn" onclick="expandAll()">Expand All</button>
+        <button type="button" class="action-btn" onclick="collapseAll()">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BAR 1: Professional Summary
+         ===================================================================== -->
+    <div class="accordion-bar is-collapsed" id="sec-summary">
+      <button class="bar-trigger" onclick="toggleBar(this)">
+        <div class="bar-trigger-left">
+          <div class="bar-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="bar-title">Professional Summary</span>
+        </div>
+        <span class="bar-meta">Core Profile &amp; Focus</span>
+      </button>
+      <div class="bar-body">
+        <p class="lead-text">
+          AI Engineer with practical startup and personal project experience architecting, optimizing, and deploying production AI systems across Computer Vision, Generative AI / Hybrid RAG, and AI backend microservices. Proven ability to take models from research to deployment:
+        </p>
+        <ul class="bullet-list">
+          <li class="bullet-item">
+            <span class="bullet-bold">Hardware-Accelerated Edge Inference:</span> Quantized and compiled YOLOv11 and ArcFace using Intel OpenVINO FP16, delivering real-time pose tracking and identity matching at 60+ FPS on edge CPUs with sub-50ms latency.
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-bold">Hybrid Information Retrieval:</span> Indexed 660,000+ Thai legal vectors on Pinecone Serverless with custom hierarchical chunking (<code>thai_law_splitter</code>), dense multilingual embeddings, and sparse BM25 fused via Reciprocal Rank Fusion (RRF).
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-bold">Autonomous Multi-Agent Systems:</span> Engineered multi-agent equity research architectures using LangGraph with deterministic math calculation decoupling to eliminate hallucinations, and resilient 8-provider LLM failover routers.
+          </li>
+          <li class="bullet-item">
+            <span class="bullet-bold">Cloud &amp; Microservices Engineering:</span> Packaged low-footprint Docker containers (reducing PyTorch image sizes from 2.5 GB to ~150 MB) and deployed serverless APIs on Google Cloud Run with secure MySQL SSH tunneling.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BAR 2: Selected Engineering Projects (Prominently Placed)
+         ===================================================================== -->
+    <div class="accordion-bar is-collapsed" id="sec-projects">
+      <button class="bar-trigger" onclick="toggleBar(this)">
+        <div class="bar-trigger-left">
+          <div class="bar-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="bar-title">Selected Engineering Projects</span>
+        </div>
+        <span class="bar-meta">3 Systems (Edge CV • Hybrid RAG • Multi-Agent)</span>
+      </button>
+      <div class="bar-body">
+
+        <!-- Project 1: Thai & Lao LPR API -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Thai &amp; Lao License Plate Recognition &amp; Traffic Safety Engine</span>
+              <span class="entry-role">Applied CV &amp; Edge Systems (Production Pilot)</span>
+            </div>
+            <span class="entry-date">Sep 2025 – Sep 2026</span>
+          </div>
+          <div class="entry-location">
+            Applied Engineering System • <a href="https://github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+
+          <div class="flow-schematic">
+            <div class="flow-label">Pipeline Architecture</div>
+            Input Stream ➔ Plate Localization (PicoDet-S / LibreDFINE) ➔ 4-Point Homography Warp ➔ Country Split (Thai / Lao) ➔ Component &amp; Char Cls (MobileNetV4) ➔ CTC OCR Fallback ➔ Planar Corridor BEV Radar Map
+          </div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Commercially Permissive Multi-Stage Architecture:</span> Engineered modular multi-stage LPR pipeline using commercially permissive models (PicoDet-S [Apache-2.0], LibreDFINE [MIT], MobileNetV4, CTC OCR) in ONNX Opset 18, eliminating AGPL copyleft licensing constraints.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Train-Serve Parity &amp; Sub-Second Latency:</span> Resolved train-serve distribution shift by aligning input resolution contracts and ambient median padding (+5.8% province accuracy); achieved ~200ms full-pipeline CPU inference (&lt;95ms per component), satisfying the 500ms budget for 3-frame rolling averaging on checkpoint cameras.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Multi-Country Accuracy Benchmark:</span> Benchmarked across 8,296 validation crops, achieving 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% combined province classification accuracy (2,306 crops across 77 Thai and 19 Lao provinces); achieves 86.40% single-frame whole-plate match on 1,872 unseen real vehicle plates, scaling to &gt;95.5% via 3–5 frame temporal consensus voting.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Lao Recognition Modules &amp; Checkpoint Pilot:</span> Developed Lao character &amp; provincial recognition modules (19 provinces, 99.11% accuracy, inverted layout handling) exported to ONNX (Opset 18) for cross-border checkpoint surveillance pilot evaluation; prototyped a 4-point homography lane-straddling detection engine (<code>lane_engine.py</code>).
+            </li>
+          </ul>
+
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Benchmark Metric</th>
+                <th>Result</th>
+                <th>Test Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Character Recall (Top-1)</td>
+                <td><strong>99.42%</strong></td>
+                <td>Combined Thai &amp; Lao (5,990 validation crops)</td>
+              </tr>
+              <tr>
+                <td>Province Accuracy</td>
+                <td><strong>98.80%</strong></td>
+                <td>Combined 77 Thai + 19 Lao provinces (2,306 crops)</td>
+              </tr>
+              <tr>
+                <td>Single-Frame Whole-Plate</td>
+                <td><strong>86.40%</strong></td>
+                <td>1,872 unseen real vehicle plates (Exact match)</td>
+              </tr>
+              <tr>
+                <td>Temporal Consensus Match</td>
+                <td><strong>&gt;95.5%</strong></td>
+                <td>3–5 frame tracklet consensus voting</td>
+              </tr>
+              <tr>
+                <td>CPU Latency (Serve Path)</td>
+                <td><strong>~75–95ms</strong></td>
+                <td>Standard CPU edge thread (ONNX Opset 18)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">ONNX Runtime (Opset 18)</span>
+            <span class="badge-chip active">PicoDet-S (Apache-2.0)</span>
+            <span class="badge-chip">LibreDFINE (MIT)</span>
+            <span class="badge-chip">MobileNetV4</span>
+            <span class="badge-chip">BEV Homography</span>
+            <span class="badge-chip">FastAPI</span>
+            <span class="badge-chip">Google BigQuery</span>
+            <span class="badge-chip">GCP Cloud Run</span>
+          </div>
+        </div>
+
+        <!-- Project 2: Thai Legal RAG (RagLaw) -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Thai Legal Advisory Assistant (RagLaw)</span>
+              <span class="entry-role">Hybrid RAG &amp; Multi-Agent LLMs</span>
+            </div>
+            <span class="entry-date">Mar 2026 – Sep 2026</span>
+          </div>
+          <div class="entry-location">
+            Personal Project • <a href="https://github.com/kwankhaosiva-repo/RagLaw" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+
+          <div class="flow-schematic">
+            <div class="flow-label">Retrieval Architecture</div>
+            Corpus (660K+ vectors) ➔ Hierarchical Regex Chunking ➔ Hybrid Search (Dense Embeddings + Sparse BM25) ➔ Reciprocal Rank Fusion (RRF) ➔ Statutory Article Overrides ➔ Multi-LLM Router
+          </div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Large-Scale Vector Database:</span> Built production-ready Thai legal RAG system indexing 660,000+ legal text vectors (Supreme Court precedent rulings, Civil/Commercial Code, Criminal Code) on Pinecone Serverless.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Hierarchical Regex Chunking:</span> Engineered custom hierarchical legal chunker (<code>thai_law_splitter</code>) using regex patterns to parse and preserve statutory section, paragraph, and subsection boundaries with automatic metadata injection.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Hybrid Retrieval &amp; Multi-LLM Router:</span> Designed hybrid search combining dense multilingual embeddings and sparse BM25, re-ranked via Reciprocal Rank Fusion (RRF) with statutory article trigger overrides to eliminate false positives; orchestrated multi-LLM failover routing across 4 providers.
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">Pinecone Serverless</span>
+            <span class="badge-chip active">Hybrid RAG</span>
+            <span class="badge-chip">Reciprocal Rank Fusion</span>
+            <span class="badge-chip">BM25</span>
+            <span class="badge-chip">LangGraph</span>
+            <span class="badge-chip">Multi-LLM Router</span>
+            <span class="badge-chip">FastAPI</span>
+            <span class="badge-chip">GCP Cloud Run</span>
+          </div>
+        </div>
+
+        <!-- Project 3: SM_Stock_AIAgent -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Multi-Agent Financial Research Assistant (SM_Stock_AIAgent)</span>
+              <span class="entry-role">Autonomous Agents &amp; Cloud</span>
+            </div>
+            <span class="entry-date">Dec 2025 – Sep 2026</span>
+          </div>
+          <div class="entry-location">
+            Personal Project • <a href="https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent" target="_blank" rel="noopener">GitHub Repository</a>
+          </div>
+
+          <div class="flow-schematic">
+            <div class="flow-label">Multi-Agent Workflow</div>
+            Stock Query ➔ Fundamental Agent + Technical Agent (Deterministic Pandas) + Sentiment Agent ➔ Reviewer Gatekeeper ➔ Executive Decision
+          </div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Autonomous Multi-Agent Orchestration:</span> Architected autonomous multi-agent equity analysis workflow using LangGraph coordinating 4 specialized agents: Fundamental Agent, Technical Analysis Agent (EMA, RSI, MACD), News Sentiment Agent, and Quality Reviewer Gatekeeper.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Deterministic Math Decoupling:</span> Decoupled quantitative calculations from LLM inference by enforcing deterministic Pandas computation for all financial formulas and technical indicators, completely eliminating mathematical hallucinations.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">8-Provider Failover Router &amp; Cloud Hosting:</span> Implemented resilient 8-provider LLM failover router with automatic retry and token cost optimization; deployed on GCP Cloud Run with Cloud Firestore caching.
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">LangGraph</span>
+            <span class="badge-chip active">Deterministic Pandas</span>
+            <span class="badge-chip">8-Provider Failover</span>
+            <span class="badge-chip">FastAPI</span>
+            <span class="badge-chip">Google Cloud Run</span>
+            <span class="badge-chip">Cloud Firestore</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BAR 3: Work Experience
+         ===================================================================== -->
+    <div class="accordion-bar is-collapsed" id="sec-experience">
+      <button class="bar-trigger" onclick="toggleBar(this)">
+        <div class="bar-trigger-left">
+          <div class="bar-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="bar-title">Work Experience</span>
+        </div>
+        <span class="bar-meta">Yourhome Platform &amp; SKYVIV</span>
+      </button>
+      <div class="bar-body">
+
+        <!-- Experience 1: Yourhome Platform -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Yourhome Platform</span>
+              <span class="entry-role">AI Engineer</span>
+            </div>
+            <span class="entry-date">Mar 2026 – Aug 2026</span>
+          </div>
+          <div class="entry-location">Bangkok, Thailand • Real Estate AI Startup</div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Edge Vision &amp; Biometric Platform (StaffLenz AI):</span> Architected a hybrid edge-to-cloud workplace intelligence platform connecting multi-stream RTSP CCTV cameras (Tapo/Hikvision), running 17-keypoint skeleton pose estimation (YOLOv11n-Pose) and 512D ArcFace biometric identification quantized via Intel OpenVINO 2025 FP16. Achieved 60+ FPS real-time tracking on edge CPUs with sub-50ms inference latency and zero cloud GPU costs.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Biometric Stability &amp; Dynamic Spatial Zoning:</span> Engineered an 8-profile multi-angle face enrollment wizard (Frontal, ±30° Profiles, Downward Tilt) and cosine similarity indexing with dynamic thresholding (0.35–0.40) and head-pose angle filtering (Yaw/Pitch/Roll) to eliminate identity drift. Implemented dynamic ray-casting polygon desk zoning to detect workstation occupancy, fatigue/sleep episodes, and unauthorized seating ("Wrong Desk").
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Voice-to-Parameter Ingestion Pipeline:</span> Developed an asynchronous query ingestion pipeline utilizing in-memory FFmpeg stream transcoding (ADTS/AAC to M4A/WAV), low-latency Groq Whisper-large-v3 (&lt;1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode &lt;0.5s with Google Gemini 2.5 Flash fallback), mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Automated QA &amp; Multi-Source ETL Ingestion:</span> Built a multi-agent testing framework using Playwright, Gemini Vision coordinate estimation, and secure SSH tunneling to audit production compatibility scoring against a local Python reference engine; automated multi-channel data ingestion pipelines with TLS emulation (<code>curl_cffi</code>) and Gemini multimodal room style classification (14-color HSL segmentation).
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Production DevOps &amp; Container Footprint:</span> Constructed multi-stage Docker builds utilizing CPU-optimized PyTorch wheels, slashing container image footprint from 2.5 GB to ~150 MB and CI/CD build times from 15 minutes to ~1.5 minutes. Deployed serverless APIs to Google Cloud Run with Cloud Firestore caching and Server-Sent Events (SSE).
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">Intel OpenVINO 2025</span>
+            <span class="badge-chip active">YOLOv11-Pose</span>
+            <span class="badge-chip">ArcFace (512D)</span>
+            <span class="badge-chip">Groq Whisper LPU</span>
+            <span class="badge-chip">FastAPI</span>
+            <span class="badge-chip">Google Cloud Run</span>
+            <span class="badge-chip">MySQL (SSH Tunneling)</span>
+            <span class="badge-chip">Playwright</span>
+          </div>
+        </div>
+
+        <!-- Experience 2: SKYVIV -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Sky Visual Imaging Venture Company Ltd. (SKYVIV)</span>
+              <span class="entry-role">AI &amp; Geospatial Intern</span>
+            </div>
+            <span class="entry-date">May 2024 – Jul 2024</span>
+          </div>
+          <div class="entry-location">Bangkok, Thailand • Aerial Drone &amp; Geospatial Analytics</div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Computer Vision Infrastructure Inspection:</span> Trained and evaluated YOLO and OpenCV computer vision models on high-resolution aerial drone imagery for automated structural crack and defect detection on building facades.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Geospatial Predictive Modeling:</span> Developed Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield forecasting and NDVI vegetation index analysis across multi-temporal satellite and UAV datasets.
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">YOLO</span>
+            <span class="badge-chip active">OpenCV</span>
+            <span class="badge-chip">MATLAB</span>
+            <span class="badge-chip">Random Forest</span>
+            <span class="badge-chip">Gradient Boosting</span>
+            <span class="badge-chip">Geospatial Analytics</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BAR 4: Technical Skills Matrix
+         ===================================================================== -->
+    <div class="accordion-bar is-collapsed" id="sec-skills">
+      <button class="bar-trigger" onclick="toggleBar(this)">
+        <div class="bar-trigger-left">
+          <div class="bar-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="bar-title">Technical Skills Matrix</span>
+        </div>
+        <span class="bar-meta">4 Core Technical Domains</span>
+      </button>
+      <div class="bar-body">
+        <div class="skills-quad">
+          <div class="skill-cell">
+            <div class="skill-cell-heading">Programming &amp; Core Data</div>
+            <div class="badge-wrap" style="margin-top: 6px;">
+              <span class="badge-chip active">Python 3.10-3.13</span>
+              <span class="badge-chip">SQL (MySQL)</span>
+              <span class="badge-chip">Bash / Shell</span>
+              <span class="badge-chip">MATLAB</span>
+              <span class="badge-chip">Pandas &amp; NumPy</span>
+              <span class="badge-chip">Pydantic v2</span>
+              <span class="badge-chip">difflib</span>
+              <span class="badge-chip">Regex</span>
+            </div>
+          </div>
+
+          <div class="skill-cell">
+            <div class="skill-cell-heading">AI, ML &amp; Computer Vision</div>
+            <div class="badge-wrap" style="margin-top: 6px;">
+              <span class="badge-chip active">Intel OpenVINO 2025</span>
+              <span class="badge-chip active">ONNX Runtime (Opset 18)</span>
+              <span class="badge-chip">PyTorch</span>
+              <span class="badge-chip">OpenCV</span>
+              <span class="badge-chip">YOLOv11-Pose / YOLOv8</span>
+              <span class="badge-chip">InsightFace (ArcFace 512D)</span>
+              <span class="badge-chip">PicoDet-S</span>
+              <span class="badge-chip">D-FINE Small</span>
+              <span class="badge-chip">MobileNetV3 / ResNet18</span>
+              <span class="badge-chip">CTC OCR</span>
+            </div>
+          </div>
+
+          <div class="skill-cell">
+            <div class="skill-cell-heading">GenAI, LLMs &amp; Retrieval</div>
+            <div class="badge-wrap" style="margin-top: 6px;">
+              <span class="badge-chip active">Hybrid RAG (Dense + BM25)</span>
+              <span class="badge-chip active">Pinecone Serverless</span>
+              <span class="badge-chip">LangGraph</span>
+              <span class="badge-chip">Reciprocal Rank Fusion (RRF)</span>
+              <span class="badge-chip">Multi-Provider LLM Routers</span>
+              <span class="badge-chip">Groq Cloud (LPU Whisper)</span>
+              <span class="badge-chip">Google Gemini API</span>
+              <span class="badge-chip">Function Calling / JSON Mode</span>
+            </div>
+          </div>
+
+          <div class="skill-cell">
+            <div class="skill-cell-heading">Backend, Cloud &amp; DevOps</div>
+            <div class="badge-wrap" style="margin-top: 6px;">
+              <span class="badge-chip active">FastAPI &amp; Uvicorn</span>
+              <span class="badge-chip active">Docker Containerization</span>
+              <span class="badge-chip">Google Cloud Run</span>
+              <span class="badge-chip">Cloud Firestore</span>
+              <span class="badge-chip">GCP Secret Manager</span>
+              <span class="badge-chip">Cloud Build</span>
+              <span class="badge-chip">MySQL (SSH Tunneling)</span>
+              <span class="badge-chip">Playwright</span>
+              <span class="badge-chip">FFmpeg Transcoding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         BAR 5: Education & Credentials
+         ===================================================================== -->
+    <div class="accordion-bar is-collapsed" id="sec-education">
+      <button class="bar-trigger" onclick="toggleBar(this)">
+        <div class="bar-trigger-left">
+          <div class="bar-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <span class="bar-title">Education &amp; Credentials</span>
+        </div>
+        <span class="bar-meta">Chulalongkorn University • TOEIC 580</span>
+      </button>
+      <div class="bar-body">
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">Chulalongkorn University</span>
+              <span class="entry-role">Bachelor of Engineering in Survey Engineering</span>
+            </div>
+            <span class="entry-date">2021 – 2025</span>
+          </div>
+          <div class="entry-location">Bangkok, Thailand</div>
+          <p class="lead-text" style="margin: 6px 0 0;">
+            <strong>Relevant Coursework:</strong> Artificial Intelligence for Engineers, Geospatial Data Science and Analysis, Numerical Methods, Spatial Database Systems, Photogrammetry &amp; Remote Sensing
+          </p>
+        </div>
+
+        <div class="entry-block" style="border-top: 1px solid var(--border);">
+          <div class="entry-header">
+            <span class="entry-title">Languages &amp; Teamwork Leadership</span>
+          </div>
+          <ul class="bullet-list" style="margin-top: 8px;">
+            <li class="bullet-item"><span class="bullet-bold">English:</span> Professional Working Proficiency (TOEIC Score: <strong>580</strong>)</li>
+            <li class="bullet-item"><span class="bullet-bold">Thai:</span> Native Proficiency</li>
+            <li class="bullet-item"><span class="bullet-bold">Freelance Musician / Band Performer:</span> Live performance coordinator, stage presentation, and agile team communication under high-pressure live environments.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal for Viewing Markdown Resume -->
+  <div class="resume-modal" id="resume-modal" onclick="closeResumeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-sheet-head">
+        <div class="modal-sheet-title">Canonical Markdown Resume (resume.md)</div>
+        <button class="modal-sheet-close" onclick="closeResumeModal()">✕</button>
+      </div>
+      <div class="modal-sheet-body">
+        <pre id="resume-markdown-content"># Kwankhao Sivasomboon
+**Bangkok, Thailand** • (+66) 95-959-6921 • [Kwankhaosiva@gmail.com](mailto:Kwankhaosiva@gmail.com)  
+[linkedin.com/in/kwankhao-sivasomboon](https://linkedin.com/in/kwankhao-sivasomboon) • [github.com/kwankhaosiva-repo](https://github.com/kwankhaosiva-repo) • [Portfolio](https://kwankhaosiva-repo.github.io/Kwankhao_WebCVPort)
+
+---
+
+## Professional Summary
+AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization.
+
+---
+
+## Technical Skills
+- **Programming &amp; Core:** Python, SQL, Bash, MATLAB, Pandas, NumPy
+- **AI/ML &amp; Computer Vision:** PyTorch, OpenCV, OpenVINO (FP16), ONNX Runtime, PicoDet-S, LibreDFINE, YOLOv11/v8, InsightFace (ArcFace), MobileNetV2/V3/V4, CTC OCR, Planar Homography (BEV)
+- **GenAI, LLMs &amp; Retrieval:** Hybrid RAG, LangGraph, Pinecone Serverless, Dense Embeddings, BM25, Reciprocal Rank Fusion (RRF), Multi-LLM Routers, Function Calling / JSON Mode
+- **Backend &amp; Cloud Infrastructure:** FastAPI, Docker, Google Cloud Run, Cloud Firestore, BigQuery, GCP Secret Manager, Cloud Build, MySQL (SSH Tunneling), Playwright, Pydantic
+
+---
+
+## Work Experience
+
+### **Yourhome Platform** | AI Engineer  
+*Bangkok, Thailand* • *Mar 2026 – Aug 2026*
+- **StaffLenz AI — Real-Time Edge Vision Platform (PoC):** Developed and benchmarked an edge-to-cloud vision pipeline combining YOLOv11-Pose, ArcFace (512D), and OpenVINO FP16; achieved 60+ FPS on edge CPUs with sub-50ms inference latency, demonstrating potential to avoid an estimated $750–$1,260/month in cloud GPU costs at a 100-camera scale.
+- **Biometric Stability, Spatial Analytics &amp; Attendance:** Developed an 8-profile multi-angle face enrollment system (Yaw/Pitch/Roll filtering) to minimize identity mismatches alongside polygon desk zoning; prototyped automated attendance tracking for a 100-employee requirement, projected to save ~34 minutes of manual HR check-in daily.
+- **Voice Query Ingestion Pipeline:** Built asynchronous real estate query pipeline utilizing Groq Whisper-large-v3 (&lt;1s Thai STT) and Llama 3.3 70B JSON mode, mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.
+- **Automated QA &amp; Logic Auditing Framework:** Developed Playwright &amp; Python automated QA framework auditing pre-production MySQL database records via secure SSH tunneling across ~1,000 Feng Shui compatibility scoring test cases, compressing QA cycle time from 3 hours to ~30 minutes.
+
+### **Sky Visual Imaging Venture (SKYVIV)** | AI &amp; Geospatial Intern  
+*Bangkok, Thailand* • *May 2024 – Jul 2024*
+- **Aerial CV &amp; Geospatial Modeling:** Trained YOLO and OpenCV crack detection models on aerial drone imagery; built Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield prediction and NDVI analysis.
+
+---
+
+## Selected Engineering Projects
+
+### **Thai &amp; Lao License Plate Recognition &amp; Traffic Analytics** | *Applied Computer Vision*  
+*Sep 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old)
+- Engineered modular multi-stage LPR pipeline using commercially permissive models (PicoDet-S [Apache-2.0], LibreDFINE [MIT], MobileNetV4, CTC OCR) in ONNX Opset 18, avoiding copyleft AGPL licensing constraints.
+- Resolved train-serve distribution shift by aligning input resolution contracts and ambient median padding (+5.8% province accuracy); achieved ~200ms full-pipeline CPU inference (&lt;95ms per component), satisfying the 500ms budget for 3-frame rolling averaging on checkpoint cameras.
+- Benchmarked across 8,296 validation crops: 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy; achieves 86.40% single-frame whole-plate match on 1,872 unseen real plates, scaling to &gt;95.5% via 3–5 frame temporal consensus voting. Developed Lao modules (19 provinces, 99.11% accuracy) and prototyped a 4-point homography lane-straddling detection engine (BEV radar map).
+
+### **Thai Legal Advisory Assistant (RagLaw)** | *Personal Project • Hybrid RAG &amp; LLMs*  
+*Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
+- Indexed 660,000+ legal text vectors on Pinecone Serverless with hierarchical chunking; engineered Statutory Query Transformation resolving colloquial queries into formal articles prior to hybrid dense-BM25 retrieval (RRF).
+- Implemented a LangGraph-based workflow with doc grading and multi-LLM failover routing across 4 cloud providers on GCP Cloud Run.
+
+### **Multi-Agent Financial Research Assistant** | *Personal Project • Autonomous Agents*  
+*Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
+- Built multi-agent equity analysis system (Fundamental, Technical, News, Risk Reviewer) decoupling quantitative formulas into deterministic Pandas calculations to reduce mathematical errors from LLM-generated outputs; deployed on Cloud Run with Firestore.
+
+---
+
+## Education &amp; Credentials
+**Chulalongkorn University** | *Bachelor of Engineering in Survey Engineering* • *2021 – 2025*  
+- **Coursework &amp; Credentials:** AI for Engineers, Geospatial Data Science, Numerical Methods • TOEIC: 580 • Thai (Native)
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Management (Carbon Dark & Swiss Paper Light)
+    const themeBtn = document.getElementById('theme-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('cv_workbench_theme', theme);
+      if (theme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark';
+      } else {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('cv_workbench_theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Linear Accordion Toggle Logic (Simple, Clean, Predictable)
+    function toggleBar(btn) {
+      const bar = btn.closest('.accordion-bar');
+      bar.classList.toggle('is-collapsed');
+    }
+
+    function expandAll() {
+      document.querySelectorAll('.accordion-bar').forEach(b => b.classList.remove('is-collapsed'));
+    }
+
+    function collapseAll() {
+      document.querySelectorAll('.accordion-bar').forEach(b => b.classList.add('is-collapsed'));
+    }
+
+    // Modal Viewer for Canonical Markdown Resume
+    function openResumeModal(e) {
+      if (e) e.preventDefault();
+      const modal = document.getElementById('resume-modal');
+      modal.classList.add('active');
+      fetch('resume.md')
+        .then(r => r.text())
+        .then(t => {
+          document.getElementById('resume-markdown-content').textContent = t;
+        })
+        .catch(err => {
+          // If fetch fails (e.g. running directly via file:// protocol), preserve embedded markdown
+          console.warn('Local file protocol detected; displaying embedded markdown.');
+        });
+    }
+
+    function closeResumeModal(e) {
+      document.getElementById('resume-modal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
