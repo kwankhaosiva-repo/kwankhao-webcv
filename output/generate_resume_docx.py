@@ -123,7 +123,7 @@ def create_resume_docx(output_path):
     r_c5 = p_contact.add_run("  •  Portfolio: ")
     r_c5.font.size = Pt(9)
     r_c5.font.color.rgb = COLOR_MUTED
-    r_c6 = p_contact.add_run("kwankhaosiva-repo.github.io/Kwankhao_WebCVPort")
+    r_c6 = p_contact.add_run("kwankhaosiva-repo.github.io/kwankhao-webcv")
     r_c6.font.size = Pt(9)
     r_c6.font.color.rgb = COLOR_LINK
 

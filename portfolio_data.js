@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
       "phone": "(+66) 95-959-6921",
       "linkedin": "https://linkedin.com/in/kwankhao-sivasomboon",
       "github": "https://github.com/kwankhaosiva-repo",
-      "website": "https://kwankhaosiva-repo.github.io/Kwankhao_WebCVPort",
+      "website": "https://kwankhaosiva-repo.github.io/kwankhao-webcv/",
       "location": "Bangkok, Thailand"
     },
     "summary": "AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.",
