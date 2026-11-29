@@ -261,21 +261,16 @@ COMPANY_PROJECTS = [
             "Python", "MATLAB", "Pandas", "NumPy", "Scikit-Learn", "Rasterio", "Geopandas", "Matplotlib"
         ],
         "featured": False
-    }
-]
-
-# ==============================================================================
-# 2. INDEPENDENT PROJECTS (Priority 2: Personal Showcase & Open Source Code)
-# ==============================================================================
-PERSONAL_PROJECTS = [
+    },
     {
         "id": "thai-lpr-deep-learning-ocr",
         "title": "Multi-Country License Plate Recognition (Thai & Lao LPR) & Traffic Analytics",
-        "type": "personal",
+        "type": "company",
         "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+        "companyName": "TELEWORK INTEGRATION",
         "category": "cv-edge",
         "categoryLabel": "Computer Vision & Deep Learning",
-        "badge": "Project-Based",
+        "badge": "Project-Based · TELEWORK",
         "image": "assets/LPR.jpeg",
         "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
         "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
@@ -388,7 +383,13 @@ PERSONAL_PROJECTS = [
         }"""
         },
         "featured": True
-    },
+    }
+]
+
+# ==============================================================================
+# 2. INDEPENDENT PROJECTS (Priority 2: Personal Showcase & Open Source Code)
+# ==============================================================================
+PERSONAL_PROJECTS = [
     {
         "id": "thai-legal-retrieval-hybrid-rag",
         "title": "Thai Legal Retrieval & Hybrid RAG Chatbot (Multi-Channel)",

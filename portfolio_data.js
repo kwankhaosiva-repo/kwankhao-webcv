@@ -450,17 +450,16 @@ window.PORTFOLIO_DATA = {
         "Matplotlib"
       ],
       "featured": false
-    }
-  ],
-  "personalProjects": [
+    },
     {
       "id": "thai-lpr-deep-learning-ocr",
       "title": "Multi-Country License Plate Recognition (Thai & Lao LPR) & Traffic Analytics",
-      "type": "personal",
+      "type": "company",
       "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
       "category": "cv-edge",
       "categoryLabel": "Computer Vision & Deep Learning",
-      "badge": "Project-Based",
+      "badge": "Project-Based · TELEWORK",
       "image": "assets/LPR.jpeg",
       "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
       "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
@@ -528,7 +527,9 @@ window.PORTFOLIO_DATA = {
         "code": "class MultiCountryLPRPipeline:\n    def __init__(self, config: Config):\n        # 100% Commercially Permissive Architecture (Apache-2.0 / MIT / BSD-3)\n        self.plate_detector = DFineDetector(config.MODEL_1_PATH)       # D-FINE-Nano / PicoDet-S\n        self.corner_regressor = CornerRegressor(config.CORNER_PATH)   # MobileNetV3 Keypoint (8 coords)\n        self.country_cls = CountryClassifier(config.COUNTRY_PATH)     # MobileNetV3-Small (TH vs LA)\n        self.comp_detector = DFineDetector(config.MODEL_2_PATH)       # 'plate_char' & 'province'\n        self.char_box_detector = RFDetector(config.MODEL_3A_PATH)     # RF-DETR-Base char boxes\n        self.char_cls = MobileNetV2CharClassifier(num_classes=50)     # v4: 99.71% Top-1 / 99.91% Top-3\n        self.ctc_ocr = ResNetBiLSTMCTC(num_classes=71)                # Continuous sequence OCR\n        self.thai_prov_model = ResNet34Grayscale(num_classes=77)      # v4: 99.90% Val Top-1 (leak-free split)\n        self.cloud_storage = CloudStorageManager(config)              # Firestore + BigQuery async worker\n\n    def process_frame(self, frame: np.ndarray) -> dict:\n        # Stage 1: Plate Localization & Smart 12% Margin Padding\n        plate_box = self.plate_detector.predict(frame)\n        plate_crop = extract_margin_crop(frame, plate_box, margin=0.12)\n\n        # Stage 1.1: 4-Corner Continuous Coordinate Regression (3.2ms)\n        corners = self.corner_regressor.predict(plate_crop) # [TL, TR, BR, BL]\n        canonical_plate = cv2.warpPerspective(plate_crop, cv2.getPerspectiveTransform(corners, TARGET_320x160))\n\n        # Stage 1.5: Country / Layout Classifier (99.9% Accuracy)\n        is_lao = self.country_cls.predict(canonical_plate) == 1\n\n        # Stage 2: Flip-and-Detect Workflow for Inverted Lao Geometry\n        detect_target = cv2.flip(canonical_plate, 0) if is_lao else canonical_plate\n        components = self.comp_detector.predict(detect_target)\n\n        # Stage 3A & 3B: Dual-Engine Character OCR + 77-Province Classification\n        chars_crop = invert_box(components['chars'], canonical_plate.shape) if is_lao else components['chars']\n        char_boxes = self.char_box_detector.predict(chars_crop)   # RF-DETR-Base localization\n        chars_text = self.dual_engine_recognize(chars_crop, char_boxes)  # Method A+C Spatial Fusion\n        province_name = self.classify_province(components['province'], is_lao=is_lao)\n\n        # Stage 4: DLT Legal Syntax Invariant Guard\n        validated_plate = PlateLabelValidator.validate_format(chars_text)\n\n        # Async cloud persistence: Firestore + BigQuery (0ms added inference latency)\n        self.cloud_storage.submit_async(result)\n\n        return {\n            \"country\": \"LA\" if is_lao else \"TH\",\n            \"plate_number\": validated_plate,\n            \"province\": province_name,\n            \"latency_ms\": 78.4\n        }"
       },
       "featured": true
-    },
+    }
+  ],
+  "personalProjects": [
     {
       "id": "thai-legal-retrieval-hybrid-rag",
       "title": "Thai Legal Retrieval & Hybrid RAG Chatbot (Multi-Channel)",
@@ -1067,11 +1068,12 @@ window.PORTFOLIO_DATA = {
     {
       "id": "thai-lpr-deep-learning-ocr",
       "title": "Multi-Country License Plate Recognition (Thai & Lao LPR) & Traffic Analytics",
-      "type": "personal",
+      "type": "company",
       "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
       "category": "cv-edge",
       "categoryLabel": "Computer Vision & Deep Learning",
-      "badge": "Project-Based",
+      "badge": "Project-Based · TELEWORK",
       "image": "assets/LPR.jpeg",
       "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
       "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
@@ -1427,8 +1429,8 @@ window.PORTFOLIO_DATA = {
   ],
   "stats": {
     "totalProjects": 14,
-    "companyProjectsCount": 10,
-    "personalProjectsCount": 4,
+    "companyProjectsCount": 11,
+    "personalProjectsCount": 3,
     "ocrAccuracy": "81.80%",
     "ragGrounding": "Hybrid RRF",
     "sttLatency": "< 320ms"
