@@ -5,15 +5,15 @@
 ---
 
 ## Professional Summary
-AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.
+AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.
 
 ---
 
 ## Technical Skills
-- **Programming & Core:** Python, SQL, Bash, MATLAB, Pandas, NumPy
-- **AI/ML & Computer Vision:** PyTorch, OpenCV, OpenVINO (FP16), ONNX Runtime, PicoDet-S, LibreDFINE, YOLOv11/v8, InsightFace (ArcFace 512D), MobileNetV2/V3/V4, ResNet18, CTC OCR, Planar Homography (BEV)
-- **GenAI, LLMs & Retrieval:** Hybrid RAG, LangChain, LangGraph, Multi-Agent Orchestration, Pinecone Serverless, Dense Embeddings, BM25, Reciprocal Rank Fusion (RRF), Multi-Provider LLM Routers, Function Calling / JSON Mode
-- **Backend & Cloud Infrastructure:** FastAPI, Uvicorn, Docker, Google Cloud Run, Cloud Firestore, Google BigQuery, GCP Secret Manager, Cloud Build, MySQL (SSH Tunneling), Playwright, FFmpeg, Pydantic, Regex, REST APIs, Git
+- **Programming & Data:** Python, SQL, Pandas, NumPy, MATLAB
+- **AI & Computer Vision:** PyTorch, OpenCV, YOLO, Object Detection, OCR, OpenVINO, ONNX Runtime
+- **GenAI & Retrieval:** LLM Applications, RAG, LangGraph, Embeddings, BM25, Pinecone
+- **Backend & Cloud:** FastAPI, REST APIs, Docker, Google Cloud Run, MySQL, BigQuery, Firestore
 
 ---
 
@@ -28,20 +28,24 @@ AI Engineer with hands-on experience developing computer vision systems, LLM app
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | AI & Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*
-- **Computer Vision Infrastructure Inspection:** Trained and evaluated YOLO and OpenCV object detection models on high-resolution aerial drone imagery for automated structural crack and defect detection.
-- **Geospatial Predictive Modeling:** Developed Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield forecasting and NDVI vegetation index analysis across multi-temporal satellite datasets.
+- **Computer Vision Infrastructure Inspection & LiDAR:** Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
+- **Geospatial Predictive Modeling:** Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral, NDVI, and multi-temporal geospatial data.
+
+---
+
+## Project-Based Experience
+
+### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
+*Bangkok, Thailand* • *Project engagements: Sep 2025 & Sep 2026 – Present*
+- Engineered a 2-stage plate localization and rectification workflow (PicoDet-S rectangular plate detection followed by MobileNetV3 4-corner keypoint regression for perspective transform) and explicit Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) exported to ONNX (Opset 18), avoiding AGPL copyleft licensing constraints.
+- Exported production Lao LPR recognition models to ONNX for integration into existing transport-sector software for Department of Land Transport operations, and standardized a commercially permissive Thai pipeline on PicoDet-S at ~200ms per plate on CPU (<=200ms latency target).
+- Evaluated across 2,300+ combined validation crops (77 Thai + 19 Lao provinces), achieving 99.42% character recall, 98.80% province accuracy, and 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus).
+- Developing a highway lane-straddling detection engine (`lane_engine.py`) for production deployment utilizing 4-point planar corridor calibration ($3.5\text{m} \times 35\text{m}$) and shadow-immune cab/wheel baseline geometry on a top-down Bird's Eye View (BEV) radar plane.
+- Implemented high-throughput asynchronous persistence streaming plate crops and detection metadata to Cloud Firestore and BigQuery without blocking the real-time inference loop.
 
 ---
 
 ## Selected Engineering Projects
-
-### **Thai & Lao License Plate Recognition & Traffic Analytics** | *Applied Computer Vision*  
-*Sep 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old)
-- Designed modular multi-stage LPR pipeline using 100% commercially permissive architectures (PicoDet-S [Apache-2.0], LibreDFINE-Nano [MIT], MobileNetV4, CTC OCR) exported to ONNX (Opset 18) to avoid copyleft AGPL licensing constraints inherent in standard YOLO models.
-- Resolved train-serve distribution shift by standardizing preprocessing contracts (dynamic ambient median background padding and native stretch resolution parity), improving provincial classification accuracy by +5.8% and stabilizing CPU inference at ~75–95ms for detection stages (~200ms full-pipeline).
-- Evaluated across 2,300+ combined validation crops (77 Thai + 19 Lao provinces), achieving 99.42% character recall, 98.80% province accuracy, and 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus).
-- Prototyped a highway lane straddling detection engine (`lane_engine.py`) utilizing 4-point planar corridor calibration ($3.5\text{m} \times 35\text{m}$) and shadow-immune cab/wheel baseline geometry; projected vehicle footprints onto a top-down Bird's Eye View (BEV) radar plane to evaluate lane boundary crossings.
-- Implemented high-throughput asynchronous persistence streaming plate crops and detection metadata to Cloud Firestore and BigQuery without blocking the real-time inference loop.
 
 ### **Thai Legal Advisory Assistant (RagLaw)** | *Personal Project • Hybrid RAG & LLMs*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
@@ -61,7 +65,6 @@ AI Engineer with hands-on experience developing computer vision systems, LLM app
 ## Education
 **Chulalongkorn University**, Bangkok, Thailand  
 *Bachelor of Engineering in Survey Engineering* • *2021 – 2025*  
-- **Relevant Coursework:** Artificial Intelligence for Engineers, Geospatial Data Science and Analysis, Numerical Methods, Spatial Database Systems
 
 ---
 

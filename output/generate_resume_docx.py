@@ -193,8 +193,8 @@ def create_resume_docx(output_path):
     p_sum.paragraph_format.space_after = Pt(4)
     p_sum.paragraph_format.line_spacing = 1.14
     r_sum = p_sum.add_run(
-        "AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. "
-        "Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization. "
+        "AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. "
+        "Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency. "
         "Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, "
         "building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery."
     )
@@ -203,10 +203,10 @@ def create_resume_docx(output_path):
     # 2. SKILLS
     add_section_heading("Technical Skills")
     skills_data = [
-        ("Programming & Core", "Python, SQL, Bash, MATLAB, Pandas, NumPy"),
-        ("AI/ML & Computer Vision", "PyTorch, OpenCV, OpenVINO (FP16), ONNX Runtime, PicoDet-S, LibreDFINE, YOLOv11/v8, InsightFace (ArcFace 512D), MobileNetV2/V3/V4, ResNet18, CTC OCR, Planar Homography (BEV)"),
-        ("GenAI, LLMs & Retrieval", "Hybrid RAG, LangChain, LangGraph, Multi-Agent Orchestration, Pinecone Serverless, Dense Embeddings, BM25, Reciprocal Rank Fusion (RRF), Multi-Provider LLM Routers, Function Calling / JSON Mode"),
-        ("Backend & Cloud Infrastructure", "FastAPI, Uvicorn, Docker, Google Cloud Run, Cloud Firestore, Google BigQuery, GCP Secret Manager, Cloud Build, MySQL (SSH Tunneling), Playwright, FFmpeg, Pydantic, Regex, REST APIs, Git"),
+        ("Programming & Data", "Python, SQL, Pandas, NumPy, MATLAB"),
+        ("AI & Computer Vision", "PyTorch, OpenCV, YOLO, Object Detection, OCR, OpenVINO, ONNX Runtime"),
+        ("GenAI & Retrieval", "LLM Applications, RAG, LangGraph, Embeddings, BM25, Pinecone"),
+        ("Backend & Cloud", "FastAPI, REST APIs, Docker, Google Cloud Run, MySQL, BigQuery, Firestore"),
     ]
 
     for category, skill_list in skills_data:
@@ -255,35 +255,33 @@ def create_resume_docx(output_path):
     # SKYVIV
     add_item_subheading("Sky Visual Imaging Venture (SKYVIV)  |  AI & Geospatial Intern", "May 2024 – Jul 2024", "Bangkok, Thailand")
     add_bullet(
-        "Computer Vision Infrastructure Inspection",
-        "Trained and evaluated YOLO and OpenCV object detection models on high-resolution aerial drone imagery for automated structural crack and defect detection."
+        "Computer Vision Infrastructure Inspection & LiDAR",
+        "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows."
     )
     add_bullet(
         "Geospatial Predictive Modeling",
-        "Developed Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield forecasting and NDVI vegetation index analysis across multi-temporal satellite datasets."
+        "Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral, NDVI, and multi-temporal geospatial data."
     )
 
     # PAGE BREAK FOR CRISP 2-PAGE LAYOUT
     doc.add_page_break()
 
-    # 4. SELECTED ENGINEERING PROJECTS
-    add_section_heading("Selected Engineering Projects", space_before=2)
-
-    # Thai & Lao LPR Engine
+    # 3B. PROJECT-BASED EXPERIENCE
+    add_section_heading("Project-Based Experience", space_before=2)
     add_item_subheading(
-        "Thai & Lao License Plate Recognition & Traffic Analytics",
-        "Sep 2025 – Sep 2026",
-        "Applied Computer Vision  |  github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old"
+        "TELEWORK INTEGRATION COMPANY LIMITED  |  AI Engineer (Project-based)",
+        "Project engagements: Sep 2025 & Sep 2026 – Present",
+        "Bangkok, Thailand"
     )
     add_bullet(
-        "Commercially Permissive Multi-Stage Architecture",
-        "Designed modular multi-stage LPR pipeline using 100% commercially permissive architectures (PicoDet-S [Apache-2.0], LibreDFINE-Nano [MIT], "
-        "MobileNetV4, CTC OCR) exported to ONNX (Opset 18) to avoid copyleft AGPL licensing constraints inherent in standard YOLO models."
+        "2-Stage Localization & Permissive Architecture",
+        "Engineered a 2-stage plate localization and rectification workflow (PicoDet-S rectangular plate detection followed by MobileNetV3 4-corner keypoint regression "
+        "for perspective transform) and explicit Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) exported to ONNX (Opset 18), avoiding AGPL constraints."
     )
     add_bullet(
-        "Train-Serve Contract Parity & CPU Latency",
-        "Resolved train-serve distribution shift by standardizing preprocessing contracts (dynamic ambient median background padding and native stretch resolution parity), "
-        "improving provincial classification accuracy by +5.8% and stabilizing CPU inference at ~75–95ms for detection stages (~200ms full-pipeline)."
+        "Model Delivery & <=200ms CPU Latency",
+        "Exported production Lao LPR recognition models to ONNX for integration into existing transport-sector software for Department of Land Transport operations, "
+        "and standardized a commercially permissive Thai pipeline on PicoDet-S at ~200ms per plate on CPU (<=200ms target)."
     )
     add_bullet(
         "Combined Multi-Country Benchmark",
@@ -292,14 +290,17 @@ def create_resume_docx(output_path):
     )
     add_bullet(
         "Highway Lane Straddling & BEV Homography Engine",
-        "Prototyped a highway lane straddling detection engine (lane_engine.py) utilizing 4-point planar corridor calibration (3.5m x 35m) "
-        "and shadow-immune cab/wheel baseline geometry; projected vehicle footprints onto a top-down Bird's Eye View (BEV) radar plane to evaluate lane boundary crossings."
+        "Developing a highway lane-straddling detection engine (lane_engine.py) for production deployment utilizing 4-point planar corridor calibration (3.5m x 35m) "
+        "and shadow-immune cab/wheel baseline geometry on a top-down Bird's Eye View (BEV) radar plane."
     )
     add_bullet(
         "Cloud Persistence Architecture",
         "Implemented high-throughput asynchronous persistence streaming plate crops and detection metadata to Cloud Firestore and BigQuery "
         "without blocking the real-time inference loop."
     )
+
+    # 4. SELECTED ENGINEERING PROJECTS
+    add_section_heading("Selected Engineering Projects", space_before=4)
 
     # Thai Legal RAG (RagLaw)
     add_item_subheading(
@@ -347,16 +348,6 @@ def create_resume_docx(output_path):
         "2021 – 2025",
         "Bachelor of Engineering in Survey Engineering  |  Bangkok, Thailand"
     )
-    p_course = doc.add_paragraph()
-    p_course.paragraph_format.left_indent = Inches(0.25)
-    p_course.paragraph_format.first_line_indent = Inches(-0.15)
-    p_course.paragraph_format.space_before = Pt(0)
-    p_course.paragraph_format.space_after = Pt(2)
-    p_course.paragraph_format.line_spacing = 1.10
-    r_cc = p_course.add_run("•  Relevant Coursework: ")
-    r_cc.font.bold = True
-    r_cc.font.color.rgb = COLOR_ACCENT
-    p_course.add_run("Artificial Intelligence for Engineers, Geospatial Data Science and Analysis, Numerical Methods, Spatial Database Systems")
 
     # 6. ADDITIONAL
     add_section_heading("Additional Credentials & Languages", space_before=4)
@@ -426,9 +417,12 @@ def create_single_page_resume_docx(output_path):
     p_contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_contact.paragraph_format.space_before = Pt(0)
     p_contact.paragraph_format.space_after = Pt(3.5)
-    r_c1 = p_contact.add_run("Bangkok, Thailand  •  (+66) 95-959-6921  •  Kwankhaosiva@gmail.com  •  linkedin.com/in/kwankhao-sivasomboon  •  github.com/kwankhaosiva-repo")
-    r_c1.font.size = Pt(8.3)
+    r_c1 = p_contact.add_run("Bangkok, Thailand  •  (+66) 95-959-6921  •  Kwankhaosiva@gmail.com  •  linkedin.com/in/kwankhao-sivasomboon\n")
+    r_c1.font.size = Pt(8.2)
     r_c1.font.color.rgb = COLOR_MUTED
+    r_c2 = p_contact.add_run("GitHub: github.com/kwankhaosiva-repo  •  Portfolio: kwankhaosiva-repo.github.io/kwankhao-webcv")
+    r_c2.font.size = Pt(8.2)
+    r_c2.font.color.rgb = COLOR_MUTED
 
     def add_sec_heading(title):
         p = doc.add_paragraph()
@@ -496,17 +490,17 @@ def create_single_page_resume_docx(output_path):
     p_sum.paragraph_format.space_after = Pt(2.0)
     p_sum.paragraph_format.line_spacing = 1.08
     p_sum.add_run(
-        "AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. "
-        "Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization."
+        "AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. "
+        "Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency."
     )
 
     # 2. Skills
     add_sec_heading("Technical Skills")
     skills = [
-        ("Programming & Core", "Python, SQL, Bash, MATLAB, Pandas, NumPy"),
-        ("AI/ML & Computer Vision", "PyTorch, OpenCV, OpenVINO (FP16), ONNX Runtime, PicoDet-S, LibreDFINE, YOLOv11/v8, InsightFace (ArcFace), MobileNetV2/V3/V4, CTC OCR, Planar Homography (BEV)"),
-        ("GenAI, LLMs & Retrieval", "Hybrid RAG, LangGraph, Pinecone Serverless, Dense Embeddings, BM25, Reciprocal Rank Fusion (RRF), Multi-LLM Routers, Function Calling / JSON Mode"),
-        ("Backend & Cloud Infrastructure", "FastAPI, Docker, Google Cloud Run, Cloud Firestore, BigQuery, GCP Secret Manager, Cloud Build, MySQL (SSH Tunneling), Playwright, Pydantic, Regex"),
+        ("Programming & Data", "Python, SQL, Pandas, NumPy, MATLAB"),
+        ("AI & Computer Vision", "PyTorch, OpenCV, YOLO, Object Detection, OCR, OpenVINO, ONNX Runtime"),
+        ("GenAI & Retrieval", "LLM Applications, RAG, LangGraph, Embeddings, BM25, Pinecone"),
+        ("Backend & Cloud", "FastAPI, REST APIs, Docker, Google Cloud Run, MySQL, BigQuery, Firestore"),
     ]
     for c, s in skills:
         p_s = doc.add_paragraph()
@@ -522,68 +516,68 @@ def create_single_page_resume_docx(output_path):
     add_sec_heading("Work Experience")
     add_subheading("Yourhome Platform  |  AI Engineer", "Mar 2026 – Aug 2026", "Bangkok, Thailand")
     add_b(
-        "StaffLenz AI — Real-Time Edge Vision Platform (PoC)",
-        "Developed and benchmarked an edge-to-cloud vision pipeline combining YOLOv11-Pose, ArcFace (512D), and OpenVINO FP16; "
-        "achieved 60+ FPS on edge CPUs with sub-50ms inference latency, demonstrating potential to avoid an estimated $750–$1,260/month in cloud GPU costs at a 100-camera scale."
+        "Real-Time Edge AI & Face Recognition",
+        "Developed and benchmarked a real-time edge AI system for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, "
+        "achieving 60+ FPS and sub-50ms inference latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale."
     )
     add_b(
-        "Biometric Stability, Spatial Analytics & Attendance",
-        "Developed an 8-profile multi-angle face enrollment system (Yaw/Pitch/Roll filtering) to minimize identity mismatches alongside polygon "
-        "desk zoning; prototyped automated attendance tracking for a 100-employee requirement, projected to save ~34 minutes of manual HR check-in daily."
+        "Face Enrollment & Attendance System",
+        "Developed a multi-angle face enrollment system with 8 reference profiles to improve recognition reliability alongside desk location tracking, "
+        "prototyped for a 100-employee requirement (~34 minutes of manual HR check-in saved daily)."
     )
     add_b(
-        "Voice Query Ingestion Pipeline",
-        "Built asynchronous real estate query pipeline utilizing Groq Whisper-large-v3 (<1s Thai STT) and Llama 3.3 70B JSON mode, "
-        "mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering."
+        "Voice-Based Database Search",
+        "Built a voice search system using Thai speech recognition (Groq Whisper) and LLMs (Llama 3.3) to convert spoken queries into 25+ database filter parameters "
+        "with ~2–3s end-to-end cloud latency."
     )
     add_b(
-        "Automated QA & Logic Auditing Framework",
-        "Developed Playwright & Python automated QA framework auditing pre-production MySQL database records via secure SSH tunneling across ~1,000 Feng Shui "
-        "compatibility scoring test cases, compressing QA cycle time from 3 hours to ~30 minutes."
+        "Automated Testing & Data Validation",
+        "Developed a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, reducing the validation cycle from 3 hours to 30 minutes."
     )
 
     add_subheading("Sky Visual Imaging Venture (SKYVIV)  |  AI & Geospatial Intern", "May 2024 – Jul 2024", "Bangkok, Thailand")
     add_b(
-        "Aerial CV & Geospatial Modeling",
-        "Trained YOLO and OpenCV crack detection models on aerial drone imagery; built Random Forest and Gradient Boosting regression models "
-        "in MATLAB for agricultural crop-yield prediction and NDVI analysis."
+        "",
+        "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows."
+    )
+    add_b(
+        "",
+        "Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral and geospatial data."
+    )
+
+    # 3B. Project-Based Experience
+    add_sec_heading("Project-Based Experience")
+    add_subheading("TELEWORK INTEGRATION COMPANY LIMITED  |  AI Engineer (Project-based)", "Project engagements: Sep 2025 & Sep 2026 – Present", "Bangkok, Thailand")
+    add_b(
+        "Multi-Country License Plate Recognition",
+        "Developed a license plate recognition system supporting Thai and Lao vehicles using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy."
+    )
+    add_b(
+        "Deployment Readiness & CPU Optimization",
+        "Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S), achieving ~200ms processing time per plate on CPU."
+    )
+    add_b(
+        "Vehicle Lane-Straddling Detection",
+        "Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images."
     )
 
     # 4. Projects
     add_sec_heading("Selected Engineering Projects")
-    add_subheading("Thai & Lao License Plate Recognition & Traffic Analytics", "Sep 2025 – Sep 2026", "Applied Computer Vision  |  github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old")
-    add_b(
-        "",
-        "Engineered modular multi-stage LPR pipeline using commercially permissive models (PicoDet-S [Apache-2.0], LibreDFINE [MIT], MobileNetV4, CTC OCR) "
-        "exported to ONNX (Opset 18), avoiding copyleft AGPL licensing constraints."
-    )
-    add_b(
-        "",
-        "Resolved train-serve distribution shift via input resolution parity and ambient median padding (+5.8% accuracy); "
-        "achieved ~200ms full-pipeline CPU inference (<95ms per component) within the 500ms checkpoint time budget."
-    )
-    add_b(
-        "",
-        "Evaluated across 2,300+ combined Thai & Lao validation crops, achieving 99.42% character recall, 98.80% province accuracy, "
-        "and 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus); prototyped a 4-point homography lane-straddling detection engine."
-    )
-
     add_subheading("Thai Legal Advisory Assistant (RagLaw)", "Mar 2026 – Sep 2026", "Personal Project • Hybrid RAG & LLMs  |  github.com/kwankhaosiva-repo/RAG_Local_Law-old")
     add_b(
-        "Statutory Transformation & RAG",
-        "Indexed 660,000+ legal text vectors on Pinecone Serverless with hierarchical chunking; engineered Statutory Query Transformation "
-        "resolving colloquial queries into formal articles prior to hybrid dense-BM25 retrieval (RRF)."
+        "Hybrid Legal RAG System",
+        "Built a Thai legal RAG system with over 660,000 text vectors on Pinecone using hybrid retrieval (dense embeddings and BM25) to improve legal document search and query matching."
     )
     add_b(
-        "Multi-LLM Failover Router",
-        "Implemented a LangGraph-based workflow with doc grading and multi-LLM failover routing across 4 cloud providers on GCP Cloud Run."
+        "Multi-LLM Workflow & Cloud Deployment",
+        "Implemented a LangGraph workflow with document relevance checking and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
     )
 
     add_subheading("Multi-Agent Financial Research Assistant", "Dec 2025 – Sep 2026", "Personal Project • Autonomous Agents  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
-        "Deterministic Math & Multi-Agent Flow",
-        "Built multi-agent equity analysis system (Fundamental, Technical, News, Risk Reviewer) decoupling quantitative formulas into deterministic "
-        "Pandas calculations to reduce mathematical errors from LLM-generated outputs; deployed on Cloud Run with Firestore."
+        "Multi-Agent Equity Analysis",
+        "Developed a multi-agent financial research system covering fundamental analysis, technical indicators, news, and risk review; "
+        "integrated deterministic Pandas calculations to reduce reliance on LLM-generated numerical outputs, deployed on Cloud Run with Firestore."
     )
 
     # 5. Education
@@ -595,10 +589,10 @@ def create_single_page_resume_docx(output_path):
     p_ed.paragraph_format.space_before = Pt(0)
     p_ed.paragraph_format.space_after = Pt(0.5)
     p_ed.paragraph_format.line_spacing = 1.04
-    r_ed = p_ed.add_run("• Coursework & Credentials: ")
+    r_ed = p_ed.add_run("• Credentials: ")
     r_ed.font.bold = True
     r_ed.font.color.rgb = COLOR_ACCENT
-    p_ed.add_run("AI for Engineers, Geospatial Data Science, Numerical Methods  |  TOEIC: 580  |  Thai (Native)")
+    p_ed.add_run("TOEIC: 580  |  Thai (Native)")
 
     doc.save(output_path)
     print(f"Successfully generated ATS 1-page resume at {output_path}")
@@ -644,9 +638,12 @@ def create_data_resume_docx(output_path):
     p_contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_contact.paragraph_format.space_before = Pt(0)
     p_contact.paragraph_format.space_after = Pt(3.5)
-    r_c1 = p_contact.add_run("Bangkok, Thailand  •  (+66) 95-959-6921  •  Kwankhaosiva@gmail.com  •  linkedin.com/in/kwankhao-sivasomboon  •  github.com/kwankhaosiva-repo")
-    r_c1.font.size = Pt(8.3)
+    r_c1 = p_contact.add_run("Bangkok, Thailand  •  (+66) 95-959-6921  •  Kwankhaosiva@gmail.com  •  linkedin.com/in/kwankhao-sivasomboon\n")
+    r_c1.font.size = Pt(8.2)
     r_c1.font.color.rgb = COLOR_MUTED
+    r_c2 = p_contact.add_run("GitHub: github.com/kwankhaosiva-repo  •  Portfolio: kwankhaosiva-repo.github.io/kwankhao-webcv")
+    r_c2.font.size = Pt(8.2)
+    r_c2.font.color.rgb = COLOR_MUTED
 
     def add_sec_heading(title):
         p = doc.add_paragraph()
@@ -714,19 +711,18 @@ def create_data_resume_docx(output_path):
     p_sum.paragraph_format.space_after = Pt(2.0)
     p_sum.paragraph_format.line_spacing = 1.08
     p_sum.add_run(
-        "Data Analyst with an engineering background from Chulalongkorn University, with practical experience in Python (Pandas, NumPy, SciPy) and SQL (MySQL, BigQuery). "
-        "Experienced in relational database queries, statistical feature modeling, geospatial coordinate transformations, and data ingestion and automation "
-        "workflows using MySQL and Cloud Firestore. Demonstrated ability to develop automated QA audit frameworks that validate business logic against database records, "
-        "reducing validation time from 3 hours to 30 minutes."
+        "Data and AI professional with experience in Python, SQL, data analysis, and machine learning. "
+        "Skilled in data processing, predictive modeling, and developing automated workflows to support data-driven analysis and improve operational efficiency. "
+        "Experienced in working with structured data, analytical applications, and AI-powered solutions."
     )
 
     # 2. Skills
     add_sec_heading("Technical Skills")
     skills = [
-        ("Programming & Data Manipulation", "Python, SQL (MySQL, PostgreSQL, BigQuery SQL), Pandas, NumPy, SciPy, MATLAB, Bash, Regex, JSON/Parquet"),
-        ("Statistical Modeling & Analytics", "Predictive Regression (Random Forest, Gradient Boosting), Time-Series NDVI Analysis, Feature Engineering, Relational Data Validation, Spatial Homography & Coordinate Mapping"),
-        ("Data Integration & Automation", "Data Ingestion & Automation, Google BigQuery, Cloud Firestore, MySQL (SSH Tunneling), REST APIs, Data Schema Validation, Playwright QA Database Auditing"),
-        ("DevOps, BI & Tooling", "Docker, GCP Cloud Run, GCP Secret Manager, Git, Jupyter Notebooks, GSpread / Google Sheets Automation, QGIS"),
+        ("Programming & Data", "Python, SQL (MySQL, BigQuery), Pandas, NumPy, SciPy, MATLAB"),
+        ("Analytics & Modeling", "Predictive Modeling (Random Forest, Gradient Boosting), Time-Series Analysis, Feature Engineering, Relational Data Validation"),
+        ("Data Integration & Automation", "Data Ingestion & Automation, BigQuery, Cloud Firestore, MySQL, REST APIs, Playwright QA Auditing"),
+        ("Cloud & Tooling", "Docker, Google Cloud Run, Git, Jupyter Notebooks, Google Sheets Automation, QGIS"),
     ]
     for c, s in skills:
         p_s = doc.add_paragraph()
@@ -742,64 +738,65 @@ def create_data_resume_docx(output_path):
     add_sec_heading("Work Experience")
     add_subheading("Yourhome Platform  |  AI Engineer", "Mar 2026 – Aug 2026", "Bangkok, Thailand")
     add_b(
-        "StaffLenz AI — Unit Economics & Spatial Analytics",
-        "Modeled edge-vs-cloud infrastructure economics for an RTSP vision analytics pipeline, validating CPU feasibility to avoid an estimated "
-        "$750–$1,260/month in cloud GPU costs at a 100-camera scale; prototyped polygon desk attendance tracking projected to save ~34 minutes of manual HR check-in daily."
+        "Edge AI & Infrastructure Cost Analysis",
+        "Evaluated edge CPU vs. cloud GPU economics for a real-time vision system, demonstrating potential savings of $750–$1,260/month at a 100-camera scale; "
+        "prototyped attendance tracking projected to save ~34 minutes of manual HR check-in daily."
     )
     add_b(
-        "Algorithmic Real Estate Scoring & Feature Modeling",
-        "Developed multi-factor property scoring models evaluating transit walking matrices (OSRM / Maps APIs), amenity density, "
-        "and price/sqm statistical distribution relative to neighborhood baselines; maintained data sync between MySQL and Cloud Firestore."
+        "Property Scoring & Data Sync",
+        "Developed multi-factor real estate scoring models using transit walking distances, amenity density, and price-per-sqm baselines; "
+        "maintained data synchronization between MySQL and Cloud Firestore."
     )
     add_b(
-        "Automated QA & Data Consistency Auditing",
-        "Developed Playwright & Python data audit framework across ~1,000 algorithmic scoring test cases, validating production database records "
-        "against reference math and compressing QA validation cycle from 3 hours to ~30 minutes (6x faster)."
+        "Automated Testing & Data Validation",
+        "Built a Python and Playwright validation framework across ~1,000 test cases to verify MySQL database records against reference calculations, "
+        "reducing QA validation time from 3 hours to 30 minutes (6x faster)."
     )
     add_b(
-        "Voice-to-Data Ingestion & Parameter Extraction",
-        "Built asynchronous voice query pipeline utilizing Groq Whisper and LLM JSON extraction, parsing unstructured Thai conversational speech "
-        "into 25+ relational database filter parameters in ~2–3s, replacing manual form filtering."
+        "Voice-Based Database Search",
+        "Built a voice query pipeline using Thai speech recognition and LLMs to convert spoken requests into 25+ relational database filter parameters in ~2–3 seconds."
     )
 
     add_subheading("Sky Visual Imaging Venture (SKYVIV)  |  Data & Geospatial Intern", "May 2024 – Jul 2024", "Bangkok, Thailand")
     add_b(
-        "Geospatial Predictive Modeling & Regression Analysis",
-        "Built Random Forest and Gradient Boosting regression models in MATLAB for multi-temporal agricultural crop-yield forecasting and NDVI vegetation index trend analysis across satellite and aerial drone sensor datasets."
+        "Geospatial Predictive Modeling",
+        "Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral and geospatial data."
     )
     add_b(
-        "High-Resolution Geospatial Data Analytics",
-        "Processed and categorized large-scale aerial drone inspection data to model structural defect frequencies, applying spatial coordinate mapping and defect distribution statistics."
+        "Drone Inspection & LiDAR Data Analysis",
+        "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows."
+    )
+
+    # 3B. Project-Based Experience
+    add_sec_heading("Project-Based Experience")
+    add_subheading("TELEWORK INTEGRATION COMPANY LIMITED  |  AI Engineer (Project-based)", "Project engagements: Sep 2025 & Sep 2026 – Present", "Bangkok, Thailand")
+    add_b(
+        "Multi-Country Vehicle Data & Recognition",
+        "Curated and balanced a multi-country Thai and Lao vehicle plate dataset, achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops."
+    )
+    add_b(
+        "Model Delivery & Cloud Logging",
+        "Exported Lao recognition modules to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (~200ms per plate on CPU), "
+        "logging detection records asynchronously to Google BigQuery and Cloud Firestore."
+    )
+    add_b(
+        "Vehicle Lane-Straddling Detection",
+        "Developing a computer vision system to detect vehicles crossing or straddling lane markings from camera images for transport-sector deployment."
     )
 
     # 4. Projects
     add_sec_heading("Selected Technical Projects")
-    add_subheading("Multi-Country Vehicle Data & Spatial Analytics", "Sep 2025 – Sep 2026", "Spatial Data & Computer Vision  |  github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old")
-    add_b(
-        "",
-        "Built a 2D-to-world spatial transformation prototype (lane_engine.py) using 4-point corridor calibration (3.5m x 35m) and physical vehicle baseline geometry to evaluate vehicle lane departures using calibrated top-down Bird's Eye View (BEV) coordinates."
-    )
-    add_b(
-        "",
-        "Curated and balanced a multi-country benchmark dataset using WeightedRandomSampler and synthetic generation; audited train-serve distribution parity (+5.8% accuracy) achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops."
-    )
-    add_b(
-        "",
-        "Validated end-to-end recognition performance at 86.4% single-frame exact match (>95.5% via 3–5 frame temporal consensus), persisting detection records asynchronously to Google BigQuery and Cloud Firestore without blocking the real-time inference loop."
-    )
-
     add_subheading("Financial Data Intelligence & Multi-Agent Equity Screener", "Dec 2025 – Sep 2026", "Quantitative Analytics & Automation  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
-        "Deterministic Financial Analytics Engine",
+        "Financial Analytics & Multi-Source Reporting",
         "Developed an automated financial analytics pipeline in Python/Pandas computing technical indicators (EMA, RSI, Bollinger Bands, "
-        "MACD, Volume Support) and financial ratios (D/E, P/E, Operating Margin) across user watchlists; developed 3-bucket evidence synthesis separating math from LLMs to reduce mathematical errors from LLM-generated outputs, delivering structured multi-factor market briefs via interactive LINE Flex cards."
+        "MACD, Volume Support) and financial ratios (D/E, P/E, Operating Margin); built a structured report separating Pandas math from LLM outputs via LINE Flex cards."
     )
 
     add_subheading("Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)", "Mar 2026 – Sep 2026", "Information Retrieval & Vector Data  |  github.com/kwankhaosiva-repo/RAG_Local_Law-old")
     add_b(
-        "Vector Database & Information Retrieval Analytics",
-        "Indexed 660,000+ legal text vectors on Pinecone Serverless using regex-based hierarchical statutory chunking (thai_law_splitter); "
-        "engineered automated query disambiguation and hybrid search fusing dense vectors with sparse BM25 (RRF)."
+        "Vector Database & Hybrid Search",
+        "Indexed and structured over 660,000 legal text vectors on Pinecone Serverless using regex-based document chunking and hybrid search (dense vectors and BM25) to improve search accuracy."
     )
 
     # 5. Education
@@ -811,10 +808,10 @@ def create_data_resume_docx(output_path):
     p_ed.paragraph_format.space_before = Pt(0)
     p_ed.paragraph_format.space_after = Pt(0.5)
     p_ed.paragraph_format.line_spacing = 1.04
-    r_ed = p_ed.add_run("• Coursework & Credentials: ")
+    r_ed = p_ed.add_run("• Credentials: ")
     r_ed.font.bold = True
     r_ed.font.color.rgb = COLOR_ACCENT
-    p_ed.add_run("Geospatial Data Science and Analysis, Spatial Database Systems, Artificial Intelligence for Engineers, Numerical Methods  |  TOEIC: 580  |  Thai (Native)")
+    p_ed.add_run("TOEIC: 580  |  Thai (Native)")
 
     doc.save(output_path)
     print(f"Successfully generated ATS 1-page Data resume at {output_path}")

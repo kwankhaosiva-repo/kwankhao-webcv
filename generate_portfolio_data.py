@@ -270,26 +270,25 @@ COMPANY_PROJECTS = [
 PERSONAL_PROJECTS = [
     {
         "id": "thai-lpr-deep-learning-ocr",
-        "title": "Multi-Country License Plate Recognition (Thai & Lao LPR) & OCR Pipeline",
+        "title": "Multi-Country License Plate Recognition (Thai & Lao LPR) & Traffic Analytics",
         "type": "personal",
-        "typeLabel": "Independent Project · Deployed on GCP Cloud Run",
+        "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
         "category": "cv-edge",
         "categoryLabel": "Computer Vision & Deep Learning",
-        "badge": "Independent Project",
+        "badge": "Project-Based",
         "image": "assets/LPR.jpeg",
-        "impact": "100% commercially permissive (Apache-2.0/MIT) LPR system live on GCP Cloud Run: 92.47% province accuracy & 81.80% character recall on 1,872 unseen real vehicle plates, ~75–95ms CPU latency",
-        "shortSummary": "Commercially permissive (Apache-2.0/MIT) Multi-Country LPR system deployed on GCP Cloud Run with 4-corner keypoint rectification, dual-engine OCR, and end-to-end accuracy measured on 1,872 unseen real plates.",
-        "fullDescription": "An enterprise-grade, commercially permissive (Apache-2.0 / MIT / BSD-3) deep learning microservice and interactive web dashboard for real-time Thai and Lao license plate recognition, rebuilt as a v2 production system and deployed to Google Cloud Run. The pipeline completely eliminates restrictive AGPL copyleft lock-in by using D-FINE-Nano/PicoDet-S for plate detection, a MobileNetV3 4-corner keypoint regressor with subpixel homography unwarping (to canonical 320x160 frontal view), country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and an RF-DETR-Base character box detector feeding a dual-engine character recognition system combining 50-class balanced MobileNetV2 and ResNet18-BiLSTM-CTC. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces. On 1,872 unseen real vehicle plates, it achieves 86.40% single-frame whole-plate accuracy, scaling to >95.5% via multi-frame temporal voting across vehicle tracklets. Enforces Department of Land Transport (DLT) legal syntax rules and spatial gap gating to eliminate mounting screw false positives, exports cleanly to standalone ONNX (Opset 18) with ~75–95ms end-to-end CPU inference, and persists recognition metadata asynchronously to dual cloud storage (Firestore + BigQuery) without blocking the real-time inference loop.",
+        "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
+        "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
+        "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
         "highlights": [
-            "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (PicoDet-S, LibreDFINE, MobileNetV4, ResNet), avoiding restrictive AGPL copyleft liability or commercial royalties.",
-            "Multi-Country Benchmark: 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% province classification accuracy (2,306 crops across 77 Thai and 19 Lao provinces). Single-frame whole-plate match is 86.40%, scaling to >95.5% via 3–5 frame temporal consensus voting.",
-            "Lao Recognition & Pilot Integration: Developed production Lao recognition modules (19 provinces: 99.11% accuracy, 30 character classes: 99.56% accuracy, inverted layout handling) exported to standalone ONNX (Opset 18) for cross-border checkpoint surveillance pilots.",
-            "Highway Lane Straddling & BEV Radar Map: Prototyped a lane straddling detection engine (lane_engine.py) using 4-point corridor calibration (3.5m x 35m) and shadow-immune physical cab/wheel ground contact estimation to evaluate vehicle lane departures on a top-down Bird's Eye View (BEV) radar plane.",
-            "Train-Serve Preprocessing Contract: Enforced strict resolution parity and dynamic ambient median background padding, eliminating train/inference distribution shifts and boosting provincial classification accuracy by +5.8%.",
-            "2-Stage Subpixel Corner Rectification: MobileNetV3 4-corner coordinate regressor (~3.2ms CPU) paired with OpenCV homography unwarping to canonical 320x160 perspective.",
-            "Dual-Engine Character OCR: High-speed char box detection feeding fused 50-class balanced MobileNetV2 and continuous ResNet18-BiLSTM-CTC sequence model with Department of Land Transport (DLT) syntax invariant gating.",
-            "GCP Cloud-Native Production Deployment: Dockerized FastAPI microservice on Cloud Run (~75–95ms CPU latency) with asynchronous background persistence to dual cloud storage (Firestore documents + BigQuery analytics rows).",
-            "Standalone ONNX Runtime Pipeline: Standalone ONNX (Opset 18) graph optimization achieving ~75–95ms end-to-end CPU latency without specialized GPU hardware."
+            "Project-Based Production Scope: Developed for TELEWORK INTEGRATION COMPANY LIMITED to integrate with existing transport-sector software — Lao LPR deployed in production, Thai pipeline unified on permissive PicoDet-S, and lane-straddling detection under active development for production.",
+            "2-Stage Plate Localization & Perspective Transform: Rectangular plate detection (PicoDet-S [Apache-2.0]) followed by 4-corner keypoint regression (MobileNetV3) and OpenCV homography unwarping to canonical 320x160 perspective.",
+            "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (PicoDet-S, LibreDFINE, MobileNetV2/V3/V4, ResNet18), avoiding restrictive AGPL copyleft constraints.",
+            "<=200ms Per-Plate CPU Latency: Enforced strict train-serve resolution parity and dynamic ambient median background padding (+5.8% provincial accuracy), achieving ~200ms full-pipeline CPU inference per plate.",
+            "Multi-Country Benchmark & Routing: Explicit Thai/Lao routing (MobileNetV3-Small) achieving 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% province accuracy (2,306 crops across 77 Thai and 19 Lao provinces); 86.40% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus).",
+            "Highway Lane Straddling & BEV Radar Map: Developing a lane-straddling detection engine (lane_engine.py) for production using 4-point corridor calibration (3.5m x 35m) and physical cab/wheel ground contact estimation on a Bird's Eye View (BEV) radar plane.",
+            "Dual-Engine Character OCR: High-speed char box detection feeding fused balanced MobileNetV2/V4 and continuous ResNet18-BiLSTM-CTC sequence model with Department of Land Transport (DLT) syntax invariant gating.",
+            "GCP Cloud-Native & Standalone ONNX: Exported to standalone ONNX (Opset 18) and containerized FastAPI microservice on Cloud Run with asynchronous Firestore and BigQuery persistence."
         ],
         "metrics": [
             {"label": "Character Recall", "value": "99.42%", "sub": "Combined Thai & Lao (Top-1)"},
@@ -721,20 +720,20 @@ RESUME_DATA = {
         "website": "https://kwankhaosiva-repo.github.io/kwankhao-webcv/",
         "location": "Bangkok, Thailand"
     },
-    "summary": "AI Engineer with hands-on experience developing computer vision systems, LLM applications, and cloud-based AI services. Experienced in CPU-optimized inference, hybrid RAG, and AI automation for operational efficiency and cost optimization. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.",
+    "summary": "AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency.",
     "skills": {
-        "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB", "Bash"],
+        "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB"],
         "computer_vision": [
-            "PyTorch", "OpenCV", "OpenVINO (FP16)", "ONNX Runtime", "PicoDet-S", "LibreDFINE", "YOLOv11/v8", "InsightFace (ArcFace 512D)", "MobileNetV2/V3/V4", "ResNet18", "CTC OCR", "Planar Homography (BEV)"
+            "PyTorch", "OpenCV", "YOLO", "Object Detection", "OCR", "OpenVINO", "ONNX Runtime"
         ],
         "genai_rag": [
-            "Hybrid RAG", "LangChain", "LangGraph", "Multi-Agent Orchestration", "Pinecone Serverless", "Dense Embeddings", "BM25", "Reciprocal Rank Fusion (RRF)", "Multi-Provider LLM Routers", "Function Calling / JSON Mode"
+            "LLM Applications", "RAG", "LangGraph", "Embeddings", "BM25", "Pinecone"
         ],
         "backend_cloud": [
-            "FastAPI", "Uvicorn", "Docker", "Google Cloud Run", "Cloud Firestore", "Google BigQuery", "GCP Secret Manager", "Cloud Build", "MySQL (SSH Tunneling)", "Git"
+            "FastAPI", "REST APIs", "Docker", "Google Cloud Run", "MySQL", "BigQuery", "Firestore"
         ],
         "data_automation": [
-            "Playwright", "PyTest", "Postman Collections", "Web Scraping", "Data Ingestion & Automation", "Pydantic", "Regex"
+            "Playwright", "PyTest", "Postman Collections", "Web Scraping"
         ],
         "geospatial_3d": [
             "Satellite Remote Sensing (NDVI / EVI)", "Drone Aerial Imagery", "LiDAR Analysis",
@@ -748,10 +747,21 @@ RESUME_DATA = {
             "period": "Mar 2026 – Aug 2026",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Developed and benchmarked **StaffLenz AI**, an edge-to-cloud vision pipeline combining multi-stream RTSP cameras, YOLOv11-Pose (17 keypoints), and ArcFace (512D embeddings) compiled via Intel OpenVINO FP16, delivering real-time pose tracking and identity matching at 60+ FPS on edge CPUs with sub-50ms inference latency — demonstrating potential to avoid an estimated $750–$1,260/month in cloud GPU costs at a 100-camera scale.",
-                "Developed an 8-profile multi-angle face enrollment system and cosine similarity indexing with head-pose angle filtering (Yaw/Pitch/Roll) validated across 10 subjects to minimize identity mismatches, alongside ray-casting point-in-polygon desk zoning; prototyped automated attendance tracking for a 100-employee requirement, projected to save ~34 minutes of manual HR check-in cycles daily.",
-                "Built asynchronous real estate query pipeline utilizing in-memory FFmpeg stream transcoding, Groq Whisper-large-v3 (<1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode <0.5s with Gemini fallback), mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.",
-                "Developed automated verification framework using Playwright, regex pattern validation, and secure SSH tunneling to audit production Feng Shui/numerology compatibility scoring against Python reference math across ~1,000 test cases, compressing QA cycle time from ~3 hours of manual validation to ~30 minutes (6× faster)."
+                "**Real-Time Edge AI & Face Recognition:** Developed and benchmarked a real-time edge AI system for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, achieving 60+ FPS and sub-50ms inference latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.",
+                "**Face Enrollment & Attendance System:** Developed a multi-angle face enrollment system with 8 reference profiles to improve recognition reliability alongside desk location tracking, prototyped for a 100-employee requirement (~34 minutes of manual HR check-in saved daily).",
+                "**Voice-Based Database Search:** Built a voice search system using Thai speech recognition (Groq Whisper) and LLMs (Llama 3.3) to convert spoken queries into 25+ database filter parameters with ~2–3s end-to-end cloud latency.",
+                "**Automated Testing & Data Validation:** Developed a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, reducing the validation cycle from 3 hours to 30 minutes."
+            ]
+        },
+        {
+            "role": "AI Engineer (Project-based)",
+            "company": "TELEWORK INTEGRATION COMPANY LIMITED",
+            "period": "Project engagements: Sep 2025 & Sep 2026 – Present",
+            "location": "Bangkok, Thailand",
+            "achievements": [
+                "**Multi-Country License Plate Recognition:** Developed a license plate recognition system supporting Thai and Lao vehicles using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.",
+                "**Deployment Readiness & CPU Optimization:** Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S), achieving ~200ms processing time per plate on CPU.",
+                "**Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images."
             ]
         },
         {
@@ -760,8 +770,8 @@ RESUME_DATA = {
             "period": "May 2024 – Jul 2024",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Trained and evaluated YOLO and OpenCV object detection models on high-resolution aerial drone imagery for automated structural crack and defect detection.",
-                "Developed Random Forest and Gradient Boosting regression models in MATLAB for agricultural crop-yield forecasting and NDVI vegetation index analysis across multi-temporal satellite datasets."
+                "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.",
+                "Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral and geospatial data."
             ]
         }
     ],
@@ -770,32 +780,21 @@ RESUME_DATA = {
             "institution": "Chulalongkorn University, Thailand",
             "degree": "B.Eng. Survey Engineering",
             "period": "2021 – 2025",
-            "coursework": [
-                "Artificial Intelligence for Engineers",
-                "Geospatial Data Science and Analysis",
-                "Numerical Methods",
-                "Spatial Database Systems"
-            ]
+            "coursework": []
         }
     ],
     "projects": [
         {
-            "name": "Thai & Lao License Plate Recognition & Traffic Analytics",
-            "type": "Applied Computer Vision",
-            "period": "Sep 2025 – Sep 2026",
-            "bullet": "Engineered modular multi-stage LPR pipeline using commercially permissive models (PicoDet-S [Apache-2.0], LibreDFINE-Nano [MIT], MobileNetV4, CTC OCR) exported to ONNX (Opset 18), avoiding copyleft AGPL licensing constraints. Resolved train-serve distribution shift via input resolution parity and ambient median padding (+5.8% accuracy); achieved ~200ms full-pipeline CPU inference (<95ms per component). Benchmarked across 8,296 validation crops, achieving 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus); prototyped a 4-point homography lane-straddling detection engine."
+            "name": "Thai Legal Advisory Assistant (RagLaw)",
+            "type": "Personal Project • Hybrid RAG & LLMs",
+            "period": "Mar 2026 – Sep 2026",
+            "bullet": "Built a Thai legal RAG system with over 660,000 text vectors on Pinecone using hybrid retrieval (dense embeddings and BM25) to improve legal document search and query matching. Implemented a LangGraph workflow with document relevance checking and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
         },
         {
             "name": "Multi-Agent Financial Research Assistant",
             "type": "Personal Project • Autonomous Agents",
             "period": "Dec 2025 – Sep 2026",
-            "bullet": "Architected multi-agent equity analysis workflow coordinating specialized agents (Fundamental Valuation, Technical Analysis with EMA/RSI/MACD, News Sentiment, and Risk Reviewer Gatekeeper). Decoupled quantitative calculations from LLM inference by enforcing deterministic Pandas computation for all financial indicators to reduce mathematical errors from LLM-generated outputs; implemented resilient multi-provider LLM failover router deployed on GCP Cloud Run with Cloud Firestore caching."
-        },
-        {
-            "name": "Thai Legal Advisory Assistant (RagLaw)",
-            "type": "Personal Project • Hybrid RAG & LLMs",
-            "period": "Mar 2026 – Sep 2026",
-            "bullet": "Built production-ready Thai legal RAG system indexing 660,000+ legal text vectors on Pinecone Serverless using regex-based hierarchical statutory chunking (thai_law_splitter). Developed automated Statutory Query Transformation converting informal colloquial speech into structured legal search queries and formal articles, bridging semantic search gaps. Implemented hybrid search combining dense embeddings with sparse BM25 (RRF) and doc grading; implemented a LangGraph-based workflow with multi-LLM failover routing across 4 cloud providers on GCP Cloud Run."
+            "bullet": "Developed a multi-agent financial research system covering fundamental analysis, technical indicators, news, and risk review; integrated deterministic Pandas calculations to reduce reliance on LLM-generated numerical outputs, deployed on Cloud Run with Firestore."
         }
     ],
     "additional": [

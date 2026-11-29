@@ -5,15 +5,15 @@
 ---
 
 ## Professional Summary
-Data Analyst with an engineering background from Chulalongkorn University, with practical experience in Python (Pandas, NumPy, SciPy) and SQL (MySQL, BigQuery). Experienced in relational database queries, statistical feature modeling, geospatial coordinate transformations, and data ingestion and automation workflows using MySQL and Cloud Firestore. Demonstrated ability to develop automated QA audit frameworks that validate business logic against database records, reducing validation time from 3 hours to 30 minutes.
+Data and AI professional with experience in Python, SQL, data analysis, and machine learning. Skilled in data processing, predictive modeling, and developing automated workflows to support data-driven analysis and improve operational efficiency. Experienced in working with structured data, analytical applications, and AI-powered solutions.
 
 ---
 
 ## Technical Skills
-- **Programming & Data Manipulation:** Python, SQL (MySQL, PostgreSQL, BigQuery SQL), Pandas, NumPy, SciPy, MATLAB, Bash, Regex, JSON/Parquet
-- **Statistical Modeling & Analytics:** Predictive Regression (Random Forest, Gradient Boosting), Time-Series NDVI Analysis, Feature Engineering, Relational Data Validation, Spatial Homography & Coordinate Mapping
-- **Data Integration & Automation:** Data Ingestion & Automation, Google BigQuery, Cloud Firestore, MySQL (SSH Tunneling), REST APIs, Data Schema Validation, Playwright QA Database Auditing
-- **DevOps, BI & Tooling:** Docker, GCP Cloud Run, GCP Secret Manager, Git, Jupyter Notebooks, GSpread / Google Sheets Automation, QGIS
+- **Programming & Data:** Python, SQL (MySQL, BigQuery), Pandas, NumPy, SciPy, MATLAB
+- **Analytics & Modeling:** Predictive Modeling (Random Forest, Gradient Boosting), Time-Series Analysis, Feature Engineering, Relational Data Validation
+- **Data Integration & Automation:** Data Ingestion & Automation, BigQuery, Cloud Firestore, MySQL, REST APIs, Playwright QA Auditing
+- **Cloud & Tooling:** Docker, Google Cloud Run, Git, Jupyter Notebooks, Google Sheets Automation, QGIS
 
 ---
 
@@ -21,37 +21,41 @@ Data Analyst with an engineering background from Chulalongkorn University, with 
 
 ### **Yourhome Platform** | AI Engineer  
 *Bangkok, Thailand* • *Mar 2026 – Aug 2026*
-- **StaffLenz AI — Unit Economics & Spatial Analytics:** Modeled edge-vs-cloud infrastructure economics for an RTSP vision analytics pipeline, validating CPU feasibility to avoid an estimated $750–$1,260/month in cloud GPU costs at a 100-camera scale; prototyped polygon desk attendance tracking projected to save ~34 minutes of manual HR check-in daily.
-- **Algorithmic Real Estate Scoring & Feature Modeling:** Developed multi-factor property scoring models evaluating transit walking matrices (OSRM / Maps APIs), amenity density, and price/sqm statistical distribution relative to neighborhood baselines; maintained data sync between MySQL and Cloud Firestore.
-- **Automated QA & Data Consistency Auditing:** Developed Playwright & Python data audit framework across ~1,000 algorithmic scoring test cases, validating production database records against reference math and compressing QA validation cycle from 3 hours to ~30 minutes (6× faster).
-- **Voice-to-Data Ingestion & Parameter Extraction:** Built asynchronous voice query pipeline utilizing Groq Whisper and LLM JSON extraction, parsing unstructured Thai conversational speech into 25+ relational database filter parameters in ~2–3s, replacing manual form filtering.
+- **Edge AI & Infrastructure Cost Analysis:** Evaluated edge CPU vs. cloud GPU economics for a real-time vision system, demonstrating potential savings of $750–$1,260/month at a 100-camera scale; prototyped attendance tracking projected to save ~34 minutes of manual HR check-in daily.
+- **Property Scoring & Data Sync:** Developed multi-factor real estate scoring models using transit walking distances, amenity density, and price-per-sqm baselines; maintained data synchronization between MySQL and Cloud Firestore.
+- **Automated Testing & Data Validation:** Built a Python and Playwright validation framework across ~1,000 test cases to verify MySQL database records against reference calculations, reducing QA validation time from 3 hours to 30 minutes (6× faster).
+- **Voice-Based Database Search:** Built a voice query pipeline using Thai speech recognition and LLMs to convert spoken requests into 25+ relational database filter parameters in ~2–3 seconds.
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | Data & Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*
-- **Geospatial Predictive Modeling & Regression Analysis:** Built Random Forest and Gradient Boosting regression models in MATLAB for multi-temporal agricultural crop-yield forecasting and NDVI vegetation index trend analysis across satellite and aerial drone sensor datasets.
-- **High-Resolution Geospatial Data Analytics:** Processed and categorized large-scale aerial drone inspection data to model structural defect frequencies, applying spatial coordinate mapping and defect distribution statistics.
+- **Geospatial Predictive Modeling:** Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral and geospatial data.
+- **Drone Inspection & LiDAR Data Analysis:** Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
+
+---
+
+## Project-Based Experience
+
+### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
+*Bangkok, Thailand* • *Project engagements: Sep 2025 & Sep 2026 – Present*
+- **Multi-Country Vehicle Data & Recognition:** Curated and balanced a multi-country Thai and Lao vehicle plate dataset, achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops.
+- **Model Delivery & Cloud Logging:** Exported Lao recognition modules to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (~200ms per plate on CPU), logging detection records asynchronously to Google BigQuery and Cloud Firestore.
+- **Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings from camera images for transport-sector deployment.
 
 ---
 
 ## Selected Technical Projects
 
-### **Multi-Country Vehicle Data & Spatial Analytics** | *Spatial Data & Computer Vision*  
-*Sep 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/Thai-License-Plate-Recognition-API-old)
-- Built a 2D-to-world spatial transformation prototype (`lane_engine.py`) using 4-point corridor calibration ($3.5\text{m} \times 35\text{m}$) and physical vehicle baseline geometry to evaluate vehicle lane departures using calibrated top-down Bird's Eye View (BEV) coordinates.
-- Curated and balanced a multi-country benchmark dataset using `WeightedRandomSampler` and synthetic generation; audited train-serve distribution parity (+5.8% accuracy) achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops.
-- Validated end-to-end recognition performance at 86.4% single-frame exact match (>95.5% via 3–5 frame temporal consensus), persisting detection records asynchronously to Google BigQuery and Cloud Firestore without blocking the real-time inference loop.
-
 ### **Financial Data Intelligence & Multi-Agent Equity Screener** | *Quantitative Analytics & Automation*  
 *Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
 - Developed an automated financial analytics pipeline in Python/Pandas computing technical indicators (EMA, RSI, Bollinger Bands, MACD, Volume Support) and financial ratios (D/E, P/E, Operating Margin) across user watchlists.
-- Developed 3-bucket evidence synthesis (`[จากข่าว]`, `[จากงบ]`, `[จากสถิติ]`) separating deterministic financial math from LLM inference to reduce mathematical errors from LLM-generated outputs, delivering structured multi-factor market briefs via interactive LINE Flex cards.
+- Built a structured multi-source report combining news, financial statements, and statistical indicators while separating deterministic Pandas calculations from LLM outputs, delivered via interactive LINE Flex cards.
 
 ### **Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)** | *Information Retrieval & Vector Data*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
-- Indexed and structured 660,000+ legal text vectors on Pinecone Serverless using regex-based hierarchical statutory chunking (`thai_law_splitter`); engineered automated query disambiguation and hybrid search fusing dense vectors with sparse BM25 (RRF).
+- Indexed and structured over 660,000 legal text vectors on Pinecone Serverless using regex-based document chunking and hybrid search (dense vectors and BM25) to improve search accuracy.
 
 ---
 
 ## Education & Credentials
 **Chulalongkorn University** | *Bachelor of Engineering in Survey Engineering* • *2021 – 2025*  
-- **Coursework & Credentials:** Geospatial Data Science and Analysis, Spatial Database Systems, Artificial Intelligence for Engineers, Numerical Methods • TOEIC: 580 • Thai (Native)
+- **TOEIC:** 580 • **Languages:** Thai (Native)
