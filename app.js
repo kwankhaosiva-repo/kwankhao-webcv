@@ -389,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalShown = filteredCompany.length + filteredPersonal.length;
 
     if (countText) {
-      countText.textContent = `Showing ${totalShown} of ${state.projects.length} systems (${filteredCompany.length} Industry · ${filteredPersonal.length} Independent)${state.searchQuery ? ` matching "${state.searchQuery}"` : ''}`;
+      countText.textContent = `Showing ${totalShown} of ${state.projects.length} systems (${filteredCompany.length} Industry · ${filteredPersonal.length} Project-Based & Personal)${state.searchQuery ? ` matching "${state.searchQuery}"` : ''}`;
     }
 
     if (resetBtn) {
@@ -446,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderCardHTML(project, isPersonal) {
     const badgeClass = isPersonal ? 'badge-personal' : 'badge-company';
-    const badgeText = isPersonal ? 'Independent' : (project.companyName || 'Industry');
+    const badgeText = project.badge || (isPersonal ? 'Personal Project' : (project.companyName || 'Industry'));
 
     return `
       <div class="project-card ${isPersonal ? 'personal-card' : 'company-card'}" data-id="${project.id}">
@@ -511,13 +511,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const isPersonal = project.type === 'personal';
 
     if (catBadge) catBadge.textContent = project.categoryLabel || project.category;
-    if (tagBadge) tagBadge.textContent = isPersonal ? 'Independent Research' : (project.companyName || 'Industry Experience');
+    if (tagBadge) tagBadge.textContent = project.badge || (isPersonal ? 'Personal Project' : (project.companyName || 'Industry Experience'));
 
     body.innerHTML = `
       <div>
         <div style="margin-bottom: 0.5rem;">
           <span class="badge ${isPersonal ? 'badge-personal' : 'badge-company'}">
-            ${isPersonal ? 'Independent Project · Open Source' : `Production System · ${project.companyName || 'Yourhome'}`}
+            ${project.typeLabel || (isPersonal ? 'Personal Project · Open Source' : `Production System · ${project.companyName || 'Yourhome'}`)}
           </span>
         </div>
         <h2 class="modal-project-title">${project.title}</h2>
