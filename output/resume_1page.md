@@ -31,6 +31,8 @@ AI Engineer with experience developing computer vision systems, Generative AI ap
 - **Multi-Country License Plate Recognition:** Developed a license plate recognition system supporting Thai and Lao vehicles using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.
 - **Deployment Readiness & CPU Optimization:** Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S), achieving ~200ms processing time per plate on CPU.
 - **Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images.
+- **3D LiDAR Vehicle Reconstruction & Integration:** Developed a local Windows service and desktop app (AI-assisted .NET 8/C# and Python) to parse binary 3D LiDAR point clouds from SICK TEMS hardware, reconstruct 3D vehicle models, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems.
+- **Edge Storage & CPU Optimization:** Designed compact binary storage (~20–50 KB/vehicle) with SQLite WAL indexing, automated retention purging, and on-demand 3D/JSON generation for GPU-less VMware edge machines, validating standalone `.exe` builds before production handoff.
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | AI & Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*

@@ -82,6 +82,8 @@ window.PORTFOLIO_DATA = {
         "period": "Project engagements: Sep 2025 & Sep 2026 – Present",
         "location": "Bangkok, Thailand",
         "achievements": [
+          "**3D LiDAR Vehicle Reconstruction & Integration:** Developed a local Windows service and desktop app (AI-assisted .NET 8/C# and Python) to parse binary 3D LiDAR point clouds from SICK TEMS hardware, reconstruct 3D vehicle models, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems.",
+          "**Edge Storage & CPU Optimization:** Designed compact binary storage (~20–50 KB/vehicle) with SQLite WAL indexing, automated retention purging, and on-demand 3D/JSON generation for GPU-less VMware edge machines, validating standalone .exe builds before production handoff.",
           "**Multi-Country License Plate Recognition:** Developed a license plate recognition system supporting Thai and Lao vehicles using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.",
           "**Deployment Readiness & CPU Optimization:** Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S), achieving ~200ms processing time per plate on CPU.",
           "**Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images."
@@ -527,6 +529,37 @@ window.PORTFOLIO_DATA = {
         "code": "class MultiCountryLPRPipeline:\n    def __init__(self, config: Config):\n        # 100% Commercially Permissive Architecture (Apache-2.0 / MIT / BSD-3)\n        self.plate_detector = DFineDetector(config.MODEL_1_PATH)       # D-FINE-Nano / PicoDet-S\n        self.corner_regressor = CornerRegressor(config.CORNER_PATH)   # MobileNetV3 Keypoint (8 coords)\n        self.country_cls = CountryClassifier(config.COUNTRY_PATH)     # MobileNetV3-Small (TH vs LA)\n        self.comp_detector = DFineDetector(config.MODEL_2_PATH)       # 'plate_char' & 'province'\n        self.char_box_detector = RFDetector(config.MODEL_3A_PATH)     # RF-DETR-Base char boxes\n        self.char_cls = MobileNetV2CharClassifier(num_classes=50)     # v4: 99.71% Top-1 / 99.91% Top-3\n        self.ctc_ocr = ResNetBiLSTMCTC(num_classes=71)                # Continuous sequence OCR\n        self.thai_prov_model = ResNet34Grayscale(num_classes=77)      # v4: 99.90% Val Top-1 (leak-free split)\n        self.cloud_storage = CloudStorageManager(config)              # Firestore + BigQuery async worker\n\n    def process_frame(self, frame: np.ndarray) -> dict:\n        # Stage 1: Plate Localization & Smart 12% Margin Padding\n        plate_box = self.plate_detector.predict(frame)\n        plate_crop = extract_margin_crop(frame, plate_box, margin=0.12)\n\n        # Stage 1.1: 4-Corner Continuous Coordinate Regression (3.2ms)\n        corners = self.corner_regressor.predict(plate_crop) # [TL, TR, BR, BL]\n        canonical_plate = cv2.warpPerspective(plate_crop, cv2.getPerspectiveTransform(corners, TARGET_320x160))\n\n        # Stage 1.5: Country / Layout Classifier (99.9% Accuracy)\n        is_lao = self.country_cls.predict(canonical_plate) == 1\n\n        # Stage 2: Flip-and-Detect Workflow for Inverted Lao Geometry\n        detect_target = cv2.flip(canonical_plate, 0) if is_lao else canonical_plate\n        components = self.comp_detector.predict(detect_target)\n\n        # Stage 3A & 3B: Dual-Engine Character OCR + 77-Province Classification\n        chars_crop = invert_box(components['chars'], canonical_plate.shape) if is_lao else components['chars']\n        char_boxes = self.char_box_detector.predict(chars_crop)   # RF-DETR-Base localization\n        chars_text = self.dual_engine_recognize(chars_crop, char_boxes)  # Method A+C Spatial Fusion\n        province_name = self.classify_province(components['province'], is_lao=is_lao)\n\n        # Stage 4: DLT Legal Syntax Invariant Guard\n        validated_plate = PlateLabelValidator.validate_format(chars_text)\n\n        # Async cloud persistence: Firestore + BigQuery (0ms added inference latency)\n        self.cloud_storage.submit_async(result)\n\n        return {\n            \"country\": \"LA\" if is_lao else \"TH\",\n            \"plate_number\": validated_plate,\n            \"province\": province_name,\n            \"latency_ms\": 78.4\n        }"
       },
       "featured": true
+    },
+    {
+      "id": "sick-tems-3d-lidar-monitor",
+      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
+      "type": "company",
+      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
+      "category": "geospatial-3d",
+      "categoryLabel": "Geospatial AI & 3D Analytics",
+      "badge": "Project-Based · TELEWORK",
+      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
+      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
+      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "highlights": [
+        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
+        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
+        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
+        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
+        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+      ],
+      "techStack": [
+        "C# (.NET 8)",
+        "Python",
+        "WPF (Viewport3D)",
+        "Three.js",
+        "glTF 2.0 (.glb)",
+        "SQLite (WAL)",
+        "TCP / WebSocket",
+        "JSON Schema"
+      ],
+      "featured": true
     }
   ],
   "personalProjects": [
@@ -748,6 +781,37 @@ window.PORTFOLIO_DATA = {
         "title": "src/llm_providers.py (Free-Tier Failover Chain with 404 Self-Healing & Pydantic Contracts)",
         "code": "class LLMProviderChain:\n    # groq -> cerebras -> mistral -> cloudflare -> openrouter -> unorouter -> router9 -> ollama\n    def __init__(self, order: list[str], providers: dict[str, Provider]):\n        self.order, self.providers = order, providers   # empty API key = provider skipped\n\n    def generate(self, messages: list[dict], schema: type[BaseModel]) -> BaseModel:\n        last_error = None\n        for name in self.order:\n            provider = self.providers.get(name)\n            if provider is None or not provider.configured():\n                continue                                # skip unkeyed providers automatically\n            try:\n                raw = provider.complete(messages)\n                return schema.model_validate_json(raw)  # Pydantic contract check\n            except ModelNotFoundError:\n                provider.self_heal_model()              # fetch live /models, cache closest match\n            except (RateLimited, Timeout, ValidationError) as e:\n                last_error = e                          # 429 / timeout / bad JSON -> next provider\n        raise AllProvidersFailed(last_error)"
       },
+      "featured": true
+    },
+    {
+      "id": "sick-tems-3d-lidar-monitor",
+      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
+      "type": "company",
+      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
+      "category": "geospatial-3d",
+      "categoryLabel": "Geospatial AI & 3D Analytics",
+      "badge": "Project-Based · TELEWORK",
+      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
+      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
+      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "highlights": [
+        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
+        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
+        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
+        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
+        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+      ],
+      "techStack": [
+        "C# (.NET 8)",
+        "Python",
+        "WPF (Viewport3D)",
+        "Three.js",
+        "glTF 2.0 (.glb)",
+        "SQLite (WAL)",
+        "TCP / WebSocket",
+        "JSON Schema"
+      ],
       "featured": true
     }
   ],
@@ -1143,6 +1207,37 @@ window.PORTFOLIO_DATA = {
       "featured": true
     },
     {
+      "id": "sick-tems-3d-lidar-monitor",
+      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
+      "type": "company",
+      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
+      "category": "geospatial-3d",
+      "categoryLabel": "Geospatial AI & 3D Analytics",
+      "badge": "Project-Based · TELEWORK",
+      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
+      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
+      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "highlights": [
+        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
+        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
+        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
+        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
+        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+      ],
+      "techStack": [
+        "C# (.NET 8)",
+        "Python",
+        "WPF (Viewport3D)",
+        "Three.js",
+        "glTF 2.0 (.glb)",
+        "SQLite (WAL)",
+        "TCP / WebSocket",
+        "JSON Schema"
+      ],
+      "featured": true
+    },
+    {
       "id": "thai-legal-retrieval-hybrid-rag",
       "title": "Thai Legal Retrieval & Hybrid RAG Chatbot (Multi-Channel)",
       "type": "personal",
@@ -1361,6 +1456,37 @@ window.PORTFOLIO_DATA = {
         "code": "class LLMProviderChain:\n    # groq -> cerebras -> mistral -> cloudflare -> openrouter -> unorouter -> router9 -> ollama\n    def __init__(self, order: list[str], providers: dict[str, Provider]):\n        self.order, self.providers = order, providers   # empty API key = provider skipped\n\n    def generate(self, messages: list[dict], schema: type[BaseModel]) -> BaseModel:\n        last_error = None\n        for name in self.order:\n            provider = self.providers.get(name)\n            if provider is None or not provider.configured():\n                continue                                # skip unkeyed providers automatically\n            try:\n                raw = provider.complete(messages)\n                return schema.model_validate_json(raw)  # Pydantic contract check\n            except ModelNotFoundError:\n                provider.self_heal_model()              # fetch live /models, cache closest match\n            except (RateLimited, Timeout, ValidationError) as e:\n                last_error = e                          # 429 / timeout / bad JSON -> next provider\n        raise AllProvidersFailed(last_error)"
       },
       "featured": true
+    },
+    {
+      "id": "sick-tems-3d-lidar-monitor",
+      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
+      "type": "company",
+      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
+      "companyName": "TELEWORK INTEGRATION",
+      "category": "geospatial-3d",
+      "categoryLabel": "Geospatial AI & 3D Analytics",
+      "badge": "Project-Based · TELEWORK",
+      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
+      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
+      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "highlights": [
+        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
+        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
+        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
+        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
+        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+      ],
+      "techStack": [
+        "C# (.NET 8)",
+        "Python",
+        "WPF (Viewport3D)",
+        "Three.js",
+        "glTF 2.0 (.glb)",
+        "SQLite (WAL)",
+        "TCP / WebSocket",
+        "JSON Schema"
+      ],
+      "featured": true
     }
   ],
   "startupLearnings": [
@@ -1399,7 +1525,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "all",
       "label": "All Categories",
-      "count": 14
+      "count": 16
     },
     {
       "id": "cv-edge",
@@ -1428,9 +1554,9 @@ window.PORTFOLIO_DATA = {
     }
   ],
   "stats": {
-    "totalProjects": 14,
-    "companyProjectsCount": 11,
-    "personalProjectsCount": 3,
+    "totalProjects": 16,
+    "companyProjectsCount": 12,
+    "personalProjectsCount": 4,
     "ocrAccuracy": "81.80%",
     "ragGrounding": "Hybrid RRF",
     "sttLatency": "< 320ms"

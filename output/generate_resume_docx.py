@@ -274,6 +274,17 @@ def create_resume_docx(output_path):
         "Bangkok, Thailand"
     )
     add_bullet(
+        "SICK TEMS 3D LiDAR Ingestion & Mesh Reconstruction",
+        "Architected a local Windows Background Service and WPF Desktop Application (AI-assisted .NET 8/C# and Python) parsing binary LiDAR point clouds "
+        "from internal SICK TEMS ports, performing direct scanline 3D mesh reconstruction, and forwarding non-blocking JSON payloads to production weighing, "
+        "speed, lane-straddling, axle-spacing, classification, and LPR systems."
+    )
+    add_bullet(
+        "Edge Storage, SQLite WAL & VMware Validation",
+        "Optimized CPU and disk usage on GPU-less VMware edge hosts by persisting compact .data files (~20–50 KB/vehicle) with SQLite WAL indexing, "
+        "automated retention purging, and on-demand .glb/JSON generation; validated standalone .exe binaries (TemsLidar.Service.exe, TemsLidar.Desktop.exe) prior to production handoff."
+    )
+    add_bullet(
         "2-Stage Localization & Permissive Architecture",
         "Engineered a 2-stage plate localization and rectification workflow (PicoDet-S rectangular plate detection followed by MobileNetV3 4-corner keypoint regression "
         "for perspective transform) and explicit Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) exported to ONNX (Opset 18), avoiding AGPL constraints."
@@ -386,15 +397,15 @@ def create_single_page_resume_docx(output_path):
     for section in doc.sections:
         section.page_width = Inches(8.27)
         section.page_height = Inches(11.69)
-        section.top_margin = Inches(0.40)
-        section.bottom_margin = Inches(0.40)
-        section.left_margin = Inches(0.48)
-        section.right_margin = Inches(0.48)
+        section.top_margin = Inches(0.35)
+        section.bottom_margin = Inches(0.35)
+        section.left_margin = Inches(0.46)
+        section.right_margin = Inches(0.46)
 
     style_normal = doc.styles['Normal']
     font = style_normal.font
     font.name = 'Calibri'
-    font.size = Pt(8.8)
+    font.size = Pt(8.5)
     font.color.rgb = COLOR_PRIMARY
 
     rPr = style_normal.element.get_or_add_rPr()
@@ -468,8 +479,8 @@ def create_single_page_resume_docx(output_path):
         p.paragraph_format.left_indent = Inches(0.18)
         p.paragraph_format.first_line_indent = Inches(-0.11)
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(1.2)
-        p.paragraph_format.line_spacing = 1.06
+        p.paragraph_format.space_after = Pt(0.8)
+        p.paragraph_format.line_spacing = 1.03
         
         r_b = p.add_run("• ")
         r_b.font.bold = True
@@ -560,6 +571,16 @@ def create_single_page_resume_docx(output_path):
         "Vehicle Lane-Straddling Detection",
         "Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images."
     )
+    add_b(
+        "3D LiDAR Vehicle Reconstruction & Integration",
+        "Developed a local Windows service and desktop app (AI-assisted .NET 8/C# and Python) to parse binary 3D LiDAR point clouds from SICK TEMS hardware, "
+        "reconstruct 3D vehicle models, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems."
+    )
+    add_b(
+        "Edge Storage & CPU Optimization",
+        "Designed compact binary storage (~20–50 KB/vehicle) with SQLite WAL indexing, automated retention purging, and on-demand 3D/JSON generation for GPU-less VMware edge machines, "
+        "validating standalone .exe builds before production handoff."
+    )
 
     # 4. Projects
     add_sec_heading("Selected Engineering Projects")
@@ -607,15 +628,15 @@ def create_data_resume_docx(output_path):
     for section in doc.sections:
         section.page_width = Inches(8.27)
         section.page_height = Inches(11.69)
-        section.top_margin = Inches(0.40)
-        section.bottom_margin = Inches(0.40)
-        section.left_margin = Inches(0.48)
-        section.right_margin = Inches(0.48)
+        section.top_margin = Inches(0.35)
+        section.bottom_margin = Inches(0.35)
+        section.left_margin = Inches(0.46)
+        section.right_margin = Inches(0.46)
 
     style_normal = doc.styles['Normal']
     font = style_normal.font
     font.name = 'Calibri'
-    font.size = Pt(8.8)
+    font.size = Pt(8.5)
     font.color.rgb = COLOR_PRIMARY
 
     rPr = style_normal.element.get_or_add_rPr()
@@ -689,8 +710,8 @@ def create_data_resume_docx(output_path):
         p.paragraph_format.left_indent = Inches(0.18)
         p.paragraph_format.first_line_indent = Inches(-0.11)
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(1.2)
-        p.paragraph_format.line_spacing = 1.06
+        p.paragraph_format.space_after = Pt(0.8)
+        p.paragraph_format.line_spacing = 1.03
         
         r_b = p.add_run("• ")
         r_b.font.bold = True
@@ -770,6 +791,11 @@ def create_data_resume_docx(output_path):
     # 3B. Project-Based Experience
     add_sec_heading("Project-Based Experience")
     add_subheading("TELEWORK INTEGRATION COMPANY LIMITED  |  AI Engineer (Project-based)", "Project engagements: Sep 2025 & Sep 2026 – Present", "Bangkok, Thailand")
+    add_b(
+        "3D LiDAR Telemetry & Data Storage",
+        "Built a local Windows service and desktop app to ingest binary 3D LiDAR streams from SICK TEMS hardware, store compact raw .data (~20–50 KB/vehicle) in SQLite WAL "
+        "with automated retention purging, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems."
+    )
     add_b(
         "Multi-Country Vehicle Data & Recognition",
         "Curated and balanced a multi-country Thai and Lao vehicle plate dataset, achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops."

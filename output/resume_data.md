@@ -37,6 +37,7 @@ Data and AI professional with experience in Python, SQL, data analysis, and mach
 
 ### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
 *Bangkok, Thailand* • *Project engagements: Sep 2025 & Sep 2026 – Present*
+- **3D LiDAR Telemetry & Data Storage:** Built a local Windows service and desktop app to ingest binary 3D LiDAR streams from SICK TEMS hardware, store compact raw `.data` (~20–50 KB/vehicle) in SQLite WAL with automated retention purging, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems.
 - **Multi-Country Vehicle Data & Recognition:** Curated and balanced a multi-country Thai and Lao vehicle plate dataset, achieving 99.42% character recall and 98.80% province accuracy across 2,300+ validation crops.
 - **Model Delivery & Cloud Logging:** Exported Lao recognition modules to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (~200ms per plate on CPU), logging detection records asynchronously to Google BigQuery and Cloud Firestore.
 - **Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings from camera images for transport-sector deployment.
