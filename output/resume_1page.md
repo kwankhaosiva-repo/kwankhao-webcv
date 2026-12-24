@@ -56,8 +56,8 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI & Cloud*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover.
-- Added shared Firestore caching across users (FRED macro 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production serverless/data bugs (Cloud Run cron CPU-freeze, UTC/ICT drift, dividend yield scaling), verified with 64 automated tests.
+- Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover.
+- Added shared Firestore caching to stay within free API limits (down to 2 macro calls/day) and fixed production scheduler and data bugs, verified by 64 automated tests.
 
 ---
 

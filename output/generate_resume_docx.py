@@ -362,18 +362,17 @@ def create_resume_docx(output_path):
     )
     add_bullet(
         "",
-        "Built a zero-cost serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore "
-        "with deterministic financial/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider free-tier LLM failover (Groq, Cerebras, Mistral, OpenRouter)."
+        "Built a free-tier serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run, Cloud Scheduler, and Firestore "
+        "with deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover (Groq, Cerebras, Mistral, OpenRouter)."
     )
     add_bullet(
         "",
-        "Designed a shared multi-tier Firestore caching layer for rate-limited APIs (FRED DFII10/DTWEXBGS 24h at 2 req/day system-wide, "
-        "CoinGecko FDV/Supply and DefiLlama TVL 6h, Finnhub news 2h, market snapshots 15m)."
+        "Added a shared Firestore cache for rate-limited APIs (FRED 24h at 2 calls/day, CoinGecko/DefiLlama 6h, Finnhub 2h, market snapshots 15m)."
     )
     add_bullet(
         "",
-        "Resolved production serverless and data bugs (Cloud Run cron CPU-freeze dropping async LINE pushes, UTC/ICT timezone deduplication drift, "
-        "Firestore reserved-ID cache failures, yfinance 100x dividend yield mis-scaling, multi-stock digest crashes) with 64 automated tests passing."
+        "Fixed production scheduler and data bugs (Cloud Run cron CPU-freeze, UTC/ICT timezone drift, Firestore reserved IDs, "
+        "yfinance dividend yield scaling, multi-stock digest crashes), verified by 64 automated tests."
     )
 
     # 5. EDUCATION
@@ -623,9 +622,8 @@ def create_single_page_resume_docx(output_path):
     add_subheading("Multi-Agent Financial Research Assistant", "Dec 2025 – Dec 2026", "Personal Project • Multi-Asset AI & Cloud  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
         "",
-        "Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore "
-        "using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover; "
-        "added shared Firestore caching (FRED 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production cron/data bugs (64 tests passing)."
+        "Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, "
+        "1–2% risk sizing, and multi-provider LLM failover; added shared Firestore caching (down to 2 macro calls/day) and fixed production scheduler/data bugs (64 tests passing)."
     )
 
     # 5. Education
@@ -848,9 +846,8 @@ def create_data_resume_docx(output_path):
     add_subheading("Financial Data Intelligence & Multi-Agent Research Bot", "Dec 2025 – Dec 2026", "Quantitative Analytics & Caching  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
         "",
-        "Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, BTC, Altcoins) computing Wilder's RSI, log-return volatility, RVOL, "
-        "financial ratios (D/E, P/E, Operating Margin), and deterministic 1–2% position sizing; added shared Firestore caching (FRED 24h at 2 req/day, "
-        "CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed dividend yield/timezone bugs (64 tests passing)."
+        "Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, Crypto) computing technical indicators, financial ratios (D/E, P/E, Operating Margin), "
+        "and 1–2% risk sizing; added shared Firestore caching (down to 2 macro calls/day) and fixed production scheduler/data bugs (64 tests passing)."
     )
 
     add_subheading("Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)", "Mar 2026 – Sep 2026", "Information Retrieval & Vector Data  |  github.com/kwankhaosiva-repo/RAG_Local_Law-old")

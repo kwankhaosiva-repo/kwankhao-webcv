@@ -51,8 +51,8 @@ Data and AI engineer with hands-on experience in Python, SQL, data validation, a
 
 ### **Financial Data Intelligence & Multi-Agent Research Bot** | *Quantitative Analytics & Caching*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, BTC, Altcoins) computing Wilder's RSI, log-return volatility, RVOL, financial ratios (D/E, P/E, Operating Margin), and deterministic 1–2% position sizing, delivered via LINE Flex reports.
-- Designed shared Firestore caching (FRED macro 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and resolved data bugs (`yfinance` dividend yield scaling, UTC/ICT drift, Cloud Run cron freeze), backed by 64 automated tests.
+- Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, Crypto) computing technical indicators, financial ratios (D/E, P/E, Operating Margin), and 1–2% risk sizing, delivered via LINE Flex reports.
+- Added shared Firestore caching to stay within free API limits (down to 2 macro calls/day) and fixed production scheduler and data bugs, verified by 64 automated tests.
 
 ### **Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)** | *Information Retrieval & Vector Data*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)

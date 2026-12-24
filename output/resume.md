@@ -62,9 +62,9 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI & Cloud*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a zero-cost serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore with deterministic financial/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider free-tier LLM failover (`Groq`, `Cerebras`, `Mistral`, `OpenRouter`).
-- Designed a shared multi-tier Firestore caching layer for rate-limited APIs (FRED `DFII10`/`DTWEXBGS` 24h at 2 req/day system-wide, CoinGecko FDV/Supply and DefiLlama TVL 6h, Finnhub news 2h, market snapshots 15m).
-- Resolved production serverless and data bugs (Cloud Run cron CPU-freeze dropping async LINE pushes, UTC/ICT timezone deduplication drift, Firestore reserved-ID cache failures, `yfinance` 100x dividend yield mis-scaling, multi-stock digest crashes) with 64 automated tests passing.
+- Built a free-tier serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run, Cloud Scheduler, and Firestore with deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover (`Groq`, `Cerebras`, `Mistral`, `OpenRouter`).
+- Added a shared Firestore cache for rate-limited APIs (FRED 24h at 2 calls/day, CoinGecko/DefiLlama 6h, Finnhub 2h, market snapshots 15m).
+- Fixed production scheduler and data bugs (Cloud Run cron CPU-freeze, UTC/ICT timezone drift, Firestore reserved IDs, `yfinance` dividend yield scaling, multi-stock digest crashes), verified by 64 automated tests.
 
 ---
 

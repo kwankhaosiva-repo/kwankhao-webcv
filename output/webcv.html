@@ -959,7 +959,7 @@
               <span class="bullet-bold">Multi-Asset Framework &amp; Deterministic Risk Math:</span> Built a serverless research bot covering Stocks, Gold, Forex, BTC, and Altcoins on GCP Cloud Run, Cloud Scheduler, and Firestore, computing Wilder's RSI, annualized log-return volatility, RVOL, and 1–2% risk-based position sizing (fractional units for crypto/gold/forex) in pure Pandas.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Shared Multi-Tier Firestore Caching:</span> Added global caching across users for rate-limited APIs (FRED macro 24h at 2 req/day system-wide, CoinGecko FDV/Supply and DefiLlama TVL 6h, Finnhub news 2h, market snapshots 15m).
+              <span class="bullet-bold">Shared Firestore Caching:</span> Added global caching across users to stay within free API limits (FRED macro 24h at 2 calls/day, CoinGecko/DefiLlama 6h, Finnhub 2h, market snapshots 15m).
             </li>
             <li class="bullet-item">
               <span class="bullet-bold">Production Debugging &amp; Verification:</span> Resolved Cloud Run cron CPU-freeze (sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield scaling, and multi-stock digest crashes, verified by 64 automated tests.
@@ -1254,8 +1254,8 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI &amp; Cloud*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover.
-- Added shared Firestore caching across users (FRED macro 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production serverless/data bugs (Cloud Run cron CPU-freeze, UTC/ICT drift, dividend yield scaling), verified with 64 automated tests.
+- Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover.
+- Added shared Firestore caching to stay within free API limits (down to 2 macro calls/day) and fixed production scheduler and data bugs, verified by 64 automated tests.
 
 ---
 

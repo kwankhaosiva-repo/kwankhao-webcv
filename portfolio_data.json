@@ -127,7 +127,7 @@
         "name": "Multi-Agent Financial Research Assistant",
         "type": "Personal Project • Multi-Asset AI & Cloud",
         "period": "Dec 2025 – Dec 2026",
-        "bullet": "Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover; added shared Firestore caching (FRED 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production cron/data bugs (64 tests passing)."
+        "bullet": "Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover; added shared Firestore caching (down to 2 macro calls/day) and fixed production scheduler/data bugs (64 tests passing)."
       }
     ],
     "additional": [
