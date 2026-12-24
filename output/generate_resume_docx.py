@@ -357,18 +357,23 @@ def create_resume_docx(output_path):
     # Multi-Agent Financial Assistant
     add_item_subheading(
         "Multi-Agent Financial Research Assistant",
-        "Dec 2025 – Sep 2026",
-        "Personal Project • Autonomous Agents  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old"
+        "Dec 2025 – Dec 2026",
+        "Personal Project • Multi-Asset AI & Cloud  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old"
     )
     add_bullet(
         "",
-        "Built a multi-agent equity analysis workflow coordinating Fundamental Valuation, "
-        "Technical Analysis (EMA/RSI/MACD), News Sentiment, and a Risk Reviewer gatekeeper."
+        "Built a zero-cost serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore "
+        "with deterministic financial/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider free-tier LLM failover (Groq, Cerebras, Mistral, OpenRouter)."
     )
     add_bullet(
         "",
-        "Kept quantitative math out of LLM inference by computing all financial formulas and indicators in deterministic Pandas functions; "
-        "deployed a multi-provider LLM failover router on GCP Cloud Run with Cloud Firestore caching."
+        "Designed a shared multi-tier Firestore caching layer for rate-limited APIs (FRED DFII10/DTWEXBGS 24h at 2 req/day system-wide, "
+        "CoinGecko FDV/Supply and DefiLlama TVL 6h, Finnhub news 2h, market snapshots 15m)."
+    )
+    add_bullet(
+        "",
+        "Resolved production serverless and data bugs (Cloud Run cron CPU-freeze dropping async LINE pushes, UTC/ICT timezone deduplication drift, "
+        "Firestore reserved-ID cache failures, yfinance 100x dividend yield mis-scaling, multi-stock digest crashes) with 64 automated tests passing."
     )
 
     # 5. EDUCATION
@@ -615,11 +620,12 @@ def create_single_page_resume_docx(output_path):
         "Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
     )
 
-    add_subheading("Multi-Agent Financial Research Assistant", "Dec 2025 – Sep 2026", "Personal Project • Autonomous Agents  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
+    add_subheading("Multi-Agent Financial Research Assistant", "Dec 2025 – Dec 2026", "Personal Project • Multi-Asset AI & Cloud  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
         "",
-        "Built a multi-agent stock research system covering fundamentals, technical indicators, news, and risk review; "
-        "kept all indicator math in deterministic Pandas functions to avoid LLM calculation errors, deployed on Cloud Run with Firestore."
+        "Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore "
+        "using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover; "
+        "added shared Firestore caching (FRED 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production cron/data bugs (64 tests passing)."
     )
 
     # 5. Education
@@ -839,11 +845,12 @@ def create_data_resume_docx(output_path):
         "in a 71-column semantic view, with sqlglot read-only validation and fast SQL-based dashboard filters."
     )
 
-    add_subheading("Financial Data Intelligence & Multi-Agent Equity Screener", "Dec 2025 – Sep 2026", "Quantitative Analytics & Automation  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
+    add_subheading("Financial Data Intelligence & Multi-Agent Research Bot", "Dec 2025 – Dec 2026", "Quantitative Analytics & Caching  |  github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old")
     add_b(
         "",
-        "Built a Python/Pandas financial analytics pipeline computing technical indicators (EMA, RSI, Bollinger Bands, "
-        "MACD, Volume Support) and financial ratios (D/E, P/E, Operating Margin); combined news, financials, and deterministic indicators into structured LINE Flex reports."
+        "Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, BTC, Altcoins) computing Wilder's RSI, log-return volatility, RVOL, "
+        "financial ratios (D/E, P/E, Operating Margin), and deterministic 1–2% position sizing; added shared Firestore caching (FRED 24h at 2 req/day, "
+        "CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed dividend yield/timezone bugs (64 tests passing)."
     )
 
     add_subheading("Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)", "Mar 2026 – Sep 2026", "Information Retrieval & Vector Data  |  github.com/kwankhaosiva-repo/RAG_Local_Law-old")

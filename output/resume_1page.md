@@ -54,9 +54,10 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 - Built a Thai legal RAG system indexing 660,000+ text vectors on Pinecone with hybrid retrieval (dense embeddings and BM25) to improve statutory search matching.
 - Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run.
 
-### **Multi-Agent Financial Research Assistant** | *Personal Project • Autonomous Agents*  
-*Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a multi-agent stock research system covering fundamentals, technical indicators, news, and risk review; kept all indicator math in deterministic Pandas functions to avoid LLM calculation errors, deployed on Cloud Run with Firestore.
+### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI & Cloud*  
+*Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
+- Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover.
+- Added shared Firestore caching across users (FRED macro 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production serverless/data bugs (Cloud Run cron CPU-freeze, UTC/ICT drift, dividend yield scaling), verified with 64 automated tests.
 
 ---
 

@@ -60,10 +60,11 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 - Built a custom regex-based legal chunker (`thai_law_splitter`) to preserve statutory section, paragraph, and subsection boundaries with automatic metadata injection.
 - Added colloquial-to-statutory query rewriting, hybrid search (dense multilingual embeddings + sparse BM25 with Reciprocal Rank Fusion), and a LangGraph workflow with multi-LLM failover across 4 cloud providers on Google Cloud Run.
 
-### **Multi-Agent Financial Research Assistant** | *Personal Project • Autonomous Agents*  
-*Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a multi-agent equity analysis workflow coordinating Fundamental Valuation, Technical Analysis (EMA/RSI/MACD), News Sentiment, and a Risk Reviewer gatekeeper.
-- Kept quantitative math out of LLM inference by computing all financial formulas and indicators in deterministic Pandas functions; deployed a multi-provider LLM failover router on GCP Cloud Run with Cloud Firestore caching.
+### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI & Cloud*  
+*Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
+- Built a zero-cost serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore with deterministic financial/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider free-tier LLM failover (`Groq`, `Cerebras`, `Mistral`, `OpenRouter`).
+- Designed a shared multi-tier Firestore caching layer for rate-limited APIs (FRED `DFII10`/`DTWEXBGS` 24h at 2 req/day system-wide, CoinGecko FDV/Supply and DefiLlama TVL 6h, Finnhub news 2h, market snapshots 15m).
+- Resolved production serverless and data bugs (Cloud Run cron CPU-freeze dropping async LINE pushes, UTC/ICT timezone deduplication drift, Firestore reserved-ID cache failures, `yfinance` 100x dividend yield mis-scaling, multi-stock digest crashes) with 64 automated tests passing.
 
 ---
 

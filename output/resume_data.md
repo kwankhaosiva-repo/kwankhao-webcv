@@ -49,10 +49,10 @@ Data and AI engineer with hands-on experience in Python, SQL, data validation, a
 ### **TeleBI: Local AI Business Intelligence Assistant** | *Personal Project (Demo) • Dec 2026 – Present*  
 - Built an MSSQL `.bak`-to-DuckDB ETL pipeline and local natural-language-to-SQL dashboard (Qwen3 14B, FastAPI) covering 200,000+ anonymized Weigh-In-Motion (`WIM`) records in a 71-column semantic view, with `sqlglot` read-only validation and fast SQL-based dashboard filters.
 
-### **Financial Data Intelligence & Multi-Agent Equity Screener** | *Quantitative Analytics & Automation*  
-*Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a Python/Pandas financial analytics pipeline computing technical indicators (EMA, RSI, Bollinger Bands, MACD, Volume Support) and financial ratios (D/E, P/E, Operating Margin) across user watchlists.
-- Combined news, financial statements, and deterministic Pandas indicators into structured LINE Flex reports, separating numerical calculations from LLM summaries.
+### **Financial Data Intelligence & Multi-Agent Research Bot** | *Quantitative Analytics & Caching*  
+*Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
+- Built a Python/Pandas multi-asset analytics pipeline (Stocks, Gold, Forex, BTC, Altcoins) computing Wilder's RSI, log-return volatility, RVOL, financial ratios (D/E, P/E, Operating Margin), and deterministic 1–2% position sizing, delivered via LINE Flex reports.
+- Designed shared Firestore caching (FRED macro 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and resolved data bugs (`yfinance` dividend yield scaling, UTC/ICT drift, Cloud Run cron freeze), backed by 64 automated tests.
 
 ### **Large-Scale Knowledge Retrieval & Text Analytics (RagLaw)** | *Information Retrieval & Vector Data*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)

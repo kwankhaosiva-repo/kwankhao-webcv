@@ -125,9 +125,9 @@
       },
       {
         "name": "Multi-Agent Financial Research Assistant",
-        "type": "Personal Project • Autonomous Agents",
-        "period": "Dec 2025 – Sep 2026",
-        "bullet": "Built a multi-agent stock research system covering fundamentals, technical indicators, news, and risk review; kept all indicator math in deterministic Pandas functions to avoid LLM calculation errors, deployed on Cloud Run with Firestore."
+        "type": "Personal Project • Multi-Asset AI & Cloud",
+        "period": "Dec 2025 – Dec 2026",
+        "bullet": "Built a serverless multi-asset research bot (Stocks, Gold, Forex, BTC, Altcoins) on GCP Cloud Run, Cloud Scheduler, and Firestore using deterministic Pandas/risk math (Wilder's RSI, log-return volatility, RVOL, 1–2% position sizing) and multi-provider LLM failover; added shared Firestore caching (FRED 24h at 2 req/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed production cron/data bugs (64 tests passing)."
       }
     ],
     "additional": [
@@ -722,60 +722,62 @@
       "categoryLabel": "GenAI, LLMs & Retrieval",
       "badge": "Independent Project",
       "image": "assets/LineStock.jpeg",
-      "impact": "Evidence-based multi-agent stock research on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic indicator engine, Firestore, live on GCP Cloud Run",
-      "shortSummary": "Multi-agent stock research assistant on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic pandas indicators, and Firestore persistence on Cloud Run.",
-      "fullDescription": "A production evidence-based stock research assistant delivered across LINE, Web, and Discord from one shared command layer. A four-agent pipeline (News Context, Fundamental+Technical, Personalized Advice, and an independent Risk & Evidence Reviewer gate) is orchestrated over a job queue with parallel execution, while all numbers come exclusively from deterministic Python services (pandas RSI/SMA/volatility/support-resistance, balance-sheet ratios with formula rendering) — the LLM only interprets, never computes. Resilience comes from an 8-provider free-tier LLM failover chain with automatic context forwarding and 404 self-healing model discovery, a Thai-first market data provider chain (Settrade Open API → Yahoo → local Cloudflare-Tunnel relay), 15-minute-TTL shared market snapshots, instant webhook acks with 30-second press debounce, and canonical-UUID X-Line-Retry-Key idempotency that blocks duplicate pushes. Fully migrated from Supabase/PostgreSQL+SQLAlchemy to a swappable Firestore/in-memory store layer, sealed with Secret Manager, and deployed on GCP Cloud Run (scale-to-zero).",
+      "impact": "Zero-cost serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) on Cloud Run + Scheduler + Firestore: deterministic Wilder's RSI/RVOL/risk sizing, shared macro/crypto/news caching, 64 tests passing",
+      "shortSummary": "Serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) with deterministic risk sizing, shared Firestore caching (FRED/CoinGecko/DefiLlama/Finnhub), and 8-provider LLM failover.",
+      "fullDescription": "A zero-cost serverless multi-asset research assistant delivered across LINE, Web, and Discord. Routes tailored analysis across Stocks (long/short/balanced), Gold, Forex, Bitcoin, and Altcoins using a unified Investment Framework (src/analysis/investment_framework.py). All numbers come from deterministic Python/Pandas services (Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and 1-2% risk-based position sizing supporting fractional units for crypto/gold/forex). Multi-tier shared Firestore caching keeps rate-limited APIs well inside free tiers: FRED macro (24h, 2 req/day system-wide), CoinGecko & DefiLlama (6h), Finnhub news (2h), financials (24h), and market snapshots (15m). Diagnosed and resolved production bugs including Cloud Run CPU-freeze dropping async cron jobs (added sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield mis-scaling, and multi-stock digest crashes — verified by 64 automated tests.",
       "highlights": [
-        "4-Specialist Multi-Agent Workflow: News Context → Fundamental+Technical → Personalized Advice → independent Risk & Evidence Reviewer compliance gate (approve/revise/reject) with version-controlled Markdown system prompts and Pydantic-validated JSON contracts",
-        "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with same-prompt context forwarding and 404 self-healing that auto-discovers renamed models",
-        "Evidence-Based, Not LLM Math: All indicators (RSI-14, SMA-20/50, volatility, support/resistance, D/E, ROE, net margin) computed by deterministic pandas services with Thai formula explanations; the LLM only interprets",
-        "Thai-First Market Data Chain: Settrade Open API (official SET feed) → Yahoo Finance → local data relay via Cloudflare Tunnel, with 15-min TTL Firestore snapshot cache shared across users",
-        "Enterprise Reliability: instant ack + 30s press debounce locks, canonical-UUID X-Line-Retry-Key idempotency, background thread pool for heavy webhook tasks, and a full analysis_runs/agent_outputs audit trail in Firestore",
-        "LINE Flex UX: interactive stock cards, impact-ranked news digests with tappable original-source buttons (URLs only from the digest, never LLM-invented), and three-bucket evidence (News / Financials / Statistics)",
-        "GCP Cloud-Native: Docker → Cloud Run scale-to-zero with Secret Manager env sealing (ENV_FILE parsing), lazy Firestore/LLM initialization for fast cold starts, and Redis/RQ queue with local thread-pool fallback"
+        "Multi-Asset Investment Framework: tailored analysis and risk sizing across Stocks, Gold, Forex, BTC, and Altcoins with fractional position sizing (1-2% risk rule)",
+        "Deterministic Technical & Risk Math: Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and balance-sheet ratios computed in Pandas",
+        "Shared Multi-Tier Firestore Caching: FRED macro (24h, 2 req/day), CoinGecko FDV/Supply & DefiLlama TVL (6h), Finnhub news (2h), financials (24h), snapshots (15m)",
+        "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with 404 self-healing and Pydantic validation",
+        "Production Bug Fixes & Testing: fixed Cloud Run cron CPU-freeze (sync=True), UTC/ICT drift, Firestore reserved IDs, and yfinance dividend yield scaling (64/64 tests passing)",
+        "Asset-Aware News & Anti-Slop UX: Google News RSS recency filters (when:3d/7d), word-boundary scoring, ISO-8601 tiebreaking, and LINE Flex cards with clipboard copy"
       ],
       "metrics": [
         {
-          "label": "Agent Pipeline",
-          "value": "4 Agents",
-          "sub": "News → Fundamentals → Advice → Risk Gate"
+          "label": "Asset Classes",
+          "value": "5 Classes",
+          "sub": "Stocks, Gold, Forex, BTC, Altcoins"
         },
         {
-          "label": "LLM Failover Chain",
-          "value": "8 Providers",
-          "sub": "Auto failover + 404 self-healing"
+          "label": "FRED Macro Cache",
+          "value": "2 req/day",
+          "sub": "24h shared Firestore cache"
         },
         {
-          "label": "Channels",
-          "value": "LINE · Web · Discord",
-          "sub": "Shared command dispatch layer"
+          "label": "Automated Tests",
+          "value": "64 Passed",
+          "sub": "Risk math, cache, cron, providers"
         },
         {
           "label": "Cloud Deployment",
-          "value": "GCP Cloud Run",
-          "sub": "Firestore + Secret Manager + RQ"
+          "value": "$0/mo Free Tier",
+          "sub": "Cloud Run + Scheduler + Firestore"
         }
       ],
       "techStack": [
         "Python",
         "Flask",
+        "Gunicorn",
         "Pydantic v2",
         "line-bot-sdk",
         "discord.py",
-        "Multi-LLM Failover Chain",
+        "FRED API",
+        "CoinGecko API",
+        "DefiLlama API",
+        "Finnhub",
+        "yfinance",
+        "Pandas",
+        "Multi-LLM Failover",
         "Groq",
         "Cerebras",
         "OpenRouter",
         "Ollama",
-        "yfinance",
-        "Pandas",
         "Firestore",
-        "Redis + RQ",
-        "APScheduler",
-        "QuickChart",
-        "Docker",
         "GCP Cloud Run",
-        "Secret Manager"
+        "Cloud Scheduler",
+        "Secret Manager",
+        "Docker"
       ],
       "architecture": "\n+----------------------------------------------------------------------------------------------+\n|  Channels: LINE (/callback) · Web Chat · Discord Bot — one shared chat_service command layer |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+---------------------+     +------------------------------+     +---------------------------------+\n| Webhook API         | --> | Job Queue: Redis/RQ          | <-- | Schedule Dispatcher (cron)      |\n| Instant ack + 30s   |     | (local thread-pool fallback) |     | due schedules -> digest jobs    |\n| press-debounce lock |     +------------------------------+     +---------------------------------+\n+---------------------+                    |\n                                           v\n+----------------------------------------------------------------------------------------------+\n|  Market Snapshot Service: Settrade Open API -> Yahoo -> Cloudflare-Tunnel relay (Thai-first) |\n|  Firestore cache (15-min TTL, shared) + financial_cache (24-h TTL)                           |\n+----------------------------------------------------------------------------------------------+\n                 |                                        |\n                 v                                        v\n+-------------------------------+      +-----------------------------------------------+\n| News Context Agent            |      | Fundamental + Technical Agent                 |\n| ranked news + provenance      |      | interprets precomputed indicators (never      |\n| (citation contract [1][2]..)  |      | recalculates; numbers from pandas services)   |\n+-------------------------------+      +-----------------------------------------------+\n                 |                                        |\n                 +-------------------+--------------------+\n                                     |\n                                     v\n+----------------------------------------------------------------------------------------------+\n|  Personalized Advice Agent -> Risk & Evidence Reviewer Gate (approve / revise / reject)      |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+----------------------------------------------------------------------------------------------+\n|  Renderers: LINE Flex (stock card / digest / news detail with source buttons) · Web HTML     |\n|  Push with canonical-UUID X-Line-Retry-Key -> report_deliveries idempotency (no dup pushes)  |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+----------------------------------------------------------------------------------------------+\n|  GCP Cloud Run (scale-to-zero) · Secret Manager (ENV_FILE) · Firestore: users, schedules,    |\n|  market_snapshots, analysis_runs / agent_outputs (audit), report_deliveries                  |\n+----------------------------------------------------------------------------------------------+\n",
       "innovations": [
@@ -1398,60 +1400,62 @@
       "categoryLabel": "GenAI, LLMs & Retrieval",
       "badge": "Independent Project",
       "image": "assets/LineStock.jpeg",
-      "impact": "Evidence-based multi-agent stock research on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic indicator engine, Firestore, live on GCP Cloud Run",
-      "shortSummary": "Multi-agent stock research assistant on LINE/Web/Discord: 4 specialist agents, 8-provider LLM failover chain, deterministic pandas indicators, and Firestore persistence on Cloud Run.",
-      "fullDescription": "A production evidence-based stock research assistant delivered across LINE, Web, and Discord from one shared command layer. A four-agent pipeline (News Context, Fundamental+Technical, Personalized Advice, and an independent Risk & Evidence Reviewer gate) is orchestrated over a job queue with parallel execution, while all numbers come exclusively from deterministic Python services (pandas RSI/SMA/volatility/support-resistance, balance-sheet ratios with formula rendering) — the LLM only interprets, never computes. Resilience comes from an 8-provider free-tier LLM failover chain with automatic context forwarding and 404 self-healing model discovery, a Thai-first market data provider chain (Settrade Open API → Yahoo → local Cloudflare-Tunnel relay), 15-minute-TTL shared market snapshots, instant webhook acks with 30-second press debounce, and canonical-UUID X-Line-Retry-Key idempotency that blocks duplicate pushes. Fully migrated from Supabase/PostgreSQL+SQLAlchemy to a swappable Firestore/in-memory store layer, sealed with Secret Manager, and deployed on GCP Cloud Run (scale-to-zero).",
+      "impact": "Zero-cost serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) on Cloud Run + Scheduler + Firestore: deterministic Wilder's RSI/RVOL/risk sizing, shared macro/crypto/news caching, 64 tests passing",
+      "shortSummary": "Serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) with deterministic risk sizing, shared Firestore caching (FRED/CoinGecko/DefiLlama/Finnhub), and 8-provider LLM failover.",
+      "fullDescription": "A zero-cost serverless multi-asset research assistant delivered across LINE, Web, and Discord. Routes tailored analysis across Stocks (long/short/balanced), Gold, Forex, Bitcoin, and Altcoins using a unified Investment Framework (src/analysis/investment_framework.py). All numbers come from deterministic Python/Pandas services (Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and 1-2% risk-based position sizing supporting fractional units for crypto/gold/forex). Multi-tier shared Firestore caching keeps rate-limited APIs well inside free tiers: FRED macro (24h, 2 req/day system-wide), CoinGecko & DefiLlama (6h), Finnhub news (2h), financials (24h), and market snapshots (15m). Diagnosed and resolved production bugs including Cloud Run CPU-freeze dropping async cron jobs (added sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield mis-scaling, and multi-stock digest crashes — verified by 64 automated tests.",
       "highlights": [
-        "4-Specialist Multi-Agent Workflow: News Context → Fundamental+Technical → Personalized Advice → independent Risk & Evidence Reviewer compliance gate (approve/revise/reject) with version-controlled Markdown system prompts and Pydantic-validated JSON contracts",
-        "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with same-prompt context forwarding and 404 self-healing that auto-discovers renamed models",
-        "Evidence-Based, Not LLM Math: All indicators (RSI-14, SMA-20/50, volatility, support/resistance, D/E, ROE, net margin) computed by deterministic pandas services with Thai formula explanations; the LLM only interprets",
-        "Thai-First Market Data Chain: Settrade Open API (official SET feed) → Yahoo Finance → local data relay via Cloudflare Tunnel, with 15-min TTL Firestore snapshot cache shared across users",
-        "Enterprise Reliability: instant ack + 30s press debounce locks, canonical-UUID X-Line-Retry-Key idempotency, background thread pool for heavy webhook tasks, and a full analysis_runs/agent_outputs audit trail in Firestore",
-        "LINE Flex UX: interactive stock cards, impact-ranked news digests with tappable original-source buttons (URLs only from the digest, never LLM-invented), and three-bucket evidence (News / Financials / Statistics)",
-        "GCP Cloud-Native: Docker → Cloud Run scale-to-zero with Secret Manager env sealing (ENV_FILE parsing), lazy Firestore/LLM initialization for fast cold starts, and Redis/RQ queue with local thread-pool fallback"
+        "Multi-Asset Investment Framework: tailored analysis and risk sizing across Stocks, Gold, Forex, BTC, and Altcoins with fractional position sizing (1-2% risk rule)",
+        "Deterministic Technical & Risk Math: Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and balance-sheet ratios computed in Pandas",
+        "Shared Multi-Tier Firestore Caching: FRED macro (24h, 2 req/day), CoinGecko FDV/Supply & DefiLlama TVL (6h), Finnhub news (2h), financials (24h), snapshots (15m)",
+        "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with 404 self-healing and Pydantic validation",
+        "Production Bug Fixes & Testing: fixed Cloud Run cron CPU-freeze (sync=True), UTC/ICT drift, Firestore reserved IDs, and yfinance dividend yield scaling (64/64 tests passing)",
+        "Asset-Aware News & Anti-Slop UX: Google News RSS recency filters (when:3d/7d), word-boundary scoring, ISO-8601 tiebreaking, and LINE Flex cards with clipboard copy"
       ],
       "metrics": [
         {
-          "label": "Agent Pipeline",
-          "value": "4 Agents",
-          "sub": "News → Fundamentals → Advice → Risk Gate"
+          "label": "Asset Classes",
+          "value": "5 Classes",
+          "sub": "Stocks, Gold, Forex, BTC, Altcoins"
         },
         {
-          "label": "LLM Failover Chain",
-          "value": "8 Providers",
-          "sub": "Auto failover + 404 self-healing"
+          "label": "FRED Macro Cache",
+          "value": "2 req/day",
+          "sub": "24h shared Firestore cache"
         },
         {
-          "label": "Channels",
-          "value": "LINE · Web · Discord",
-          "sub": "Shared command dispatch layer"
+          "label": "Automated Tests",
+          "value": "64 Passed",
+          "sub": "Risk math, cache, cron, providers"
         },
         {
           "label": "Cloud Deployment",
-          "value": "GCP Cloud Run",
-          "sub": "Firestore + Secret Manager + RQ"
+          "value": "$0/mo Free Tier",
+          "sub": "Cloud Run + Scheduler + Firestore"
         }
       ],
       "techStack": [
         "Python",
         "Flask",
+        "Gunicorn",
         "Pydantic v2",
         "line-bot-sdk",
         "discord.py",
-        "Multi-LLM Failover Chain",
+        "FRED API",
+        "CoinGecko API",
+        "DefiLlama API",
+        "Finnhub",
+        "yfinance",
+        "Pandas",
+        "Multi-LLM Failover",
         "Groq",
         "Cerebras",
         "OpenRouter",
         "Ollama",
-        "yfinance",
-        "Pandas",
         "Firestore",
-        "Redis + RQ",
-        "APScheduler",
-        "QuickChart",
-        "Docker",
         "GCP Cloud Run",
-        "Secret Manager"
+        "Cloud Scheduler",
+        "Secret Manager",
+        "Docker"
       ],
       "architecture": "\n+----------------------------------------------------------------------------------------------+\n|  Channels: LINE (/callback) · Web Chat · Discord Bot — one shared chat_service command layer |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+---------------------+     +------------------------------+     +---------------------------------+\n| Webhook API         | --> | Job Queue: Redis/RQ          | <-- | Schedule Dispatcher (cron)      |\n| Instant ack + 30s   |     | (local thread-pool fallback) |     | due schedules -> digest jobs    |\n| press-debounce lock |     +------------------------------+     +---------------------------------+\n+---------------------+                    |\n                                           v\n+----------------------------------------------------------------------------------------------+\n|  Market Snapshot Service: Settrade Open API -> Yahoo -> Cloudflare-Tunnel relay (Thai-first) |\n|  Firestore cache (15-min TTL, shared) + financial_cache (24-h TTL)                           |\n+----------------------------------------------------------------------------------------------+\n                 |                                        |\n                 v                                        v\n+-------------------------------+      +-----------------------------------------------+\n| News Context Agent            |      | Fundamental + Technical Agent                 |\n| ranked news + provenance      |      | interprets precomputed indicators (never      |\n| (citation contract [1][2]..)  |      | recalculates; numbers from pandas services)   |\n+-------------------------------+      +-----------------------------------------------+\n                 |                                        |\n                 +-------------------+--------------------+\n                                     |\n                                     v\n+----------------------------------------------------------------------------------------------+\n|  Personalized Advice Agent -> Risk & Evidence Reviewer Gate (approve / revise / reject)      |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+----------------------------------------------------------------------------------------------+\n|  Renderers: LINE Flex (stock card / digest / news detail with source buttons) · Web HTML     |\n|  Push with canonical-UUID X-Line-Retry-Key -> report_deliveries idempotency (no dup pushes)  |\n+----------------------------------------------------------------------------------------------+\n                 |\n                 v\n+----------------------------------------------------------------------------------------------+\n|  GCP Cloud Run (scale-to-zero) · Secret Manager (ENV_FILE) · Firestore: users, schedules,    |\n|  market_snapshots, analysis_runs / agent_outputs (audit), report_deliveries                  |\n+----------------------------------------------------------------------------------------------+\n",
       "innovations": [
