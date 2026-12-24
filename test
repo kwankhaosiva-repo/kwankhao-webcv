@@ -1,0 +1,23 @@
+#1
+SELECT
+    h.hotel_id,
+    COALESCE(SUM(CASE WHEN b.status = 'confirmed' THEN 1 ELSE 0 END),0) AS confirmed_count,
+    SUM(CASE WHEN b.status = 'confirmed' THEN b.amount_usd ELSE 0 END) AS total_revenue
+FROM bookings bookings
+LEFT JOIN hotels h ON h.hotel_id = b.hotel_id
+WHERE h.star_rating >= 4
+GROUP BY h.city
+HAVING h.city = 'Bangkok'
+ORDER BY total_revenue DESC;
+
+#2
+SELECT
+    user_id,
+    COUNT(*) AS confirmed_bookings,
+    SUM(amount_usd) AS total_spent
+FROM bookings
+WHERE status = 'confirmed'
+GROUP BY user_id
+HAVING COUNT(*) >= 2
+   AND SUM(amount_usd) > 500
+ORDER BY total_spent DESC;

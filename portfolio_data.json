@@ -12,7 +12,7 @@
       "website": "https://kwankhaosiva-repo.github.io/kwankhao-webcv/",
       "location": "Bangkok, Thailand"
     },
-    "summary": "AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency.",
+    "summary": "AI Engineer experienced in building computer vision pipelines, RAG applications, and backend AI services in Python. Worked on edge CPU inference optimization (OpenVINO, ONNX), Thai/Lao OCR, and automated QA workflows across edge devices and Google Cloud.",
     "skills": {
       "programming": [
         "Python",
@@ -34,6 +34,8 @@
         "LLM Applications",
         "RAG",
         "LangGraph",
+        "Multi-Agent Systems",
+        "Ollama",
         "Embeddings",
         "BM25",
         "Pinecone"
@@ -44,6 +46,8 @@
         "Docker",
         "Google Cloud Run",
         "MySQL",
+        "DuckDB",
+        "SQLite",
         "BigQuery",
         "Firestore"
       ],
@@ -69,10 +73,10 @@
         "period": "Mar 2026 – Aug 2026",
         "location": "Bangkok, Thailand",
         "achievements": [
-          "**Real-Time Edge AI & Face Recognition:** Developed and benchmarked a real-time edge AI system for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, achieving 60+ FPS and sub-50ms inference latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.",
-          "**Face Enrollment & Attendance System:** Developed a multi-angle face enrollment system with 8 reference profiles to improve recognition reliability alongside desk location tracking, prototyped for a 100-employee requirement (~34 minutes of manual HR check-in saved daily).",
-          "**Voice-Based Database Search:** Built a voice search system using Thai speech recognition (Groq Whisper) and LLMs (Llama 3.3) to convert spoken queries into 25+ database filter parameters with ~2–3s end-to-end cloud latency.",
-          "**Automated Testing & Data Validation:** Developed a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, reducing the validation cycle from 3 hours to 30 minutes."
+          "Built and benchmarked a real-time edge AI pipeline for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, reaching 60+ FPS and sub-50ms latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.",
+          "Built an 8-profile multi-angle face enrollment system with desk location tracking to improve recognition stability, prototyped for a 100-employee attendance requirement (~34 minutes of manual HR check-in saved daily).",
+          "Built a Thai voice search service using Groq Whisper and Llama 3.3 to convert spoken queries into 25+ database filter parameters at ~2–3s end-to-end cloud latency.",
+          "Built a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, cutting the QA validation cycle from 3 hours to 30 minutes."
         ]
       },
       {
@@ -81,11 +85,10 @@
         "period": "Project engagements: Sep 2025 & Sep 2026 – Present",
         "location": "Bangkok, Thailand",
         "achievements": [
-          "**3D LiDAR Vehicle Reconstruction & Integration:** Developed a local Windows service and desktop app (AI-assisted .NET 8/C# and Python) to parse binary 3D LiDAR point clouds from SICK TEMS hardware, reconstruct 3D vehicle models, and forward JSON telemetry to weighing, speed, lane, axle, classification, and LPR systems.",
-          "**Edge Storage & CPU Optimization:** Designed compact binary storage (~20–50 KB/vehicle) with SQLite WAL indexing, automated retention purging, and on-demand 3D/JSON generation for GPU-less VMware edge machines, validating standalone .exe builds before production handoff.",
-          "**Multi-Country License Plate Recognition:** Developed a license plate recognition system supporting Thai and Lao vehicles using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.",
-          "**Deployment Readiness & CPU Optimization:** Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S), achieving ~200ms processing time per plate on CPU.",
-          "**Vehicle Lane-Straddling Detection:** Developing a computer vision system to detect vehicles crossing or straddling lane markings using camera images."
+          "Built a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to parse binary 3D LiDAR point clouds from SICK TEMS sensors and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), using compact storage (~20–50 KB/vehicle), SQLite WAL, and automated retention purging for GPU-less VMware hosts.",
+          "Built a Thai and Lao license plate recognition system using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.",
+          "Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S) at ~200ms per plate on CPU.",
+          "Developing a computer vision module to detect vehicles crossing or straddling lane markings from highway camera images."
         ]
       },
       {
@@ -95,7 +98,7 @@
         "location": "Bangkok, Thailand",
         "achievements": [
           "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.",
-          "Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral and geospatial data."
+          "Trained Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield from multispectral and geospatial data."
         ]
       }
     ],
@@ -109,16 +112,22 @@
     ],
     "projects": [
       {
+        "name": "TeleBI: Local AI Business Intelligence Assistant",
+        "type": "Personal Project (Demo) • Local-First AI",
+        "period": "Dec 2026 – Present",
+        "bullet": "Built a local-only AI BI app (FastAPI, DuckDB, Ollama Qwen3 14B) that converts Thai or English questions into SQL dashboards over 200K+ anonymized Weigh-In-Motion records (MSSQL .bak-to-DuckDB ETL), with sqlglot read-only guardrails and cached SQL filter slicers so customer data never leaves the machine."
+      },
+      {
         "name": "Thai Legal Advisory Assistant (RagLaw)",
         "type": "Personal Project • Hybrid RAG & LLMs",
         "period": "Mar 2026 – Sep 2026",
-        "bullet": "Built a Thai legal RAG system with over 660,000 text vectors on Pinecone using hybrid retrieval (dense embeddings and BM25) to improve legal document search and query matching. Implemented a LangGraph workflow with document relevance checking and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
+        "bullet": "Built a Thai legal RAG system indexing 660,000+ text vectors on Pinecone with hybrid retrieval (dense embeddings and BM25) to improve statutory search matching. Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
       },
       {
         "name": "Multi-Agent Financial Research Assistant",
         "type": "Personal Project • Autonomous Agents",
         "period": "Dec 2025 – Sep 2026",
-        "bullet": "Developed a multi-agent financial research system covering fundamental analysis, technical indicators, news, and risk review; integrated deterministic Pandas calculations to reduce reliance on LLM-generated numerical outputs, deployed on Cloud Run with Firestore."
+        "bullet": "Built a multi-agent stock research system covering fundamentals, technical indicators, news, and risk review; kept all indicator math in deterministic Pandas functions to avoid LLM calculation errors, deployed on Cloud Run with Firestore."
       }
     ],
     "additional": [
@@ -464,7 +473,7 @@
       "image": "assets/LPR.jpeg",
       "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
       "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
-      "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
+      "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops (derived from 2,300+ manually annotated plates), the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
       "highlights": [
         "Project-Based Production Scope: Developed for TELEWORK INTEGRATION COMPANY LIMITED to integrate with existing transport-sector software — Lao LPR deployed in production, Thai pipeline unified on permissive PicoDet-S, and lane-straddling detection under active development for production.",
         "2-Stage Plate Localization & Perspective Transform: Rectangular plate detection (PicoDet-S [Apache-2.0]) followed by 4-corner keypoint regression (MobileNetV3) and OpenCV homography unwarping to canonical 320x160 perspective.",
@@ -783,33 +792,35 @@
       "featured": true
     },
     {
-      "id": "sick-tems-3d-lidar-monitor",
-      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
-      "type": "company",
-      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
-      "companyName": "TELEWORK INTEGRATION",
-      "category": "geospatial-3d",
-      "categoryLabel": "Geospatial AI & 3D Analytics",
-      "badge": "Project-Based · TELEWORK",
-      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
-      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
-      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "id": "telebi-local-ai-bi",
+      "title": "TeleBI: Local Privacy-First AI Business Intelligence Assistant",
+      "type": "personal",
+      "typeLabel": "Personal Project (Demo) · Local-First AI",
+      "category": "genai-rag",
+      "categoryLabel": "GenAI, LLMs & Retrieval",
+      "badge": "Personal Project (Demo)",
+      "impact": "Local-first AI BI studio: MSSQL .bak -> DuckDB ETL (200K+ anonymized WIM rows), 71-column semantic view, Qwen3 14B NL2SQL, and Studio/Dashboard snapshot publishing",
+      "shortSummary": "Local-first AI BI studio (FastAPI, DuckDB, Ollama Qwen3 14B) with MSSQL .bak ETL, dual-mode Studio/Dashboard publishing, and zero-LLM CTE filter slicers.",
+      "fullDescription": "A privacy-first Business Intelligence studio started from an idea of letting customers present and summarize their own data as statistics through a local app, with both the database and the AI running on their own machine. IT teams (Studio) ingest SQLite, DuckDB, SQL Server .bak, CSV, and Excel datasets — including an MSSQL .bak-to-DuckDB ETL pipeline converting 200,000+ anonymized Weigh-In-Motion (WIM) records (~21.5 MB) into a 71-column zero-copy semantic view with 24-bit status bitmask decoding. A local Qwen3 14B model (Ollama) converts Thai or English questions into SQL, guarded by sqlglot AST validation (single read-only statement, row limit, PII column blocking/masking), hybrid schema retrieval (keyword + nomic-embed-text), and an 8,192-token context budget. IT authors publish frozen 3-state snapshots (draft/published/modified) to End-User Dashboards featuring AI-suggested filter slicers powered by zero-LLM CTE table-shadowing pushdown. Packaged as a Web App (FastAPI + React 19 + TypeScript + bundled ECharts) and Desktop Apps (C# .NET 8 Photino.NET and Python pywebview). Status: working demo, not yet deployed to production.",
       "highlights": [
-        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
-        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
-        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
-        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
-        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+        "100% Local Privacy-First Stack: Ollama (qwen3:14b, nomic-embed-text), DuckDB/SQLite, and bundled ECharts, so customer data never leaves the machine.",
+        "MSSQL .bak to DuckDB ETL & Semantic View: Converts 200,000+ anonymized WIM records (~21.5 MB) into a 71-column zero-copy bilingual view with 24-bit VRStatusCode bitmask decoding.",
+        "Dual-Mode Studio/Dashboard & CTE Filter Slicers: Separates IT authoring from end-user dashboards via 3-state snapshot versioning and zero-LLM CTE table-shadowing filter pushdown.",
+        "SQL Safety & Context Budgeting: sqlglot AST validation (read-only SELECT, row limit, PII masking) and hybrid schema retrieval within an 8,192-token KV-cache budget.",
+        "Web & Desktop Packaging: FastAPI + React 19 + TypeScript UI packaged for Web, C# (.NET 8 Photino.NET), and Python (pywebview)."
       ],
       "techStack": [
-        "C# (.NET 8)",
         "Python",
-        "WPF (Viewport3D)",
-        "Three.js",
-        "glTF 2.0 (.glb)",
-        "SQLite (WAL)",
-        "TCP / WebSocket",
-        "JSON Schema"
+        "FastAPI",
+        "Ollama (Qwen3 14B)",
+        "sqlglot",
+        "DuckDB",
+        "SQLite",
+        "React 19",
+        "TypeScript",
+        "Apache ECharts",
+        "C# (.NET 8)",
+        "pywebview"
       ],
       "featured": true
     }
@@ -1140,7 +1151,7 @@
       "image": "assets/LPR.jpeg",
       "impact": "Project-based LPR & traffic analytics for TELEWORK INTEGRATION: Lao LPR deployed in production, ~200ms CPU inference per plate, Apache-2.0/MIT permissive stack",
       "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
-      "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops, the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
+      "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops (derived from 2,300+ manually annotated plates), the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
       "highlights": [
         "Project-Based Production Scope: Developed for TELEWORK INTEGRATION COMPANY LIMITED to integrate with existing transport-sector software — Lao LPR deployed in production, Thai pipeline unified on permissive PicoDet-S, and lane-straddling detection under active development for production.",
         "2-Stage Plate Localization & Perspective Transform: Rectangular plate detection (PicoDet-S [Apache-2.0]) followed by 4-corner keypoint regression (MobileNetV3) and OpenCV homography unwarping to canonical 320x160 perspective.",
@@ -1457,33 +1468,35 @@
       "featured": true
     },
     {
-      "id": "sick-tems-3d-lidar-monitor",
-      "title": "SICK TEMS 3D LiDAR Vehicle Reconstruction & Integration Platform",
-      "type": "company",
-      "typeLabel": "Project-Based · TELEWORK INTEGRATION COMPANY LIMITED",
-      "companyName": "TELEWORK INTEGRATION",
-      "category": "geospatial-3d",
-      "categoryLabel": "Geospatial AI & 3D Analytics",
-      "badge": "Project-Based · TELEWORK",
-      "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
-      "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
-      "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+      "id": "telebi-local-ai-bi",
+      "title": "TeleBI: Local Privacy-First AI Business Intelligence Assistant",
+      "type": "personal",
+      "typeLabel": "Personal Project (Demo) · Local-First AI",
+      "category": "genai-rag",
+      "categoryLabel": "GenAI, LLMs & Retrieval",
+      "badge": "Personal Project (Demo)",
+      "impact": "Local-first AI BI studio: MSSQL .bak -> DuckDB ETL (200K+ anonymized WIM rows), 71-column semantic view, Qwen3 14B NL2SQL, and Studio/Dashboard snapshot publishing",
+      "shortSummary": "Local-first AI BI studio (FastAPI, DuckDB, Ollama Qwen3 14B) with MSSQL .bak ETL, dual-mode Studio/Dashboard publishing, and zero-LLM CTE filter slicers.",
+      "fullDescription": "A privacy-first Business Intelligence studio started from an idea of letting customers present and summarize their own data as statistics through a local app, with both the database and the AI running on their own machine. IT teams (Studio) ingest SQLite, DuckDB, SQL Server .bak, CSV, and Excel datasets — including an MSSQL .bak-to-DuckDB ETL pipeline converting 200,000+ anonymized Weigh-In-Motion (WIM) records (~21.5 MB) into a 71-column zero-copy semantic view with 24-bit status bitmask decoding. A local Qwen3 14B model (Ollama) converts Thai or English questions into SQL, guarded by sqlglot AST validation (single read-only statement, row limit, PII column blocking/masking), hybrid schema retrieval (keyword + nomic-embed-text), and an 8,192-token context budget. IT authors publish frozen 3-state snapshots (draft/published/modified) to End-User Dashboards featuring AI-suggested filter slicers powered by zero-LLM CTE table-shadowing pushdown. Packaged as a Web App (FastAPI + React 19 + TypeScript + bundled ECharts) and Desktop Apps (C# .NET 8 Photino.NET and Python pywebview). Status: working demo, not yet deployed to production.",
       "highlights": [
-        "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
-        "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
-        "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
-        "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
-        "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+        "100% Local Privacy-First Stack: Ollama (qwen3:14b, nomic-embed-text), DuckDB/SQLite, and bundled ECharts, so customer data never leaves the machine.",
+        "MSSQL .bak to DuckDB ETL & Semantic View: Converts 200,000+ anonymized WIM records (~21.5 MB) into a 71-column zero-copy bilingual view with 24-bit VRStatusCode bitmask decoding.",
+        "Dual-Mode Studio/Dashboard & CTE Filter Slicers: Separates IT authoring from end-user dashboards via 3-state snapshot versioning and zero-LLM CTE table-shadowing filter pushdown.",
+        "SQL Safety & Context Budgeting: sqlglot AST validation (read-only SELECT, row limit, PII masking) and hybrid schema retrieval within an 8,192-token KV-cache budget.",
+        "Web & Desktop Packaging: FastAPI + React 19 + TypeScript UI packaged for Web, C# (.NET 8 Photino.NET), and Python (pywebview)."
       ],
       "techStack": [
-        "C# (.NET 8)",
         "Python",
-        "WPF (Viewport3D)",
-        "Three.js",
-        "glTF 2.0 (.glb)",
-        "SQLite (WAL)",
-        "TCP / WebSocket",
-        "JSON Schema"
+        "FastAPI",
+        "Ollama (Qwen3 14B)",
+        "sqlglot",
+        "DuckDB",
+        "SQLite",
+        "React 19",
+        "TypeScript",
+        "Apache ECharts",
+        "C# (.NET 8)",
+        "pywebview"
       ],
       "featured": true
     }

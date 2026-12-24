@@ -5,15 +5,15 @@
 ---
 
 ## Professional Summary
-AI Engineer with experience developing computer vision systems, Generative AI applications, and cloud-based AI services. Skilled in optimizing AI model inference, building RAG systems, and automating workflows across edge and cloud environments, with a focus on performance and operational efficiency. Proven track record deploying hardware-accelerated edge inference (OpenVINO, ONNX, PicoDet-S, LibreDFINE, ArcFace) achieving 60+ FPS on consumer CPUs, building high-accuracy retrieval systems (Pinecone, BM25, LangGraph) across 660K+ vectors, and engineering resilient cloud services on Google Cloud Run and BigQuery.
+AI Engineer experienced in building computer vision pipelines, RAG applications, and backend AI services in Python. Worked on edge CPU inference optimization (OpenVINO, ONNX, PicoDet-S, ArcFace) reaching 60+ FPS on consumer CPUs, hybrid retrieval across 660K+ vectors (Pinecone, BM25, LangGraph), and cloud services on Google Cloud Run and BigQuery.
 
 ---
 
 ## Technical Skills
 - **Programming & Data:** Python, SQL, Pandas, NumPy, MATLAB
 - **AI & Computer Vision:** PyTorch, OpenCV, YOLO, Object Detection, OCR, OpenVINO, ONNX Runtime
-- **GenAI & Retrieval:** LLM Applications, RAG, LangGraph, Embeddings, BM25, Pinecone
-- **Backend & Cloud:** FastAPI, REST APIs, Docker, Google Cloud Run, MySQL, BigQuery, Firestore
+- **GenAI & Retrieval:** LLM Applications, RAG, LangGraph, Multi-Agent Systems, Ollama, Embeddings, BM25, Pinecone
+- **Backend, Data & QA:** FastAPI, REST APIs, Docker, Google Cloud Run, MySQL, DuckDB, SQLite, BigQuery, Firestore, Playwright
 
 ---
 
@@ -21,15 +21,15 @@ AI Engineer with experience developing computer vision systems, Generative AI ap
 
 ### **Yourhome Platform** | AI Engineer  
 *Bangkok, Thailand* • *Mar 2026 – Aug 2026*
-- **Edge Vision & Biometric Platform (StaffLenz AI — PoC):** Developed and benchmarked an edge-to-cloud vision pipeline combining multi-stream RTSP cameras, YOLOv11-Pose (17 keypoints), and ArcFace (512D embeddings) compiled via Intel OpenVINO FP16, delivering real-time pose tracking and identity matching at 60+ FPS on edge CPUs with sub-50ms inference latency — demonstrating potential to avoid an estimated \$750–\$1,260/month in cloud GPU costs at a 100-camera scale by executing entirely on CPU/NPU edge hardware.
-- **Biometric Stability, Spatial Analytics & Attendance:** Developed an 8-profile multi-angle face enrollment system and cosine similarity indexing with head-pose angle filtering (Yaw/Pitch/Roll) validated across 10 subjects to minimize identity mismatches, alongside ray-casting point-in-polygon desk zoning; prototyped automated attendance tracking for a 100-employee requirement, projected to save ~34 minutes of manual HR check-in cycles daily.
-- **Voice-to-Parameter Ingestion Pipeline:** Built asynchronous real estate query pipeline utilizing in-memory FFmpeg stream transcoding, Groq Whisper-large-v3 (<1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode <0.5s with Gemini 2.5 Flash fallback), mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.
-- **Automated QA & Multi-Source ETL:** Developed automated verification framework using Playwright, regex pattern validation, and secure SSH tunneling to audit production Feng Shui/numerology compatibility scoring against Python reference math across ~1,000 test cases, compressing QA cycle time from ~3 hours of manual validation to ~30 minutes (6× faster); automated multi-channel real estate ingestion pipelines with TLS emulation and Gemini multimodal room style classification.
+- Built and benchmarked an edge-to-cloud vision pipeline (StaffLenz AI, PoC) combining multi-stream RTSP cameras, YOLOv11-Pose (17 keypoints), and ArcFace (512D embeddings) compiled via Intel OpenVINO FP16, reaching 60+ FPS on edge CPUs with sub-50ms inference latency and projected cloud GPU savings of \$750–\$1,260/month at a 100-camera scale.
+- Built an 8-profile multi-angle face enrollment system and cosine similarity index with head-pose filtering (Yaw/Pitch/Roll) validated across 10 subjects, alongside ray-casting desk zoning; prototyped automated attendance for a 100-employee requirement (~34 minutes of manual HR check-in saved daily).
+- Built an asynchronous Thai voice search pipeline using in-memory FFmpeg transcoding, Groq Whisper-large-v3 (<1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode <0.5s with Gemini 2.5 Flash fallback), mapping speech into 25+ database filters at ~2–3s end-to-end cloud latency.
+- Built an automated QA verification framework using Playwright, regex validation, and SSH tunneling to audit production MySQL compatibility scoring against Python reference math across ~1,000 test cases, cutting validation time from ~3 hours to ~30 minutes (6× faster); also automated multi-channel property ingestion with Gemini multimodal room style classification.
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | AI & Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*
-- **Computer Vision Infrastructure Inspection & LiDAR:** Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
-- **Geospatial Predictive Modeling:** Developed Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral, NDVI, and multi-temporal geospatial data.
+- Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
+- Trained Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield using multispectral, NDVI, and multi-temporal geospatial data.
 
 ---
 
@@ -37,30 +37,33 @@ AI Engineer with experience developing computer vision systems, Generative AI ap
 
 ### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
 *Bangkok, Thailand* • *Project engagements: Sep 2025 & Sep 2026 – Present*
-- **SICK TEMS 3D LiDAR Ingestion & Mesh Reconstruction:** Architected a local Windows Background Service and WPF Desktop Application (AI-assisted `.NET 8`/C# and Python) parsing binary LiDAR point clouds from internal SICK TEMS ports, performing direct scanline 3D mesh reconstruction, and forwarding non-blocking JSON payloads to production weighing, speed, lane-straddling, axle-spacing, classification, and LPR systems.
-- **Edge Storage, SQLite WAL & VMware Validation:** Optimized CPU and disk usage on GPU-less VMware edge hosts by persisting compact `.data` files (~20–50 KB/vehicle) with SQLite WAL indexing, automated retention purging, and on-demand `.glb`/JSON generation; validated standalone `.exe` binaries (`TemsLidar.Service.exe`, `TemsLidar.Desktop.exe`) prior to production handoff.
-- Engineered a 2-stage plate localization and rectification workflow (PicoDet-S rectangular plate detection followed by MobileNetV3 4-corner keypoint regression for perspective transform) and explicit Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) exported to ONNX (Opset 18), avoiding AGPL copyleft licensing constraints.
-- Exported production Lao LPR recognition models to ONNX for integration into existing transport-sector software for Department of Land Transport operations, and standardized a commercially permissive Thai pipeline on PicoDet-S at ~200ms per plate on CPU (<=200ms latency target).
-- Evaluated across 2,300+ combined validation crops (77 Thai + 19 Lao provinces), achieving 99.42% character recall, 98.80% province accuracy, and 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus).
-- Developing a highway lane-straddling detection engine (`lane_engine.py`) for production deployment utilizing 4-point planar corridor calibration ($3.5\text{m} \times 35\text{m}$) and shadow-immune cab/wheel baseline geometry on a top-down Bird's Eye View (BEV) radar plane.
-- Implemented high-throughput asynchronous persistence streaming plate crops and detection metadata to Cloud Firestore and BigQuery without blocking the real-time inference loop.
+- Built a local Windows Background Service and WPF Desktop Application (.NET 8/C# and Python, AI-assisted) to parse binary LiDAR point clouds from internal SICK TEMS ports, reconstruct 3D vehicle meshes, and forward non-blocking JSON telemetry to production weighing, speed, lane-straddling, axle-spacing, classification, and LPR systems.
+- Kept CPU and disk overhead low on GPU-less VMware edge hosts using compact `.data` files (~20–50 KB/vehicle), SQLite WAL indexing, automated retention purging, and on-demand `.glb`/JSON generation; validated standalone `.exe` binaries (`TemsLidar.Service.exe`, `TemsLidar.Desktop.exe`) prior to handoff.
+- Built a 2-stage plate localization and rectification pipeline (PicoDet-S plate detection followed by MobileNetV3 4-corner keypoint regression for perspective transform) and Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) exported to ONNX (Opset 18), avoiding AGPL constraints.
+- Exported Lao LPR recognition models to ONNX for integration into existing transport-sector software for Department of Land Transport operations, and standardized a commercially permissive Thai pipeline on PicoDet-S at ~200ms per plate on CPU (<=200ms latency target).
+- Evaluated across 8,296 validation crops (derived from 2,300+ manually annotated plates across 77 Thai + 19 Lao provinces), achieving 99.42% character recall, 98.80% province accuracy, and 86.4% single-frame whole-plate match (>95.5% via 3–5 frame temporal consensus).
+- Developing a highway lane-straddling detection engine (`lane_engine.py`) for production deployment using 4-point planar corridor calibration (3.5m × 35m) and shadow-immune cab/wheel baseline geometry on a top-down Bird's Eye View (BEV) plane.
+- Added asynchronous persistence to stream plate crops and detection metadata to Cloud Firestore and BigQuery without blocking the real-time inference loop.
 
 ---
 
 ## Selected Engineering Projects
 
+### **TeleBI: Local AI Business Intelligence Assistant** | *Personal Project (Demo) • Dec 2026 – Present*  
+- Built a local-only BI studio (React 19, TypeScript, FastAPI, ECharts) where Ollama Qwen3 14B converts Thai or English questions into SQL dashboards, separating IT authoring (`Studio`) from end-user `Dashboard` views via 3-state snapshot versioning and zero-LLM CTE filter slicers.
+- Built an MSSQL `.bak`-to-DuckDB ETL pipeline converting 200,000+ anonymized Weigh-In-Motion (`WIM`) records into compact columnar storage (~21.5 MB) with a 71-column bilingual semantic view, 24-bit status bitmask decoding, and `sqlglot` AST read-only/PII guardrails.
+- Implemented hybrid schema retrieval (keyword + `nomic-embed-text`) within an 8,192-token context budget, cross-database SQL joins, and web/desktop builds (C# `.NET 8` Photino.NET and Python `pywebview`).
+
 ### **Thai Legal Advisory Assistant (RagLaw)** | *Personal Project • Hybrid RAG & LLMs*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
-- Built production-ready Thai legal RAG system indexing 660,000+ legal text vectors (Supreme Court precedent rulings, Civil/Commercial Code, Criminal Code) on Pinecone Serverless.
-- Engineered custom hierarchical legal chunker (`thai_law_splitter`) using regex patterns to parse and preserve statutory section, paragraph, and subsection boundaries with automatic metadata injection.
-- Developed automated Statutory Query Transformation converting informal colloquial speech (slang, ambiguous scenarios) into structured legal search queries and formal statutory articles, bridging semantic search gaps.
-- Designed hybrid search combining dense multilingual embeddings and sparse BM25, re-ranked via Reciprocal Rank Fusion (RRF) with doc grading to eliminate hallucinations; implemented a LangGraph-based workflow with multi-LLM failover routing across 4 cloud providers on Google Cloud Run.
+- Built a Thai legal RAG system indexing 660,000+ legal text vectors (Supreme Court rulings, Civil/Commercial Code, Criminal Code) on Pinecone Serverless.
+- Built a custom regex-based legal chunker (`thai_law_splitter`) to preserve statutory section, paragraph, and subsection boundaries with automatic metadata injection.
+- Added colloquial-to-statutory query rewriting, hybrid search (dense multilingual embeddings + sparse BM25 with Reciprocal Rank Fusion), and a LangGraph workflow with multi-LLM failover across 4 cloud providers on Google Cloud Run.
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Autonomous Agents*  
 *Dec 2025 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Architected multi-agent equity analysis workflow coordinating specialized agents (Fundamental Valuation, Technical Analysis, News Sentiment, and Risk Reviewer Gatekeeper).
-- Decoupled quantitative calculations from LLM inference by enforcing deterministic Pandas computation for all financial indicators (EMA, RSI, MACD, historical volatility) to reduce mathematical errors from LLM-generated outputs.
-- Implemented resilient multi-provider LLM failover router with automatic retry, payload forwarding, and token cost optimization; deployed containerized service on GCP Cloud Run with Cloud Firestore caching.
+- Built a multi-agent equity analysis workflow coordinating Fundamental Valuation, Technical Analysis (EMA/RSI/MACD), News Sentiment, and a Risk Reviewer gatekeeper.
+- Kept quantitative math out of LLM inference by computing all financial formulas and indicators in deterministic Pandas functions; deployed a multi-provider LLM failover router on GCP Cloud Run with Cloud Firestore caching.
 
 ---
 
