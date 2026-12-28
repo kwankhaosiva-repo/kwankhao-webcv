@@ -1,72 +1,85 @@
-# Thai & Lao License Plate Recognition & Lane-Straddling - Project KB & Interview Key
+# Thai & Lao License Plate Recognition & Highway Lane Straddling - Project KB & Interview Key
 
 > **Engagement:** Project-Based | **TELEWORK INTEGRATION COMPANY LIMITED**  
 > **Role:** AI Engineer (Project-based)  
 > **Period:** Project engagements: Sep 2025 & Sep 2026 - Present  
+> **Source Repo:** `/Users/kwankhaos/Desktop/Personal Projects/Thai-License-Plate-Recognition-API-old` (verified against `README.md`, HEAD `1097bbc`, 153 commits)  
 > **Confidentiality:** No public GitHub link on Resume or Web CV (proprietary transport-sector integration)
 
 ---
 
-## 1. System Scope & Production Status
-- **Lao LPR Modules:** Exported to standalone ONNX (Opset 18) and integrated into existing transportation software for Department of Land Transport operations.
-- **Thai LPR Pipeline:** Standardized on commercially permissive models (`PicoDet-S` [Apache-2.0], `MobileNetV2/V3` [BSD-3], `D-FINE` [MIT]) with matching train-serve preprocessing, achieving ~200ms per plate on CPU.
-- **Vehicle Lane-Straddling Detection (`src/lane_engine.py`):** Developing a 4-point planar corridor BEV homography (`3.5m x 35.0m`) system to detect vehicles crossing or straddling lane markings from CCTV images.
+## 1. System Scope & Implementation Status (Live vs Standalone)
+- **Live LPR Microservice (`src/api_server.py`):**
+  - **Thai LPR (`v6pico320`):** 100% commercially permissive stack (Apache-2.0 / MIT / BSD-3) running on CPU (`FORCE_CPU=True`, `OMP_NUM_THREADS=2`), ~200ms/plate target (~70-85ms E2E CPU reported on `v6pico320`).
+  - **Lao LPR (v6/v7 ONNX):** Exported to standalone ONNX for C# (.NET / `OpenCvSharp4` / `Microsoft.ML.OnnxRuntime`) integration into existing transportation software for Department of Land Transport operations.
+  - **Web Dashboard (`static/`):** Vanilla HTML/CSS/JS bilingual (TH/EN) dashboard with PBKDF2 + HS256 JWT auth, Live Monitor (image/batch/video/RTSP MJPEG), History, lightbox zoom/pan, CSV export, and async **Firestore + BigQuery** sync.
+- **Standalone Highway Lane Straddling Engine (`src/lane_engine.py`, NOT wired into `api_server.py`):**
+  - Detects vehicles (`LibreDFINEn`, MIT) + front wheels/cab (`front_wheel_detector_v6.onnx`, MIT), projects tire ground-contact points via auto-squared planar Homography (`3.5m x 25-35m` BEV), renders a Synthetic Top-Down BEV Radar with `TemporalLaneTracker`, mirrored in `src/LaneStraddlingEngine.cs` (12 unit tests passing in `tests/test_lane_engine.py`).
+- **7 C# (.NET) Inference Ports (`src/*.cs`):** `LaneStraddlingEngine.cs`, `PlateCornerRegressor.cs`, `LaoCharDetectorM3A.cs`, `LaoCharRecognizerMNv4.cs`, `LaoProvinceDetector1Stage.cs`, `LaoProvinceClassifier2Stage.cs`, `CharacterDatasetBalancer.cs`.
+
+---
 
 ## 2. End-to-End Architecture Flow
 
 ```text
-Input (Image / Video / CCTV RTSP)
-  -> Stage 1: Plate Localization (PicoDet-S 416x416, Apache-2.0, ~6.5ms CPU)
+Input (Image / Batch / Video / RTSP -> MOG2 motion gate + 5s vehicle session aggregator)
+  -> M1 Plate Detector: PicoDet-S v6pico320 (320x320, 4.02 MB ONNX, Apache-2.0)
   -> Crop + 12% margin -> 224x224 patch
-  -> Stage 1.1: 4-Corner Keypoint Regressor (MobileNetV3, 8 coords, ~3.2ms CPU)
+  -> M1.1 4-Corner Keypoint Regressor: MobileNetV3 (0.32 MB ONNX, 8 coords, BSD-3)
   -> cv2.warpPerspective -> canonical 320x160 frontal plate
-  -> Stage 1.5: Country / Layout Classifier (MobileNetV3-Small, Thai vs Lao, ~1.5ms CPU)
+  -> M1.5 Country Classifier: MobileNetV3-Small (256x128, 6.09 MB ONNX, BSD-3 -> TH vs LA)
        |-- Thai (Chars Top / Prov Bottom):
-       |     Stage 2: PicoDet-S Component Detector (plate_char / province, ~10ms CPU)
-       |     Stage 3A: PicoDet-S Char Box (~16ms) + MobileNetV2 50-class Cls + ResNet18-BiLSTM-CTC OCR (~8.5ms)
-       |     Stage 3B: Grayscale ResNet18 Thai Province (77 classes, 256x80)
-       |     Stage 4: Method A+C Spatial-Gated Alignment & DLT Syntax Guard
+       |     M2 Component Det: PicoDet-S v6pico320 (upscale 640x320 -> 320x320, 3.96 MB ONNX)
+       |     M3A Char Box: PicoDet-S v6pico320 (320x320, m3a_conf=0.22) + greedy NMS + geometry filter
+       |       -> MobileNetV2 50-class Cls (64x64, autocontrast + ambient pad, 9.40 MB .pth)
+       |       +  ResNet18-BiLSTM-CTC OCR (ocr_model_v3.pth, 256x64 gray)
+       |       -> align_and_fuse_thai_sequences() + Spatial Gap Gating + DLT Syntax Guard
+       |     M3B Thai Province: ResNet18-Gray v6pico320 (256x80, ambient pad, 77 classes)
        |-- Lao (Prov Top / Chars Bottom):
-             cv2.flip(plate, 0) -> reuse Stage 2 detector -> invert y-coords back
-             Stage 3A: PicoDet-S Char Box (~6.2ms ONNX) + Spatial Gap Recovery + MobileNetV4-S (30 classes, ~1.8ms)
-             Stage 3B: Grayscale ResNet18 Lao Province (19 classes, 256x64)
-  -> Async Cloud Persistence (ThreadPoolExecutor(4) -> Firestore lpr-db + BigQuery lpr_query)
+             cv2.flip(plate, 0) -> M2 detector -> invert y-coords back
+             M3A Char Box: PicoDet-S Lao v6 ONNX (320x320, 4.02 MB) + Spatial Gap Recovery
+               -> MobileNetV4 Lao v7 ONNX (224x224, 30 classes, 10.10 MB)
+             M3B Lao Province: ResNet18-Gray v6 (256x64, 19 classes) [or 1-stage PicoDet-S Lao v6 ONNX]
+  -> Stage 4: DLT Regex Validation + Confidence Gate (CONF_GATE_ENABLED=True)
+  -> Persistence: Firestore-first on Cloud Run (lpr-db / recognition_history) + SQLite local fallback
+                  + Async ThreadPoolExecutor(2) -> BigQuery (lpr_query.lpr_history, 11 cols, hourly part, 90d exp)
 ```
 
-## 3. Key Engineering Decisions
-- **2-Stage Keypoint Regressor vs. 1-Stage OBB:** 1-stage rotated detectors view the plate as ~3% of a 640x640 scene and clip edges at distance. Cropping the plate into a dedicated 224x224 patch gives MobileNetV3 subpixel corner precision (1-2 px) at <3.2ms CPU with standard ONNX export (no custom rotated-NMS C++ ops).
-- **Flip-and-Detect for Lao Plates:** Lao plates flip the Thai layout vertically (province on top, numbers on bottom). Inverting with `cv2.flip(plate, 0)` lets both countries share Stage 2 component detection, cutting model count and memory in half.
-- **Spatial Gap Recovery & DLT Syntax Guard:** Inter-glyph gap > `1.35x median width` triggers geometric interpolation for obscured characters; `has_invalid_thai_consonant_placement` enforces Thai DLT grammar and falls back to continuous CTC OCR when violated.
-- **Train-Serve Preprocessing Parity (+5.8% gain):** Classifiers (`train_grayscale_province_*.py`) were trained with ambient-tone letterboxing, not pure stretch. Keeping `ENABLE_AMBIENT_CORNER_PAD = True` recovered 5.8 percentage points on province accuracy (87.5% -> 93.3% on 120 validation images).
-- **Motion Gating & 5-Second Vehicle Session Consolidation:** MOG2 + Gaussian blur skips static road frames (0 ms idle latency). Passing vehicles are tracked in a 5-second window using majority voting and logit probability aggregation.
-- **Non-Blocking Cloud Logging:** Firestore (base64 crop thumbnails) and BigQuery (structured SQL analytics) run on `ThreadPoolExecutor(max_workers=4)` so cloud I/O adds 0 ms to the inference loop.
-- **Lane-Straddling Shadow Immunity (`lane_engine.py`):** Caps front-wheel width ratio (`front_w = min(bbox_w, lane_w * 0.70)`) to avoid low-angle sun shadows triggering false alerts on a synthetic BEV radar map.
+---
 
-## 4. Verified Tech Stack & Benchmarks
-- **Models & Vision:** PyTorch, PicoDet-S (Apache-2.0, 3.8 MB ONNX, 6.5 ms CPU), D-FINE Nano (MIT, 15 MB, 27 ms), RF-DETR (Apache-2.0), MobileNetV2 (50-class Thai chars, BSD-3), MobileNetV3-Small (4-corner regressor + country cls, BSD-3), MobileNetV4-Conv-Small (30-class Lao chars, Apache-2.0), Grayscale ResNet18 (Thai 77 / Lao 19 provinces, BSD-3), ResNet18-BiLSTM-CTC OCR, OpenCV (`warpPerspective`, MOG2), Planar Homography (BEV).
-- **Serving & Cloud:** ONNX Runtime (Opset 18), FastAPI, Docker, GCP Cloud Run, Cloud Firestore (`lpr-db`), Google BigQuery (`lpr_query.lpr_history`).
-- **Verified Benchmarks:**
-  - Combined Character Recall (Top-1): **99.42%** (5,990 validation crops across Thai & Lao).
-  - Combined Province Accuracy: **98.80%** (2,306 crops across 77 Thai + 19 Lao provinces).
-  - Single-Frame Whole-Plate Match: **86.40%** on 1,872 unseen real vehicle plates (**>95.5%** via 3-5 frame temporal consensus voting).
-  - CPU Inference Latency: **~200ms** full-pipeline per plate on CPU (`<95ms` per component).
-- **Key Source Files:** `src/config.py`, `src/preprocess_registry.py`, `src/lane_engine.py`, `src/test_preprocess_contract.py` (46 automated contract checks).
+## 3. Verified Tech Stack, Cloud & Files
+- **Backend & ML:** Python 3.10 (Conda `thai-lpr`), FastAPI, Uvicorn, Pydantic, `PyJWT==2.8.0`, PyTorch (CPU wheels in Docker), `libreyolo==1.5.0` (MIT), `rfdetr==1.10.1` (Apache-2.0), `onnx==1.17.0`, `onnxruntime==1.23.2`, `onnxslim`, OpenCV, Pillow, Pandas, `scikit-learn`.
+- **Cloud & CI/CD:** GCP Cloud Run (port `8080`, ADC Runtime SA), GCS (`gs://lpr-weight`, 28 production model/JSON artifacts kept outside Git), Cloud Build (`cloudbuild.yaml`), Artifact Registry (`asia-southeast1`), Firestore (`lpr-db`), BigQuery (`lpr_query.lpr_history`), SQLite (`data/lpr_history.db`, `data/lpr_users.db`).
+- **Key Files:** `src/api_server.py` (~4,228 lines), `src/config.py`, `src/preprocess_registry.py` (immutable `ModelPreprocessSpec`), `src/preprocess.py`, `src/models.py`, `src/validators.py`, `src/auth_manager.py`, `src/history_manager.py`, `src/cloud_storage_manager.py`, `src/download_weights.py`, `src/rtsp_streamer.py`, `src/lane_engine.py`, `src/*.cs` (7 C# ports), `tests/` (5 test files).
+
+---
+
+## 4. Evolution, Benchmarks & Honest Data Caveats (Interview Gold)
+- **Model 1 CPU Latency (Apple Silicon):** PicoDet-S (`3.8-4.0 MB`, ~6.5 ms) vs PicoDet-M (`8.2-8.9 MB`, ~12 ms) vs D-FINE Nano (`15.9 MB`, ~27 ms) vs D-FINE Small (`40 MB`, ~63.5 ms) vs RF-DETR-Small (`109-122 MB`, ~84 ms).
+- **M3A Char-Box Comparison (131 imgs / 655 GT boxes):** `picodet_s_v2` achieved **P@0.5 = 0.762, R@0.5 = 0.930, Duplicate = 0.8%** (vs `dfine_small_v2` 50.8% duplicates before greedy NMS).
+- **Recognition Evolution (v1 -> v6):**
+  - *v1/old:* High numbers (99.58% char) were inflated by train/val split leakage from same source captures.
+  - *v2/v3 (leak-free grouped split):* Honestly exposed rare-class starvation (Thai Char 89.09%, Thai Prov 99.84%, Lao Char 99.41%).
+  - *v4/v5 (harvest + balanced augmentation):* Thai Char 99.54-99.71%, Thai Prov R18 100% (matched R34 -> faster R18 picked).
+  - *v6pico320 (active):* Unified M1/M2/M3A on PicoDet-S `320x320` + strict `preprocess_registry.py` (`EVAL == TRAIN`) + Lao v6/v7 ONNX (19 prov, 30 char).
+  - *Resume benchmark baseline:* 99.42% combined character recall (5,990 crops), 98.80% combined province accuracy (2,306 crops across 77 Thai + 19 Lao), 86.40% single-frame whole-plate (>95.5% 3-5 frame consensus), ~200ms CPU target.
+- **Known Caveats (Hardening Notes):** Always override `JWT_SECRET_KEY` and disable `ALLOW_DEV_ADMIN=True` before public exposure; C# deployments using `province_model_grayscale_thai_v6pico320.onnx` must copy its `.onnx.data` sidecar; formal leak-free high-res production eval for `v6pico320` is still pending.
 
 ---
 
 ## 5. Interview Q&A Answer Key (เฉลยเตรียมสัมภาษณ์)
 
-**Q1: ทำไมต้องเปลี่ยนจาก YOLO มาเป็น PicoDet-S และ MobileNetV2/V3/V4?**
-- **เฉลย:** มี 2 เหตุผลหลักครับ: (1) **License สำหรับ Commercial/Government deployment** — Ultralytics YOLO ติด AGPL-3.0 จึงเปลี่ยนทั้ง pipeline เป็นโมเดล Apache-2.0 / MIT / BSD-3 ทั้งหมด (2) **CPU Latency & Footprint** — PicoDet-S (416x416) มีขนาด ONNX เพียง 3.8 MB รันบน CPU ได้ ~6.5 ms ทำให้ทั้ง pipeline ทำงานได้ราว ~200ms/ป้ายบน CPU โดยไม่ต้องใช้ GPU
+**Q1: ทำไมต้องเปลี่ยนจาก YOLO มาเป็น PicoDet-S (`v6pico320`) และ MobileNetV2/V3/V4?**
+- **เฉลย:** 2 เหตุผลหลักครับ: (1) **Commercial License** — หลีกเลี่ยง AGPL-3.0 ของ Ultralytics โดยใช้โมเดล Apache-2.0 / MIT / BSD-3 ทั้งระบบ (2) **CPU Latency & ขนาดไฟล์** — PicoDet-S `320x320` มีขนาด ONNX แค่ ~4 MB รันบน CPU ได้ ~6.5 ms และมี duplicate box ต่ำกว่า D-FINE มาก (0.8% vs 50.8% ก่อน NMS) ทำให้ทั้ง pipeline รันบน CPU ได้ดีโดยไม่ต้องพึ่ง GPU
 
-**Q2: ทำไมใช้ 2-Stage Localization (Detection + 4-Corner Keypoint Regressor) แทน Oriented Bounding Box (OBB) แบบ stage เดียว?**
-- **เฉลย:** ป้ายทะเบียนในภาพกล้องวงจรปิดมีขนาดเล็ก (~3% ของภาพ 640x640) โมเดล OBB 1-stage มักตัดมุมป้ายแหว่งและ export ONNX ลำบากเพราะต้องมี custom rotated-NMS operator การ crop ป้ายพร้อม margin 12% มาเข้า MobileNetV3 4-corner regressor (224x224, ~3.2ms) ได้พิกัดมุมแม่นระดับ 1-2 px แล้วใช้ `cv2.warpPerspective` ดึงเป็นป้ายตรง 320x160 และ export เป็น ONNX Opset 18 มาตรฐานได้ทันที
+**Q2: ทำไมใช้ 2-Stage Keypoint Regression (Detection + MobileNetV3 4-Corner) แทน 1-Stage OBB?**
+- **เฉลย:** โมเดล OBB 1-stage หนักกว่า (~92-120 ms CPU) และต้องใช้ custom rotated-NMS operator ซึ่ง export ไปรันใน C# ONNX Runtime ลำบาก การ crop ป้ายพร้อม margin 12% แล้วส่งเข้า MobileNetV3 4-corner regressor (0.32 MB ONNX) ได้พิกัดมุมแม่นยำและใช้ `cv2.warpPerspective` ดึงเป็นป้ายตรง `320x160` ด้วย ONNX มาตรฐานได้ทันที
 
-**Q3: จัดการป้ายทะเบียนลาวที่ layout กลับด้านกับไทยยังไง?**
-- **เฉลย:** ป้ายไทยตัวอักษรอยู่บน จังหวัดอยู่ล่าง ส่วนป้ายลาวจังหวัดอยู่บน ตัวอักษรอยู่ล่าง หลังผ่านตัวแยกประเทศ (MobileNetV3-Small) ถ้าเป็นป้ายลาวจะใช้ `cv2.flip(plate, 0)` กลับหัวภาพเพื่อใช้ Stage 2 detector ตัวเดียวกับไทย แล้วกลับพิกัด y คืน ช่วยลดจำนวนโมเดลและหน่วยความจำลงครึ่งหนึ่ง
+**Q3: เล่าเรื่อง Data Leakage ที่ตรวจเจอตอนทำ v1→v6 และวิธีแก้ปัญหา Train-Serve Mismatch หน่อย?**
+- **เฉลย:** ช่วง v1 ค่า validation สูงมาก (99.5%+) แต่พอทำ audit (`GEOMETRY_AUDIT_V2.md`) พบว่ามี train/val leakage จากภาพต้นทางเดียวกัน จึงสร้าง leak-free grouped split (`split_recognition_dataset_v2.py`) ซึ่งเปิดเผยปัญหา rare-class starvation ของพยัญชนะไทยบางตัว จากนั้นจึงทำ harvest + balanced augmentation (`v4`/`v5`) และสร้าง `src/preprocess_registry.py` เป็น single source of truth ล็อกกฎ `EVAL == TRAIN` (เช่น ambient corner padding และ autocontrast) พร้อม contract test เพื่อไม่ให้ train กับ serve เพี้ยนกัน
 
-**Q4: Train-Serve Parity ที่ทำให้ความแม่นจังหวัดเพิ่ม +5.8% คืออะไร?**
-- **เฉลย:** ตอน train โมเดลจังหวัด (`train_grayscale_province`) เราใช้ ambient-tone letterboxing แต่ตอน serve มีบางจุดที่ใช้ pure stretch ทำให้สัดส่วนตัวอักษรไทยเพี้ยน พอแก้ `ENABLE_AMBIENT_CORNER_PAD = True` และเขียน `test_preprocess_contract.py` (46 contract checks) เพื่อล็อก preprocessing ให้ตรงกัน 100% ความแม่นจังหวัดบนชุด validation 120 ภาพเพิ่มจาก 87.5% เป็น 93.3% (+5.8%)
+**Q4: ระบบ Lane-Straddling (`lane_engine.py`) แก้ปัญหาเงารถกับ Perspective Shear ยังไง?**
+- **เฉลย:** ใช้ 3 เทคนิค: (1) `canonicalize_road_quad(auto_square=True)` ปรับระดับแกน Y ด้านไกลและใกล้ให้ขนานกันอัตโนมัติก่อนคำนวณ Homography `3x3` ลง BEV (`3.5m x 25-35m`), (2) ตรวจจับล้อหน้าและหัวเก๋งด้วย `front_wheel_detector_v6.onnx` — ถ้าเห็นล้อเดียวจะ project อีกล้อใน BEV แล้ว clamp แกน Y ให้อยู่ระดับกันชน (`±8 px`) เพื่อกันจุดลอย, (3) คำนวณระยะคร่อมเลนเป็นเซนติเมตรจากความกว้างหน้ายางจริงและแสดงผลบน Synthetic Top-Down BEV Radar พร้อม `TemporalLaneTracker` กัน false positive จากเงาแดด
 
-**Q5: งานนี้เป็นแบบ Project-based และช่วงวันที่เขียน `Sep 2025 & Sep 2026 - Present` หมายความว่ายังไง?**
-- **เฉลย:** เป็นงานโปรเจกต์ที่ทำให้บริษัทของคุณพ่อ (`TELEWORK INTEGRATION COMPANY LIMITED`) ในสองช่วงแยกกันครับ ช่วงแรก Sep 2025 ทำต้นแบบ LPR แล้วไปทำงานประจำที่ Yourhome (Mar-Aug 2026) จากนั้นกลับมาทำต่อช่วง Sep 2026 - Present โดยส่งออกโมเดล Lao LPR เป็น ONNX ให้ทีมบริษัทนำไป integrate กับซอฟต์แวร์ระบบขนส่ง, ปรับ Thai LPR ให้ใช้โมเดล permissive license บน CPU ~200ms, และพัฒนาระบบ 3D LiDAR + Lane-Straddling ต่อยอดครับ
+**Q5: จัดการเรื่อง Model Weights, CI/CD และ Cloud Persistence บน GCP ยังไง?**
+- **เฉลย:** ไม่ commit ไฟล์ weights หรือ service account key ลง Git — เก็บ 28 ไฟล์โมเดลไว้ใน GCS (`gs://lpr-weight`) แล้วให้ `cloudbuild.yaml` ดึงมา build Docker image ขึ้น Artifact Registry และรันบน Cloud Run ด้วย ADC (Runtime Service Account) ส่วนประวัติการอ่านป้ายบน Cloud Run จะเขียน Firestore (`lpr-db`) เป็นหลัก และส่ง BigQuery (`lpr_query.lpr_history`, แบ่ง partition รายชั่วโมง หมดอายุ 90 วัน) แบบ async ผ่าน `ThreadPoolExecutor(2)` เพื่อไม่ให้บล็อก inference loop
