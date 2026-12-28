@@ -5,7 +5,7 @@
 ---
 
 ## Professional Summary
-AI Engineer experienced in building computer vision pipelines, RAG applications, and backend AI services in Python. Worked on edge CPU inference optimization (OpenVINO, ONNX), Thai/Lao OCR, and automated QA workflows across edge devices and Google Cloud.
+AI Engineer experienced in designing and shipping computer vision pipelines, RAG applications, and backend AI services in Python. Focused on solving real operational constraints across edge CPUs and Google Cloud, from model selection and architecture design to automated validation.
 
 ---
 
@@ -21,15 +21,15 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **Yourhome Platform** | AI Engineer  
 *Bangkok, Thailand* • *Mar 2026 – Aug 2026*
-- Built and benchmarked a real-time edge AI pipeline for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, reaching 60+ FPS and sub-50ms latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.
-- Built an 8-profile multi-angle face enrollment system with desk location tracking to improve recognition stability, prototyped for a 100-employee attendance requirement (~34 minutes of manual HR check-in saved daily).
-- Built a Thai voice search service using Groq Whisper and Llama 3.3 to convert spoken queries into 25+ database filter parameters at ~2–3s end-to-end cloud latency.
-- Built a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, cutting the QA validation cycle from 3 hours to 30 minutes.
+- Designed an edge-to-cloud workplace monitoring PoC for a 100-camera requirement, moving pose and face recognition (YOLO, ArcFace, OpenVINO) onto local CPUs to avoid cloud GPU costs; validated on 2 live cameras and 10 subjects using 8-angle enrollment.
+- Solved slow local speech recognition by moving Thai/English voice search to a cloud FastAPI service (Groq Whisper, Llama 3.3, Gemini fallback), mapping spoken queries into 42 structured search fields in ~2–3s.
+- Standardized unstructured real estate listings across 5 Firestore databases using 3 Cloud Run services, pairing Gemini Vision (room color, style, and cover-photo ranking) with deterministic fallback rules and image deduplication so the pipeline stayed reliable when AI calls failed.
+- Replaced slow manual regression testing with an automated Python API and MySQL audit suite covering 3 API versions (846–876 test calls) against local scoring rules, cutting validation time from 1–4 hours to 15–30 minutes.
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | AI & Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*
-- Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
-- Trained Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield from multispectral and geospatial data.
+- Applied YOLO and OpenCV to aerial drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
+- Trained Random Forest and Gradient Boosting regression models in MATLAB to predict agricultural crop yield from multispectral and geospatial data.
 
 ---
 
@@ -37,27 +37,26 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
 *Bangkok, Thailand* • *Project engagements: Sep 2025 & Sep 2026 – Present*
-- Built a Thai and Lao license plate recognition system using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.
-- Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S) at ~200ms per plate on CPU.
-- Developing a computer vision module to detect vehicles crossing or straddling lane markings from highway camera images.
-- Built a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to parse binary 3D LiDAR point clouds from SICK TEMS sensors and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), using compact storage (~20–50 KB/vehicle), SQLite WAL, and automated retention purging for GPU-less VMware hosts.
+- Developed a Thai and Lao license plate recognition system in PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy across validation benchmarks.
+- Exported Lao recognition models to ONNX for integration into existing transportation software, and rebuilt the Thai pipeline on commercially permissive models to run at ~200ms per plate on standard CPUs.
+- Developing a highway camera module to detect vehicles crossing or straddling lane markings.
+- Architected a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to ingest binary 3D LiDAR streams from SICK TEMS hardware and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), keeping storage compact (~20–50 KB/vehicle) with SQLite WAL and automated purging for GPU-less VMware hosts.
 
 ---
 
 ## Selected Engineering Projects
 
 ### **TeleBI: Local AI Business Intelligence Assistant** | *Personal Project (Demo) • Dec 2026 – Present*  
-- Built a local-only AI BI app (FastAPI, DuckDB, Ollama Qwen3 14B) that converts Thai or English questions into SQL dashboards over 200K+ anonymized Weigh-In-Motion records (MSSQL `.bak`-to-DuckDB ETL), with `sqlglot` read-only guardrails and cached SQL filter slicers so customer data never leaves the machine.
+- Designed a 100% local AI BI studio (FastAPI, React, DuckDB, Ollama Qwen3 14B) so organizations can query 200K+ Weigh-In-Motion records in Thai or English without sending data off-premise, adding read-only SQL validation, 23 standard report templates, and fast SQL-based dashboard filters.
 
-### **Thai Legal Advisory Assistant (RagLaw)** | *Personal Project • Hybrid RAG & LLMs*  
+### **Thai Legal Advisory Assistant** | *Personal Project • Hybrid RAG & LLMs*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
-- Built a Thai legal RAG system indexing 660,000+ text vectors on Pinecone with hybrid retrieval (dense embeddings and BM25) to improve statutory search matching.
-- Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run.
+- Built a multi-channel Thai legal RAG chatbot (Web, LINE, Discord, CLI) indexing 660,000+ statutory vectors on Pinecone within free-tier limits, combining colloquial query rewriting and hybrid search (dense vectors + Thai BM25) to reduce wrong citations.
+- Added a LangGraph workflow with multi-provider LLM failover across 4 providers, weekly Royal Gazette ingestion, and Cloud Run deployment to keep responses grounded and available under rate limits.
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI & Cloud*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover.
-- Added shared Firestore caching to stay within free API limits (down to 2 macro calls/day) and fixed production scheduler and data bugs, verified by 64 automated tests.
+- Engineered a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on Cloud Run and Firestore that runs all technical indicators and 1–2% risk sizing in Python/Pandas before LLM interpretation, using shared API caching (2 macro calls/day) and 8-provider failover; verified with 65 automated tests.
 
 ---
 

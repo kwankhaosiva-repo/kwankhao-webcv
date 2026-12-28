@@ -16,7 +16,7 @@ DOCS_DIR = os.path.join(BASE_DIR, "Kwankhao's Docs")
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
-# (PDF resume is now managed manually: assets/Kwankhao_Sivasomboon_Resume.pdf — the new design version)
+# (PDF resume is now managed manually: assets/Kwankhao_Sivasomboon_Resume.pdf)
 # Do not auto-copy the old detailed PDF over it.
 
 # ==============================================================================
@@ -25,100 +25,127 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 COMPANY_PROJECTS = [
     {
         "id": "stafflenz-ai-worker-monitor",
-        "title": "StaffLenz AI: Edge Workplace Activity & Desk Zone Analytics",
+        "title": "StaffLenz AI: Edge-to-Cloud Workplace Activity & Face Recognition (PoC)",
         "type": "company",
         "typeLabel": "Production Experience",
         "companyName": "Yourhome Platform",
         "category": "cv-edge",
         "categoryLabel": "Computer Vision & Edge AI",
         "badge": "Yourhome Platform",
-        "impact": "Real-time edge worker identity stability & desk analytics on multi-camera RTSP",
-        "shortSummary": "Real-time edge analytics tracking multi-camera RTSP feeds for desk occupancy, posture stability, and zone alerts.",
-        "fullDescription": "Worked on the edge computer vision system at Yourhome for desk occupancy and workplace activity analytics. Implemented multi-camera RTSP ingestion with latest-frame batching buffers and Intel OpenVINO FP16 inference acceleration. Stabilized worker identity recognition using ArcFace face embeddings, head-pose yaw/pitch angle filtering, and temporal caching across polygon desk zones. Built real-time Server-Sent Events (SSE) streaming and automated LINE alert webhook integrations.",
+        "impact": "Edge-to-cloud CV PoC validated on 2 live cameras (USB/RTSP) and 10 subjects (8 reference photos each) targeting 100 cameras",
+        "shortSummary": "Edge-to-cloud workplace vision PoC using YOLOv11n-Pose (OpenVINO FP16), InsightFace ArcFace (512D ONNX), ByteTrack, and PolygonZone.",
+        "fullDescription": "Built an edge-to-cloud computer vision PoC and architecture blueprint at Yourhome targeting 100 CCTV streams and 100 workers, validated end-to-end across 2 live cameras (USB webcam and RTSP IP camera) and 10 subjects (8 reference photos per person across frontal, side, and downward-tilt angles). Replaced legacy dlib (128D) with InsightFace buffalo_l (ArcFace 512D via ONNX Runtime) paired with YOLOv11n-Pose (Intel OpenVINO FP16 IR) on edge CPUs. Stabilized tracking and RTSP streams using supervision.ByteTrack (60-frame buffer), EMA box smoothing, pose-keypoint ghost filtering, async ThreadPoolExecutor face recognition, and FFmpeg low-delay buffer flushing. Integrated supervision.PolygonZone desk monitoring, SSE live dashboard updates, local-first activity logging, Firestore, Cloud Run, and a 1-click Ngrok dynamic stream bridge.",
         "highlights": [
-            "OpenVINO FP16 inference acceleration for YOLOv11-Pose and InsightFace ArcFace models",
-            "Multi-camera RTSP pipeline with drop-oldest latest-frame buffer preventing lag",
-            "Polygon desk zone mapping with ray-casting point-in-polygon containment logic",
-            "Identity stabilization with head-pose angle filtering and cosine similarity thresholding",
-            "Real-time Server-Sent Events (SSE) stream delivery and LINE alert webhook triggers",
-            "Automated data retention cleanup worker for historical telemetry compaction"
+            "CPU-optimized PoC inference pairing YOLOv11n-Pose (Intel OpenVINO FP16 IR) with InsightFace buffalo_l (ArcFace 512D / ONNX Runtime)",
+            "Replaced dlib (128D) with ArcFace (512D), pose/blur/yaw quality gates, 0.97 embedding dedupe, and adaptive cosine matching (0.35-0.36 base, 0.04 margin)",
+            "Stabilized multi-person tracking via supervision.ByteTrack (track_buffer=60), EMA smoothing (alpha=0.65, hold=0.85s), and async ThreadPoolExecutor face ID",
+            "Desk zone state machine (WORKING/IDLE/SLEEPING/WRONG_WORKER/ABSENT) using supervision.PolygonZone (3-anchor OR)",
+            "Multi-tenant FastAPI + Cloud Firestore + GCP Cloud Run dashboard with SSE live events and 1-click Ngrok-to-Firestore dynamic tunnel sync",
+            "Streamlined Docker builds by removing dlib/cmake/build-essential and using PyTorch CPU wheel (~150 MB vs ~2.5 GB CUDA wheel)"
         ],
         "techStack": [
-            "Python", "FastAPI", "YOLOv11-Pose", "InsightFace", "ArcFace", "OpenVINO (FP16)",
-            "OpenCV", "SuperVision", "PyTorch", "SSE (Server-Sent Events)", "Docker", "LINE Notify"
+            "Python", "FastAPI", "YOLOv11n-Pose", "InsightFace (ArcFace 512D)", "OpenVINO (FP16)",
+            "ONNX Runtime", "OpenCV", "Supervision (ByteTrack / PolygonZone)", "SSE", "Firestore", "Cloud Run", "Docker", "Ngrok"
+        ],
+        "featured": True
+    },
+    {
+        "id": "yourhome-analysis-db",
+        "title": "YourHome Behavioral Analytics ETL & Executive BI Platform",
+        "type": "company",
+        "typeLabel": "Production Experience",
+        "companyName": "Yourhome Platform",
+        "category": "backend-cloud",
+        "categoryLabel": "Backend & Cloud Systems",
+        "badge": "Yourhome Platform",
+        "impact": "Automated daily behavioral ETL (AWS RDS MySQL + GA4 + GSC -> zlib Firestore) filtering up to 84.6% Googlebot noise on sampled days",
+        "shortSummary": "Automated behavioral analytics pipeline consolidating AWS RDS MySQL api_logs, GA4, and Search Console into a C-level Cloud Run dashboard.",
+        "fullDescription": "Built an automated end-to-end first-party behavioral analytics and BI platform at Yourhome consolidating 3+ months of user journeys, demographics, search intents, and click flows for C-level stakeholders. Orchestrated daily at 08:00 Asia/Bangkok via Cloud Scheduler calling FastAPI on GCP Cloud Run (2Gi RAM, 1800s timeout). Connects to AWS RDS MySQL (your_true_home) via EC2 SSH bastion using key-action IP pre-filtering and DataFrame slimming (dropping large JSON response blobs with explicit GC) to stay within 2 GiB RAM. Applies 30-minute inactivity sessionization, 5-second burst debouncing, 3-tier geocoding fallback (Firestore cache -> offline Bangkok districts -> OSM Nominatim), and two-layer bot filtering synced with official OpenAI crawler feeds (GPTBot, OAI-SearchBot, ChatGPT-User) plus search-engine CIDR rules (removing up to 84.6% Googlebot noise on sampled high-traffic days). Splits and zlib-compresses large arrays into Cloud Firestore documents to bypass the 1 MiB document limit.",
+        "highlights": [
+            "Automated daily ETL (Cloud Scheduler -> FastAPI Cloud Run 2Gi) ingesting AWS RDS MySQL api_logs (via EC2 SSH bastion), GA4 Data API, and GSC API",
+            "Behavioral modeling in Python/Pandas: 30-minute session splits, 5-second burst merging, and hierarchical action prioritization",
+            "Memory & storage optimization: key-action IP pre-filtering, slim_api_logs_dataframe() + gc.collect(), and zlib-compressed split Firestore docs (bypassing 1 MiB limit)",
+            "Two-layer bot & staff filtering: auto-syncs official OpenAI crawler IP feeds + CIDR rules at sync time (up to 84.6% Googlebot noise filtered on sampled days) and subtracts team IPs client-side",
+            "3-tier geocoding fallback (Firestore cache -> offline BKK districts -> Nominatim) + batched ip-api.com geolocation powering a Chart.js & Leaflet SPA dashboard"
+        ],
+        "techStack": [
+            "Python", "FastAPI", "Pandas", "AWS RDS MySQL (SSH Bastion)", "GA4 Data API", "GSC API",
+            "Google Cloud Firestore", "zlib", "GCP Cloud Run", "Cloud Scheduler", "Secret Manager", "Chart.js", "Leaflet.js"
         ],
         "featured": True
     },
     {
         "id": "agentic-scraping-vlm-search",
-        "title": "Real Estate Web Scraping & VLM Property Filtering",
+        "title": "Multi-Source Real Estate ETL & Multimodal Visual AI Platform",
         "type": "company",
         "typeLabel": "Production Experience",
         "companyName": "Yourhome Platform",
         "category": "data-automation",
         "categoryLabel": "Automation & Data Ingestion",
         "badge": "Yourhome Platform",
-        "impact": "Multi-source scraping pipeline & Vision-Language Model property curation",
-        "shortSummary": "Automated ingestion pipeline curating property listings via Playwright, Gemini Vision style evaluation, and geocoding.",
-        "fullDescription": "Built an automated data ingestion suite at Yourhome extracting property listings across 7 major portals and Facebook Marketplace. Integrated Google Gemini Vision-Language Models (VLM) to analyze room condition, aesthetic styles (Modern, Minimalist, Japandi, Luxury), and K-Means color clustering. Geocoded coordinates via Longdo Maps and Google Maps APIs into Google Cloud Firestore.",
+        "impact": "3 Cloud Run microservices & 5 Firestore DBs: hybrid Gemini/rule-based normalization, True Color V3 (76/24), Smart Image Ranking & AVIF/pHash media pipeline",
+        "shortSummary": "3-container Cloud Run ETL and Visual AI platform standardizing listings across 5 Firestore DBs with Gemini Vision, 989-line fallback rules, and AVIF/pHash.",
+        "fullDescription": "Built a multi-service real estate ETL and multimodal visual AI enrichment platform at Yourhome deployed as 3 Cloud Run Docker microservices (scrape_url_api, main_api_true_color, main_worker) backed by 5 isolated Cloud Firestore databases. Implemented a multi-tier ingestion layer (curl_cffi Chrome120 TLS, httpx, __NEXT_DATA__ parsers, Playwright stealth fallback) with a 4-hour session heartbeat daemon syncing rotating cookies in Firestore. Paired Google Gemini (2.5-flash) with a 989-line deterministic rule-based mapper and Starlette PermissiveJSONMiddleware for resilient normalization. Built Visual AI True Color V3 (14 standard colors weighted 76% wall/floor to 24% furniture with verify-before-upload Firestore persistence), Smart Image Ranking (Pydantic ImageRankResult + S3-to-CDN URL rewriting), in-memory 512px AVIF/WebP + imagehash.phash deduplication, and Longdo-first hybrid geocoding.",
         "highlights": [
-            "Multi-source scraping automation with Playwright and Browser-Use",
-            "Gemini VLM visual filtering for room style and interior quality classification",
-            "Room color palette extraction using OpenCV and K-Means clustering",
-            "Geocoding and transit distance computation via Longdo Maps and Google Maps APIs",
-            "Deduplication hashing and automated data synchronization to Google Cloud Firestore"
+            "Containerized 3 Cloud Run microservices across 5 isolated Firestore DBs with API failover, token TTL management, and HTTP 429 exponential backoff",
+            "Multi-tier ingestion using curl_cffi (Chrome120 TLS), httpx, and a 4-hour background Cookie Heartbeat Daemon synced via Firestore",
+            "Hybrid normalization pairing Gemini 2.5 Flash (fallback 1.5 Flash) with a 989-line deterministic rule-based mapper and PermissiveJSONMiddleware",
+            "Visual AI True Color V3 (14 colors: 76% wall/floor, 24% furniture) with verify-before-upload guards and Smart Image Ranking (Pydantic structured output)",
+            "In-memory 512px AVIF/WebP media optimization with imagehash.phash deduplication, S3-to-CDN rewriting, and Longdo-first hybrid geocoding"
         ],
         "techStack": [
-            "Python", "Playwright", "Browser-Use", "Google Gemini", "Gemini VLM", "OpenCV",
-            "K-Means Clustering", "Google Cloud Firestore", "Longdo Maps API", "Pydantic"
+            "Python", "FastAPI", "Flask", "Google Gemini (2.5/3.5 Flash)", "Pydantic", "curl_cffi",
+            "httpx", "Playwright", "Pillow (AVIF/WebP)", "ImageHash (pHash)", "Google Cloud Firestore", "Longdo & Google Maps APIs", "Docker", "Cloud Run"
         ],
         "featured": True
     },
     {
         "id": "ai-audio-extraction-speech-to-search",
-        "title": "Thai Speech-to-Search Voice Inquiry Pipeline",
+        "title": "Thai/EN Speech-to-Search Voice Ingestion Pipeline",
         "type": "company",
         "typeLabel": "Production Experience",
         "companyName": "Yourhome Platform",
         "category": "genai-rag",
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Yourhome Platform",
-        "impact": "Asynchronous Thai speech-to-structured search parameters with Groq Whisper & Gemini",
-        "shortSummary": "Asynchronous voice search converting colloquial Thai speech into structured property queries with sub-350ms latency.",
-        "fullDescription": "Developed an asynchronous voice inquiry processing pipeline for Yourhome. Received Thai voice notes from LINE and web clients, transcribed audio using Groq Whisper API (<320ms latency), and extracted structured search parameters (budgets, property types, bedroom counts, pet policies) using Gemini and Llama 3 with Pydantic validation. Normalized colloquial Thai transit landmarks against 150+ BTS/MRT stations.",
+        "impact": "Async FastAPI voice-to-query service on Cloud Run (1 vCPU/512Mi) mapping Thai/EN speech into 42 structured search fields in ~2-3s",
+        "shortSummary": "Async voice search converting Thai/English speech into 42 structured property search fields via in-memory FFmpeg, Groq Whisper/Llama 3.3, and Gemini fallback.",
+        "fullDescription": "Built an asynchronous Thai and English voice-and-text ingestion microservice at Yourhome deployed on GCP Cloud Run (1 vCPU / 512Mi, --cpu-throttling) with deferred lazy initialization for reliable startup probes. Streams uploaded audio directly in RAM through an in-memory FFmpeg remux/transcode pipe (fixing raw ADTS .aac sync loss with zero disk I/O), transcribes via AsyncGroq whisper-large-v3 with Whisper hallucination/garbage filtering, checks Firestore-cached preset shortcuts (0.0s LLM bypass on exact hit), and extracts a 42-field Pydantic v2 PropertySearchInfo schema in a single pass via Groq llama-3.3-70b-versatile (JSON mode) with automatic Gemini 2.5 Flash REST fallback over keep-alive httpx. Applies hierarchical difflib.SequenceMatcher normalization over 8 bundled reference CSVs (1,937 rows covering provinces, BKK districts/roads, 139 BTS/MRT stations with lat/lng, universities, and 871 condo/house projects) with RTGS romanization and TH/EN display localization.",
         "highlights": [
-            "Sub-350ms Thai Speech-to-Text inference via Groq Whisper API",
-            "LLM structured entity extraction with strict Pydantic schema validation",
-            "Fuzzy Thai location matching against 150+ Bangkok BTS/MRT stations",
-            "Asynchronous FastAPI worker architecture for handling concurrent audio inputs"
+            "In-memory FFmpeg pipeline (pipe:0/pipe:1) remuxing ADTS .aac to .m4a or 16 kHz mono .wav with zero disk I/O",
+            "Dual-engine single-pass JSON extraction: Groq whisper-large-v3 + llama-3.3-70b-versatile with automatic Gemini 2.5 Flash REST fallback (~2-3s E2E observed)",
+            "42-field Pydantic v2 PropertySearchInfo schema with Whisper hallucination filtering and RTGS Thai romanization guardrails",
+            "Hierarchical difflib fuzzy normalization over 8 bundled master CSVs (1,937 rows) disambiguating BKK districts, roads, and 139 BTS/MRT stations with coordinates",
+            "Deferred lazy service initialization and Firestore reference cache (stt_reference_cache) running on 1 vCPU / 512Mi Cloud Run"
         ],
         "techStack": [
-            "Python", "FastAPI", "Groq Whisper API", "Google Gemini", "Llama 3",
-            "Pydantic", "PyThaiNLP", "RapidFuzz", "FFmpeg"
+            "Python 3.11", "FastAPI", "Pydantic v2", "Groq (Whisper-large-v3 & Llama 3.3 70B)", "Gemini 2.5 Flash REST",
+            "httpx", "FFmpeg", "difflib", "Google Cloud Firestore", "Docker", "GCP Cloud Run"
         ],
         "featured": True
     },
     {
         "id": "multi-agent-bot-tester-qa",
-        "title": "QA Test Automation & Database Auditing Framework",
+        "title": "QA Automation & Two-Phase API Fuzzing Framework",
         "type": "company",
         "typeLabel": "Production Experience",
         "companyName": "Yourhome Platform",
         "category": "data-automation",
         "categoryLabel": "Automation & Data Ingestion",
         "badge": "Yourhome Platform",
-        "impact": "Automated test execution, database auditing via SSH tunnels & Postman regression suites",
-        "shortSummary": "Automated test suite executing Playwright browser regressions, Postman API collections, and SSH-tunneled database checks.",
-        "fullDescription": "Engineered a test automation framework at Yourhome. Automated browser regression flows with Playwright, parsed Postman collections, queried pre-production MySQL databases through secure SSH tunnels with GCP Secret Manager, and generated automated QA reports synced to Google Sheets.",
+        "impact": "Two-phase API fuzzing (846-876 calls across 3 versions) + local scoring audit vs preprod MySQL, cutting QA from 1-4 hours to 15-30 minutes",
+        "shortSummary": "Python QA framework auditing 3 compatibility API versions (846-876 calls) against preprod MySQL via SSH tunnel and local reference math.",
+        "fullDescription": "Built a Python QA automation and two-phase API fuzzing suite at Yourhome validating 3 compatibility API versions (/optional-gender, /no-dob, /v3) across 274-284 pruned filter combinations and 8 sort modes (846-876 API calls per full run). Cross-checks responses against preprod MySQL (your_home_preprod) over an EC2 SSH bastion tunnel (credentials fetched via GCP Secret Manager), prefetching property_color_analyses and batch-querying university/station distance cache tables to eliminate N+1 bottlenecks. Implemented a local ground-truth Numerology and Feng Shui scoring engine (score_calculator.py + mapping.json) to audit backend scores within +-0.5 tolerance, plus a ghost property detector reconciling search vs detail endpoints, exporting results in batches of 800 rows to Google Sheets. Also evaluated Gemini 3.1 Flash Lite planning and Playwright Flutter Web Semantics Tree automation, then deliberately pivoted the core verification path to deterministic Python assertions for repeatable accuracy, cutting manual regression checks from ~1-4 hours to ~15-30 minutes.",
         "highlights": [
-            "Automated test workflow coordinating execution, verification, and reporting",
-            "Postman Collection parsing and automated API schema testing",
-            "Secure MySQL verification via paramiko SSH tunnels and GCP Secret Manager",
-            "Playwright browser automation capturing visual failure evidence and logs"
+            "Two-phase API fuzzing matrix across 3 compatibility API versions: 8 all-null sort tests + 274-284 pruned filter combos (846-876 API calls/run)",
+            "Local Python ground-truth Numerology & Feng Shui scoring engine (mapping.json) auditing backend scores against preprod MySQL records",
+            "Secure SSH bastion tunneling (pymysql + sshtunnel + GCP Secret Manager) with table prefetching and batch POI cache checks eliminating N+1 queries",
+            "Ghost property reconciliation (search vs detail API) and batched Google Sheets reporting (800 rows/batch via gspread)",
+            "Pragmatic engineering pivot from experimental Gemini Flash Lite + Playwright Flutter Semantics Tree to deterministic API/DB assertions (1-4h -> 15-30m)"
         ],
         "techStack": [
-            "Python", "Playwright", "Requests", "PyMySQL", "SSHTunnel",
-            "Google Cloud Secret Manager", "GSpread", "PyTest", "Docker"
+            "Python", "Requests", "PyMySQL", "SSHTunnel / Paramiko", "GCP Secret Manager",
+            "Google Sheets API (gspread)", "Playwright", "Gemini API", "Postman Collections"
         ],
         "featured": True
     },
@@ -171,24 +198,26 @@ COMPANY_PROJECTS = [
     },
     {
         "id": "yourhome-seo-sitemap-engine",
-        "title": "Schema-Driven Dynamic SEO & Sitemap Microservice",
+        "title": "Dynamic Multilingual SEO & Sitemap Microservice",
         "type": "company",
         "typeLabel": "Production Experience",
         "companyName": "Yourhome Platform",
         "category": "backend-cloud",
         "categoryLabel": "Backend & Cloud Systems",
         "badge": "Yourhome Platform",
-        "impact": "Dynamic XML sitemaps, JSON-LD Schema.org generators & Firestore caching for 50k+ URLs",
-        "shortSummary": "High-throughput SEO service generating dynamic XML sitemaps and JSON-LD structured metadata for 50,000+ property pages.",
-        "fullDescription": "Designed a schema-first SEO microservice at Yourhome. Generated dynamic paginated XML sitemaps supporting 50,000+ URLs and produced Schema.org JSON-LD structured data (RealEstateListing, Product, BreadcrumbList) for search engine indexing. Implemented Firestore response caching to reduce database overhead.",
+        "impact": "Paginated multilingual XML sitemaps (1,000 URLs/page, hreflang TH/EN) + Firestore chunked cache + Cloud Scheduler on Cloud Run (30+ pages indexed in GSC)",
+        "shortSummary": "FastAPI Cloud Run microservice serving paginated multilingual XML sitemaps (hreflang TH/EN) with Firestore chunked caching and feature-flagged Schema.org JSON-LD.",
+        "fullDescription": "Built and deployed a containerized SEO and Sitemap microservice (Python 3.11 + FastAPI) on GCP Cloud Run (asia-southeast1, 512Mi) serving paginated multilingual XML sitemaps (1,000 URLs/page, GET/HEAD, hreflang TH/EN + x-default, and image:image tags) across static, property, article, preset, listing, and developer feeds. Decoupled crawler traffic from upstream APIs and AWS RDS MySQL articles using 5 Cloud Firestore collections (2,500 items/doc chunks, 400-op incremental batches) refreshed via Cloud Scheduler (/internal/refresh-cache), with optional SSH bastion + GCP Secret Manager PEM retrieval. Standardized URL slugs in slug_helper.py and built a feature-flagged deterministic Schema.org JSON-LD generator (Apartment/Townhouse/SingleFamilyResidence, Offer, AggregateRating, FAQPage). Submitted and maintained sitemaps in Google Search Console (30+ search pages/feeds indexed).",
         "highlights": [
-            "Paginated XML sitemap generator supporting 50,000+ URLs per index chunk",
-            "Schema.org JSON-LD metadata generator for real estate listings",
-            "Firestore-backed caching layer reducing database load by >90%",
-            "FastAPI async routing with gzip compression and cache-control headers"
+            "Paginated multilingual XML sitemaps (1,000 URLs/page) with hreflang (th, en, x-default) and image:image tags supporting GET and HEAD",
+            "Cloud Firestore chunked caching (2,500 items/doc, 400-op incremental batches) refreshed automatically by GCP Cloud Scheduler",
+            "Shared URL slug helper (slug_helper.py) and feature-flagged Schema.org JSON-LD module (Apartment/Townhouse/SingleFamilyResidence, Offer, AggregateRating, FAQPage)",
+            "AWS RDS MySQL articles integration designed with optional SSH bastion tunneling and GCP Secret Manager PEM key retrieval",
+            "Indexed 30+ search pages/feeds in Google Search Console (GSC) and analyzed subdomain vs root-domain SEO authority trade-offs"
         ],
         "techStack": [
-            "Python", "FastAPI", "Google Cloud Firestore", "Pydantic", "MySQL RDS", "Docker", "Postman"
+            "Python 3.11", "FastAPI", "Pydantic Settings", "Google Cloud Firestore", "MySQL / AWS RDS (SSH)",
+            "GCP Cloud Run", "Cloud Scheduler", "Secret Manager", "Docker", "XML / Schema.org JSON-LD"
         ],
         "featured": False
     },
@@ -276,7 +305,7 @@ COMPANY_PROJECTS = [
         "shortSummary": "Project-based Multi-Country LPR system for TELEWORK INTEGRATION COMPANY LIMITED: 2-stage plate localization (PicoDet-S + 4-corner MobileNetV3), Thai/Lao routing, and <=200ms CPU inference.",
         "fullDescription": "Project-based deep learning microservice and pipeline engineered for TELEWORK INTEGRATION COMPANY LIMITED to integrate into existing transport-sector software for Department of Land Transport operations. Built with 100% commercially permissive architectures (Apache-2.0 / MIT / BSD-3), avoiding restrictive AGPL copyleft licensing constraints. Uses a clear 2-stage plate localization and rectification workflow: PicoDet-S rectangular plate detection followed by a MobileNetV3 4-corner keypoint regressor with subpixel homography perspective transform (to canonical 320x160 frontal view), explicit Thai/Lao country layout routing (with an inverted 'Flip-and-Detect' workflow for Lao plates), and dual-engine character recognition (MobileNetV2/V4 + ResNet18-BiLSTM-CTC). The Lao LPR modules are deployed in production for transport-sector operations, the Thai pipeline is standardized on permissive PicoDet-S with matching train-serve preprocessing (+5.8% accuracy), and the 4-point BEV homography lane-straddling detection engine is under active development for production deployment. Benchmarked across 8,296 multi-country validation crops (derived from 2,300+ manually annotated plates), the pipeline achieves 99.42% combined character recall (Top-1) and 98.80% combined province classification accuracy across 77 Thai and 19 Lao provinces, with 86.40% single-frame whole-plate accuracy (>95.5% via multi-frame temporal voting) at ~200ms per plate on CPU.",
         "highlights": [
-            "Project-Based Production Scope: Developed for TELEWORK INTEGRATION COMPANY LIMITED to integrate with existing transport-sector software — Lao LPR deployed in production, Thai pipeline unified on permissive PicoDet-S, and lane-straddling detection under active development for production.",
+            "Project-Based Production Scope: Developed for TELEWORK INTEGRATION COMPANY LIMITED to integrate with existing transport-sector software. Lao LPR is deployed in production, the Thai pipeline is unified on permissive PicoDet-S, and lane-straddling detection is under active development.",
             "2-Stage Plate Localization & Perspective Transform: Rectangular plate detection (PicoDet-S [Apache-2.0]) followed by 4-corner keypoint regression (MobileNetV3) and OpenCV homography unwarping to canonical 320x160 perspective.",
             "100% Commercially Permissive: Engineered with Apache-2.0, MIT, and BSD-3 architectures (PicoDet-S, LibreDFINE, MobileNetV2/V3/V4, ResNet18), avoiding restrictive AGPL copyleft constraints.",
             "<=200ms Per-Plate CPU Latency: Enforced strict train-serve resolution parity and dynamic ambient median background padding (+5.8% provincial accuracy), achieving ~200ms full-pipeline CPU inference per plate.",
@@ -393,18 +422,18 @@ COMPANY_PROJECTS = [
         "category": "geospatial-3d",
         "categoryLabel": "Geospatial AI & 3D Analytics",
         "badge": "Project-Based · TELEWORK",
-        "impact": "Local Windows service & WPF 3D desktop app parsing SICK TEMS binary LiDAR streams (~20–50 KB/vehicle) with automated JSON forwarding to 6 transport systems",
-        "shortSummary": "Windows service & WPF desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
-        "fullDescription": "Project-based desktop application and Windows background service engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports. Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20–50 KB/vehicle) and headless JPEG thumbnails are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking queue to downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Prototyped in Python (11 unit tests) and implemented in AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware edge environments.",
+        "impact": "Local Windows service & WPF/WebView2 3D desktop app parsing SICK TEMS binary LiDAR streams (~20-50 KB/vehicle) with non-blocking JSON forwarding to 6 transport systems",
+        "shortSummary": "Windows service & WPF/WebView2 desktop app parsing SICK TEMS binary 3D LiDAR point clouds, reconstructing 3D meshes, and forwarding JSON to production transport software.",
+        "fullDescription": "Project-based desktop application and Windows background service (TEMS LIDAR CS) engineered for TELEWORK INTEGRATION COMPANY LIMITED to ingest raw binary 3D LiDAR point cloud streams from internal SICK TEMS highway gantry ports (TCP or WebSocket relay). Direct scanline mesh stitching with Flat Face Normals reconstructs crisp 3D vehicle models locally, while compact .data files (~20-50 KB/vehicle) and headless GDI+ JPEG thumbnails (1280x960) are indexed in SQLite WAL with automated retention purging. Generates .glb (glTF 2.0) and JSON v1.1 payloads on-demand and forwards structured JSON via a non-blocking Channel<string> queue to 6 downstream production systems (Weigh-In-Motion, Speed Measurement, Lane-Straddling Detection, Axle-Spacing, Vehicle Classification, and LPR). Desktop UI embeds WebView2 (Three.js r170, fallback Edge/Chrome app mode) plus a VM-Share legacy web converter (JsonTo3DConverter.cs + Pure ES5 Three.js r128) with 1:1 lighting parity. Prototyped in Python (11 unit tests) and built as hardened AI-assisted .NET 8/C# single-file executables validated on CPU-only VMware hosts.",
         "highlights": [
             "Binary Protocol Ingestion: Parses SICK TEMS Info TCP/WebSocket-relay binary framing, heartbeats, XML metadata, and double-precision 3D point clouds.",
             "Direct Scanline 3D Mesh Reconstruction: Preserves laser sweep order with Flat Face Normals and ground projection (y = 0) without 2.5D grid stair-stepping.",
-            "Edge Storage & Retention Optimization: Persists ~20–50 KB raw .data + JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
-            "Non-Blocking JSON Forwarding: Asynchronous HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
-            "VMware Edge Validation: Validated standalone .NET 8 single-file executables (TemsLidar.Service.exe, TemsLidar.Desktop.exe) on CPU-only VMware hosts."
+            "Edge Storage & Retention Optimization: Persists ~20-50 KB raw .data + headless GDI+ JPEG thumbnails in SQLite WAL with automated purging and on-demand .glb/JSON generation.",
+            "Non-Blocking JSON Forwarding: Unbounded Channel<string> HTTP POST worker feeding 6 downstream transport modules (WIM weighing, speed, lane, axle, classification, LPR).",
+            "Dual Rendering & VMware Validation: WPF + WebView2 (Three.js r170) desktop app, Pure ES5 legacy web converter (Three.js r128), and hardened .NET 8 single-file executables validated on CPU-only VMware hosts."
         ],
         "techStack": [
-            "C# (.NET 8)", "Python", "WPF (Viewport3D)", "Three.js", "glTF 2.0 (.glb)", "SQLite (WAL)", "TCP / WebSocket", "JSON Schema"
+            "C# (.NET 8)", "Python", "WPF + WebView2", "Three.js (r170 & ES5 r128)", "glTF 2.0 (.glb)", "SQLite (WAL)", "TCP / WebSocket", "JSON Schema v1.1"
         ],
         "featured": True
     }
@@ -422,23 +451,22 @@ PERSONAL_PROJECTS = [
         "category": "genai-rag",
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Independent Project",
-        "impact": "Multi-channel (Web/LINE/Discord/OpenClaw/CLI) Thai legal RAG chatbot live on Cloud Run: LangGraph agent, hybrid RRF retrieval, LLM failover chain, and weekly auto-ingestion of new legislation",
-        "shortSummary": "Multi-channel Thai legal RAG chatbot live on Cloud Run: LangGraph multi-turn agent, hybrid Vector+BM25 (RRF) retrieval, and an LLM failover chain across 7+ providers.",
-        "fullDescription": "A production Thai legal RAG chatbot deployed on Google Cloud Run serving five channels (Web, LINE, Discord, OpenClaw, CLI) through a single shared LangGraph agent. The StateGraph pipeline routes intent (legal vs. small talk), rewrites multi-turn queries with chat history, fuses dense vector search with BM25 sparse retrieval via Reciprocal Rank Fusion, and grades retrieved documents with an LLM relevance check before answering — politely declining when groundedness fails to suppress hallucination. Runs a resilient multi-provider LLM failover chain (OpenRouter/UNORouter/Groq/Mistral/Ollama, etc.) with automatic context forwarding, a swappable vector store (ChromaDB local disk rsynced from GCS at startup, or Pinecone cloud for zero cold-start), a Thai-law-aware section splitter that parses every statutory heading variant (Arabic/Thai numerals, มาตราที่ 7/1, ทวิ/ตรี/จัตวา), and a Ratchakitcha crawler that ingests newly gazetted laws weekly with hash-based dedupe. Persists chat history to Firestore and question analytics to BigQuery, with all environment config sealed in Secret Manager.",
+        "impact": "Multi-channel (Web/LINE/Discord/OpenClaw/CLI) Thai legal RAG chatbot live on Cloud Run: ~660K Pinecone vectors, LangGraph agent, weighted RRF (0.7/0.3), and multi-LLM failover",
+        "shortSummary": "Multi-channel Thai legal RAG chatbot live on Cloud Run: 660K+ Pinecone vectors, LangGraph multi-turn agent, weighted Vector+BM25 (RRF) retrieval, and 4-provider LLM failover.",
+        "fullDescription": "A production Thai legal RAG chatbot deployed on Google Cloud Run serving five channels (Web, LINE in-request webhook, Discord, OpenClaw, CLI) through a single shared lazy-singleton runtime and LangGraph agent. The StateGraph pipeline routes intent (regex greeting + LLM), transforms colloquial Thai into formal standalone questions plus up to 4 statutory search queries (with rule-based expand_legal_phrases fallback), retrieves across core_law (k=200), recent_law (k=50), and aspect queries (k=15) fused with PyThaiNLP BM25 via Weighted RRF (0.7 vector / 0.3 BM25), supports optional doc grading (disabled by default to cut 1 LLM call), and generates cited Legal Counselor answers strictly grounded in context. Indexes ~660,000 vectors (~1.93 GB) inside Pinecone Starter Free Tier (2 GB), runs a multi-LLM failover chain (Groq -> UNOROUTER -> Mistral -> Ollama), updates weekly via a Ratchakitcha PDF crawler with SHA-256 deduplication, and logs rolling 10-turn sessions to Firestore plus analytics to BigQuery (verified by 12 unit tests).",
         "highlights": [
-            "LangGraph Conversation Agent: StateGraph with intent routing, history-aware query rewriting, and multi-turn memory (SqliteSaver checkpointer + Firestore audit history)",
-            "Hybrid Retrieval + Doc Grading: Dense vector search + BM25 (PyThaiNLP tokenization) fused with Reciprocal Rank Fusion (RRF), followed by an LLM relevance gate that rejects ungrounded answers",
-            "Multi-Channel Delivery: One shared agent powering Web Chat UI (themeable FastAPI UI), LINE Messaging API (instant 200 ack + background processing), Discord bot, OpenClaw gateway, and CLI",
-            "Multi-Provider LLM Failover Chain: Primary provider failure (quota/downtime) transparently forwards the same prompt+context to the next provider — OpenRouter, UNORouter, Groq, Mistral, Ollama (local via ngrok) and more via env-only config",
-            "Swappable Vector Store: ChromaDB (local disk, background rsync from GCS on Cloud Run) or Pinecone serverless (zero cold-start); one-command migration script with --dry-run",
-            "Weekly Auto Law Updates: Ratchakitcha Gazette crawler (HuggingFace Open Law Data / official API) ingests new legislation with Thai-law section splitting and hash dedupe",
-            "Dual Cloud Persistence: Firestore (rag-law-db) for per-session chat history + BigQuery (rag_law_query) for question analytics; Secret Manager env sealing"
+            "LangGraph Conversation Agent: StateGraph with intent routing, statutory query transformation (JSON), SqliteSaver multi-turn checkpointer, and optional doc grading (AGENT_GRADE_DOCS=0 default)",
+            "Weighted Multi-Aspect Hybrid Retrieval: Dense MiniLM-L12-v2 (384d) + PyThaiNLP BM25 fused via Weighted RRF (0.7/0.3) with target-law hard filtering and IAPP JSON unwrapping",
+            "Multi-Channel Delivery: Shared runtime.py serving WCAG AA Web UI (TH/EN, Light/Dark), LINE Messaging API (in-request run_in_threadpool + webhookEventId 600s dedup), Discord, OpenClaw, and CLI",
+            "Multi-Provider LLM Failover Chain: Groq -> UNOROUTER -> Mistral -> Ollama (skip immediate on 401/404, 1x backoff retry on 429/timeout)",
+            "Pinecone Free-Tier Strategy & Weekly Crawler: ~660K vectors (~1.93 GB) inside Pinecone Starter 2 GB + weekly Ratchakitcha PDF crawler (PyMuPDF + ThaiLawSectionSplitter + SHA-256 SQLite dedupe)",
+            "Dual Cloud Persistence & Tests: Firestore single-doc rolling window (10 turns), BigQuery append-only analytics, Secret Manager env sealing, and 12 unit tests passing"
         ],
         "metrics": [
-            {"label": "Live Deployment", "value": "GCP Cloud Run", "sub": "Web · LINE · Discord · OpenClaw · CLI"},
-            {"label": "Retrieval Strategy", "value": "Hybrid RRF", "sub": "Dense + BM25 + LLM Doc Grading"},
-            {"label": "LLM Failover Chain", "value": "7+ Providers", "sub": "Auto context forwarding on failure"},
-            {"label": "Fresh Law Ingestion", "value": "Weekly", "sub": "Ratchakitcha crawler + hash dedupe"}
+            {"label": "Indexed Corpus", "value": "660K+ Vectors", "sub": "~1.93 GB in Pinecone Starter"},
+            {"label": "Retrieval Strategy", "value": "Weighted RRF", "sub": "0.7 Dense + 0.3 Thai BM25"},
+            {"label": "Live Channels", "value": "5 Channels", "sub": "Web · LINE · Discord · OpenClaw · CLI"},
+            {"label": "Fresh Law Ingestion", "value": "Weekly", "sub": "Ratchakitcha crawler + SHA-256 dedupe"}
         ],
         "techStack": [
             "Python", "LangGraph", "LangChain", "ChromaDB", "Pinecone", "BM25", "Reciprocal Rank Fusion (RRF)",
@@ -448,38 +476,38 @@ PERSONAL_PROJECTS = [
         "architecture": """
 +-----------------------------------------------------------------------------------------------+
 |  Channels: Web Chat UI (FastAPI) · LINE (/line/webhook) · Discord Bot · OpenClaw · CLI        |
-|  LINE replies 200 instantly, then processes in background (2s timeout); signature verified    |
+|  LINE runs in-request via run_in_threadpool (avoids Cloud Run CPU throttle) + 600s event dedup|
 +-----------------------------------------------------------------------------------------------+
                                           |
                                           v
 +----------------------------------+     +--------------------------------------+     +-----------------------------------+
-| LangGraph StateGraph Agent       | --> | Retriever: Hybrid RRF Fusion         | --> | LLM Doc Grading (relevance gate)  |
-| Route Intent -> Query Rewrite    |     | Dense (MiniLM 384d) + BM25           |     | reject -> polite no-data answer   |
-| Multi-turn Memory (SqliteSaver)  |     | (PyThaiNLP tokens), RRF 1/(60+rank)  |     | accept -> grounded generation     |
+| LangGraph StateGraph Agent       | --> | Retriever: Weighted Hybrid RRF       | --> | Optional Doc Grading (flag-gated) |
+| Route Intent -> Query Transform  |     | Dense MiniLM (0.7) + PyThaiNLP BM25  |     | Default off to save 1 LLM call;   |
+| Multi-turn Memory (SqliteSaver)  |     | (0.3) + target-law hard filter       |     | grounded Legal Counselor prompt   |
 +----------------------------------+     +--------------------------------------+     +-----------------------------------+
                   |                                        |                                        |
                   v                                        v                                        v
 +----------------------------------+     +--------------------------------------+     +-----------------------------------+
 | LLM Failover Chain               |     | Vector Store (swappable)             |     | Ratchakitcha Crawler (weekly)     |
-| OpenRouter -> UNORouter -> Groq  |     | ChromaDB (GCS rsync) or Pinecone     |     | new gazetted laws -> splitter ->  |
-| -> Mistral -> Ollama (ngrok)     |     | (zero cold-start), 1-cmd migration   |     | hash-dedupe -> recent_law index   |
+| Groq -> UNOROUTER -> Mistral     |     | Pinecone Serverless (~660K vectors,  |     | new gazetted laws -> splitter ->  |
+| -> Ollama (skip 401/404 fast)    |     | ~1.93 GB) or ChromaDB (GCS rsync)    |     | SHA-256 dedupe -> recent_law      |
 +----------------------------------+     +--------------------------------------+     +-----------------------------------+
                   |
                   v
 +-----------------------------------------------------------------------------------------------+
-|  GCP: Cloud Run · Secret Manager (env_law) · Firestore rag-law-db (chat history)              |
-|        · BigQuery rag_law_query (analytics) · GCS chroma-db-law (vector snapshot) · Cloud Build|
+|  GCP: Cloud Run · Secret Manager (env_law) · Firestore rag-law-db (10-turn rolling doc)       |
+|        · BigQuery rag_law_query (analytics) · GCS chroma-db-law (snapshot) · Cloud Build      |
 +-----------------------------------------------------------------------------------------------+
 """,
         "innovations": [
-            "**Hallucination Gate Before Generation**: An LLM doc-grading step verifies retrieved chunks actually answer the question before generation — the agent politely declines rather than inventing law, eliminating confident-but-wrong answers on out-of-corpus queries.",
-            "**Free-Tier LLM Failover Chain**: Provider exhaustion (429/quota/downtime) transparently re-forwards the identical prompt + retrieved context to the next provider; missing keys are skipped automatically, keeping the chatbot alive on zero-budget infrastructure.",
-            "**Zero-Cold-Start Vector Strategy**: On Cloud Run the ~5GB ChromaDB index rsyncs from GCS in a background thread after port binding (health check passes immediately), or Pinecone serverless eliminates startup download entirely.",
-            "**Thai-Statute-Aware Chunking**: The section splitter captures every statutory heading form (มาตรา 5, มาตราที่ 7/1, Thai numerals มาตรา ๓๙, ข้อที่ 5, ทวิ/ตรี/จัตวา) without mid-word cuts, injecting title+section headers into every chunk for precise citation."
+            "**In-Request LINE Execution & Baked Embeddings**: Embedding weights (~470 MB) are baked into the Docker image so Cloud Run stays at min-instances 0 without exceeding LINE reply timeouts, while LINE runs in-request via run_in_threadpool with webhookEventId 600s dedup.",
+            "**Weighted RRF & Statutory Query Transformation**: Rewrites colloquial Thai into formal legal search queries (with expand_legal_phrases fallback) and weights Vector (0.7) over PyThaiNLP BM25 (0.3) so broad Thai terms do not pull unrelated statutes.",
+            "**Pinecone Starter Free-Tier Strategy**: Keeps 100% of core Thai codes from enactment and filters specialized acts to B.E. 2538+ plus B.E. 2568 updates (~660K vectors / ~1.93 GB inside the 2 GB Starter tier).",
+            "**Thai-Statute-Aware Chunking**: Captures every statutory heading form (มาตรา 5, มาตราที่ 7/1, Thai numerals มาตรา ๓๙, ข้อที่ 5, ทวิ/ตรี/จัตวา) without mid-word cuts, injecting title+section headers into every chunk for precise citation."
         ],
         "codeSnippet": {
             "language": "python",
-            "title": "src/agent.py (LangGraph Legal RAG Agent — Intent Routing, Hybrid RRF, Doc Grading)",
+            "title": "src/agent.py (LangGraph Legal RAG Agent: Intent Routing, Query Transform, Weighted RRF)",
             "code": """class ThaiLegalRAGState(TypedDict):
     messages: list
     documents: list
@@ -597,22 +625,22 @@ def build_legal_agent(llm: LLMClient, retriever: HybridRRFRetriever) -> StateGra
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Independent Project",
         "image": "assets/LineStock.jpeg",
-        "impact": "Zero-cost serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) on Cloud Run + Scheduler + Firestore: deterministic Wilder's RSI/RVOL/risk sizing, shared macro/crypto/news caching, 64 tests passing",
-        "shortSummary": "Serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) with deterministic risk sizing, shared Firestore caching (FRED/CoinGecko/DefiLlama/Finnhub), and 8-provider LLM failover.",
-        "fullDescription": "A zero-cost serverless multi-asset research assistant delivered across LINE, Web, and Discord. Routes tailored analysis across Stocks (long/short/balanced), Gold, Forex, Bitcoin, and Altcoins using a unified Investment Framework (src/analysis/investment_framework.py). All numbers come from deterministic Python/Pandas services (Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and 1-2% risk-based position sizing supporting fractional units for crypto/gold/forex). Multi-tier shared Firestore caching keeps rate-limited APIs well inside free tiers: FRED macro (24h, 2 req/day system-wide), CoinGecko & DefiLlama (6h), Finnhub news (2h), financials (24h), and market snapshots (15m). Diagnosed and resolved production bugs including Cloud Run CPU-freeze dropping async cron jobs (added sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield mis-scaling, and multi-stock digest crashes — verified by 64 automated tests.",
+        "impact": "Serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) on Cloud Run + Scheduler + Firestore: Wilder's RSI/VWAP20/POC60/risk sizing, shared macro/crypto/news caching, 65 tests passing",
+        "shortSummary": "Serverless multi-asset AI research bot (Stocks, Gold, Forex, BTC, Altcoins) with deterministic risk sizing (VWAP20/POC60), shared Firestore caching, and 8-provider LLM failover.",
+        "fullDescription": "A free-tier serverless multi-asset research assistant delivered across LINE, Web, and Discord (primary LINE/Scheduler path calls MarketSnapshotService + analyze_news directly for faster Thai synthesis; Web/Discord full reports run the 4-agent LangGraph ReportWorkflow). Routes tailored analysis across Stocks (long/short/balanced), Gold, Forex, Bitcoin, and Altcoins using a unified Investment Framework (src/analysis/investment_framework.py). All numbers come from deterministic Python/Pandas services (Wilder's RSI-14, annualized log-return volatility, RVOL, rolling VWAP20, 60-bar Point of Control POC60, EMA/MACD/Bollinger/OBV, and 1-2% risk-based position sizing supporting fractional units for crypto/gold/forex). Multi-tier shared Firestore caching keeps rate-limited APIs inside free tiers: FRED macro (24h, 2 req/day system-wide), CoinGecko & DefiLlama (6h), Finnhub news (2h), financials (24h), and market snapshots (15m). Diagnosed and resolved 12 production bugs including Cloud Run CPU-freeze dropping async cron jobs (added sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield mis-scaling, POC60 NaN volume drops, and multi-stock digest crashes, verified by 65 automated tests.",
         "highlights": [
             "Multi-Asset Investment Framework: tailored analysis and risk sizing across Stocks, Gold, Forex, BTC, and Altcoins with fractional position sizing (1-2% risk rule)",
-            "Deterministic Technical & Risk Math: Wilder's RSI-14, annualized log-return volatility, RVOL, EMA/MACD/Bollinger/OBV, and balance-sheet ratios computed in Pandas",
+            "Deterministic Technical & Risk Math: Wilder's RSI-14, annualized log-return volatility, RVOL, rolling VWAP20, 60-bar POC60, EMA/MACD/Bollinger/OBV, and balance-sheet ratios in Pandas",
             "Shared Multi-Tier Firestore Caching: FRED macro (24h, 2 req/day), CoinGecko FDV/Supply & DefiLlama TVL (6h), Finnhub news (2h), financials (24h), snapshots (15m)",
-            "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with 404 self-healing and Pydantic validation",
-            "Production Bug Fixes & Testing: fixed Cloud Run cron CPU-freeze (sync=True), UTC/ICT drift, Firestore reserved IDs, and yfinance dividend yield scaling (64/64 tests passing)",
-            "Asset-Aware News & Anti-Slop UX: Google News RSS recency filters (when:3d/7d), word-boundary scoring, ISO-8601 tiebreaking, and LINE Flex cards with clipboard copy"
+            "Free-Tier LLM Failover Chain: 8 providers (Groq, Cerebras, Mistral, Cloudflare, OpenRouter, UnoRouter, 9Router, Ollama) with 404 /models self-healing and Pydantic validation",
+            "12 Production Bug Fixes & Testing: fixed Cloud Run cron CPU-freeze (sync=True), UTC/ICT drift, Firestore reserved IDs, yfinance dividend yield scaling, and POC60 NaN handling (65/65 tests passing)",
+            "Asset-Aware News & Mobile Flex UX: Google News RSS recency filters (when:3d/7d), word-boundary scoring, ISO-8601 tiebreaking, and 3-column LINE Flex cards with clipboard copy"
         ],
         "metrics": [
             {"label": "Asset Classes", "value": "5 Classes", "sub": "Stocks, Gold, Forex, BTC, Altcoins"},
             {"label": "FRED Macro Cache", "value": "2 req/day", "sub": "24h shared Firestore cache"},
-            {"label": "Automated Tests", "value": "64 Passed", "sub": "Risk math, cache, cron, providers"},
-            {"label": "Cloud Deployment", "value": "$0/mo Free Tier", "sub": "Cloud Run + Scheduler + Firestore"}
+            {"label": "Automated Tests", "value": "65 Passed", "sub": "12 root-cause fixes verified"},
+            {"label": "Cloud Deployment", "value": "Free Tier", "sub": "Cloud Run + Scheduler + Firestore"}
         ],
         "techStack": [
             "Python", "Flask", "Gunicorn", "Pydantic v2", "line-bot-sdk", "discord.py",
@@ -622,7 +650,7 @@ def build_legal_agent(llm: LLMClient, retriever: HybridRRFRetriever) -> StateGra
         ],
         "architecture": """
 +----------------------------------------------------------------------------------------------+
-|  Channels: LINE (/callback) · Web Chat · Discord Bot — one shared chat_service command layer |
+|  Channels: LINE (/callback) · Web Chat · Discord Bot (shared chat_service + direct LINE path)|
 +----------------------------------------------------------------------------------------------+
                  |
                  v
@@ -664,10 +692,10 @@ def build_legal_agent(llm: LLMClient, retriever: HybridRRFRetriever) -> StateGra
 +----------------------------------------------------------------------------------------------+
 """,
         "innovations": [
-            "**Independent Compliance Gate**: A dedicated Risk & Evidence Reviewer agent rejects unsupported claims, stale data (>15 min), and forbidden guarantee-language before any card reaches the user — decision support, never investment advice.",
-            "**LLM Never Does Math**: Every number originates from deterministic pandas services or real provider data; the LLM only interprets precomputed indicators, eliminating hallucinated prices.",
-            "**404 Self-Healing Provider Chain**: When a configured model disappears, the provider fetches the live /models list, picks the closest available model, and caches it — stale env config no longer breaks the chain.",
-            "**Triple-Layer Idempotency**: Instant ack + 30s press debounce + canonical-UUID X-Line-Retry-Key with report_deliveries checks means webhook redeliveries and job retries never produce duplicate AI calls or cards."
+            "**Deterministic Math First**: All prices, Wilder's RSI-14, VWAP20, POC60, ratios, and 1-2% position sizing run in Python/Pandas before LLM interpretation, framed explicitly as simulation rather than buy-now advice.",
+            "**Sync Cloud Run Cron Execution**: Running Cloud Scheduler /cron/trigger with sync=True inside the HTTP request (Gunicorn timeout 240s) prevents Cloud Run scale-to-zero from freezing background push threads.",
+            "**404 Self-Healing Provider Chain**: When a configured model disappears, the provider queries the live /models endpoint, selects the closest available model, and caches it so stale config never breaks the chain.",
+            "**Triple-Layer Idempotency**: 30s Firestore action_locks debounce + canonical-UUID X-Line-Retry-Key + report_deliveries state tracking prevent duplicate AI calls or LINE pushes."
         ],
         "codeSnippet": {
             "language": "python",
@@ -702,15 +730,15 @@ def build_legal_agent(llm: LLMClient, retriever: HybridRRFRetriever) -> StateGra
         "category": "genai-rag",
         "categoryLabel": "GenAI, LLMs & Retrieval",
         "badge": "Personal Project (Demo)",
-        "impact": "Local-first AI BI studio: MSSQL .bak -> DuckDB ETL (200K+ anonymized WIM rows), 71-column semantic view, Qwen3 14B NL2SQL, and Studio/Dashboard snapshot publishing",
-        "shortSummary": "Local-first AI BI studio (FastAPI, DuckDB, Ollama Qwen3 14B) with MSSQL .bak ETL, dual-mode Studio/Dashboard publishing, and zero-LLM CTE filter slicers.",
-        "fullDescription": "A privacy-first Business Intelligence studio started from an idea of letting customers present and summarize their own data as statistics through a local app, with both the database and the AI running on their own machine. IT teams (Studio) ingest SQLite, DuckDB, SQL Server .bak, CSV, and Excel datasets — including an MSSQL .bak-to-DuckDB ETL pipeline converting 200,000+ anonymized Weigh-In-Motion (WIM) records (~21.5 MB) into a 71-column zero-copy semantic view with 24-bit status bitmask decoding. A local Qwen3 14B model (Ollama) converts Thai or English questions into SQL, guarded by sqlglot AST validation (single read-only statement, row limit, PII column blocking/masking), hybrid schema retrieval (keyword + nomic-embed-text), and an 8,192-token context budget. IT authors publish frozen 3-state snapshots (draft/published/modified) to End-User Dashboards featuring AI-suggested filter slicers powered by zero-LLM CTE table-shadowing pushdown. Packaged as a Web App (FastAPI + React 19 + TypeScript + bundled ECharts) and Desktop Apps (C# .NET 8 Photino.NET and Python pywebview). Status: working demo, not yet deployed to production.",
+        "impact": "Local-first AI BI studio: MSSQL .bak -> DuckDB ETL (200K+ WIM rows), 72-column semantic view, 23 standard DOH WIM templates, interactive ER diagram, Qwen3 14B NL2SQL",
+        "shortSummary": "Local-first AI BI studio (FastAPI, React 19, DuckDB, Ollama Qwen3 14B) with 72-col WIM view, 23 standard templates, ER diagram, and zero-LLM CTE filter slicers.",
+        "fullDescription": "A 100% local, privacy-first Business Intelligence studio started from an idea of letting customers present and summarize their own data as statistics through a local app, with both the database and AI running on their own machine. IT teams (Studio) ingest SQLite, DuckDB, SQL Server .bak, CSV, and Excel datasets, including an MSSQL .bak-to-DuckDB ETL pipeline converting 200,000+ anonymized Weigh-In-Motion (WIM) records (~21.5 MB) into a 72-column zero-copy semantic view (v_wim_mapped) with paired axle weights/legal limits through axle 14 and 24-bit VRStatusCode bitmask decoding. Includes 23 Standard DOH WIM Report Templates supporting Direct SQL (<1s, zero hallucination) and AI Auto-Adapt, plus an interactive SVG/HTML ER Diagram tab (Crow's Foot connectors, auto-detected Star Schema and SQLite foreign keys, 1-click Auto Join). A local Qwen3 14B model (Ollama) converts Thai or English questions into SQL, guarded by sqlglot AST validation (single read-only SELECT, row limit, PII column blocking/masking), hybrid schema retrieval (keyword + nomic-embed-text), and an 8,192-token context budget. IT publishes 3-state versioned snapshots (draft/published/modified) to End-User Dashboards powered by zero-LLM CTE table-shadowing filter pushdown. Packaged as a Web App (FastAPI + React 19 + TypeScript + bundled Apache ECharts) and Desktop Apps (C# .NET 8 Photino.NET and Python pywebview). Status: working demo, not yet deployed to production.",
         "highlights": [
-            "100% Local Privacy-First Stack: Ollama (qwen3:14b, nomic-embed-text), DuckDB/SQLite, and bundled ECharts, so customer data never leaves the machine.",
-            "MSSQL .bak to DuckDB ETL & Semantic View: Converts 200,000+ anonymized WIM records (~21.5 MB) into a 71-column zero-copy bilingual view with 24-bit VRStatusCode bitmask decoding.",
-            "Dual-Mode Studio/Dashboard & CTE Filter Slicers: Separates IT authoring from end-user dashboards via 3-state snapshot versioning and zero-LLM CTE table-shadowing filter pushdown.",
-            "SQL Safety & Context Budgeting: sqlglot AST validation (read-only SELECT, row limit, PII masking) and hybrid schema retrieval within an 8,192-token KV-cache budget.",
-            "Web & Desktop Packaging: FastAPI + React 19 + TypeScript UI packaged for Web, C# (.NET 8 Photino.NET), and Python (pywebview)."
+            "100% Local Privacy-First Stack: Ollama (qwen3:14b, nomic-embed-text), DuckDB/SQLite, and bundled ECharts so customer data never leaves the machine.",
+            "MSSQL .bak to DuckDB ETL & 72-Col Semantic View: Converts 200,000+ anonymized WIM records (~21.5 MB) into v_wim_mapped with 14-axle legal limits and 24-bit VRStatusCode decoding.",
+            "23 Standard DOH WIM Report Templates: Direct SQL (<1s) on v_wim_mapped and AI Auto-Adapt on custom DBs with full TH/EN switching (110+ SQL aliases).",
+            "Dual-Mode Studio/Dashboard & CTE Filter Slicers: 3-state snapshot versioning and zero-LLM CTE table-shadowing filter pushdown plus Headless Chrome PDF export.",
+            "Interactive ER Diagram & SQL Safety: Crow's Foot ER canvas with 1-click Auto Join, sqlglot AST read-only/PII guardrails, and Web/C# Photino.NET/pywebview packaging."
         ],
         "techStack": [
             "Python", "FastAPI", "Ollama (Qwen3 14B)", "sqlglot", "DuckDB", "SQLite", "React 19", "TypeScript", "Apache ECharts", "C# (.NET 8)", "pywebview"
@@ -768,7 +796,7 @@ RESUME_DATA = {
         "website": "https://kwankhaosiva-repo.github.io/kwankhao-webcv/",
         "location": "Bangkok, Thailand"
     },
-    "summary": "AI Engineer experienced in building computer vision pipelines, RAG applications, and backend AI services in Python. Worked on edge CPU inference optimization (OpenVINO, ONNX), Thai/Lao OCR, and automated QA workflows across edge devices and Google Cloud.",
+    "summary": "AI Engineer experienced in designing and shipping computer vision pipelines, RAG applications, and backend AI services in Python. Focused on solving real operational constraints across edge CPUs and Google Cloud, from model selection and architecture design to automated validation.",
     "skills": {
         "programming": ["Python", "SQL", "Pandas", "NumPy", "MATLAB"],
         "computer_vision": [
@@ -781,11 +809,11 @@ RESUME_DATA = {
             "FastAPI", "REST APIs", "Docker", "Google Cloud Run", "MySQL", "DuckDB", "SQLite", "BigQuery", "Firestore"
         ],
         "data_automation": [
-            "Playwright", "PyTest", "Postman Collections", "Web Scraping"
+            "Playwright", "API Fuzzing", "Postman Collections", "ETL Pipelines", "GA4 / GSC APIs"
         ],
         "geospatial_3d": [
-            "Satellite Remote Sensing (NDVI / EVI)", "Drone Aerial Imagery", "LiDAR Analysis",
-            "Three.js 3D Web", "Open3D / Trimesh", "ESP32 BLE IoT"
+            "Satellite Remote Sensing (NDVI / EVI)", "Drone Aerial Imagery", "SICK TEMS 3D LiDAR",
+            "Three.js 3D Web", "Open3D / Trimesh", "QGIS"
         ]
     },
     "experience": [
@@ -795,10 +823,11 @@ RESUME_DATA = {
             "period": "Mar 2026 – Aug 2026",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Built and benchmarked a real-time edge AI pipeline for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, reaching 60+ FPS and sub-50ms latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.",
-                "Built an 8-profile multi-angle face enrollment system with desk location tracking to improve recognition stability, prototyped for a 100-employee attendance requirement (~34 minutes of manual HR check-in saved daily).",
-                "Built a Thai voice search service using Groq Whisper and Llama 3.3 to convert spoken queries into 25+ database filter parameters at ~2–3s end-to-end cloud latency.",
-                "Built a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, cutting the QA validation cycle from 3 hours to 30 minutes."
+                "Designed an edge-to-cloud workplace monitoring PoC for a 100-camera requirement, moving pose and face recognition (YOLO, ArcFace, OpenVINO) onto local CPUs to avoid cloud GPU costs; validated on 2 live cameras and 10 subjects using 8-angle enrollment.",
+                "Solved slow local speech recognition by moving Thai/English voice search to a cloud FastAPI service (Groq Whisper, Llama 3.3, Gemini fallback), mapping spoken queries into 42 structured search fields in ~2–3s.",
+                "Standardized unstructured real estate listings across 5 Firestore databases using 3 Cloud Run services, pairing Gemini Vision (room color, style, and cover-photo ranking) with deterministic fallback rules and image deduplication so the pipeline stayed reliable when AI calls failed.",
+                "Replaced slow manual regression testing with an automated Python API and MySQL audit suite covering 3 API versions (846–876 test calls) against local scoring rules, cutting validation time from 1–4 hours to 15–30 minutes.",
+                "Consolidated production MySQL logs, GA4, and Search Console into an automated daily analytics pipeline on Cloud Run and Firestore, adding session grouping and bot filtering (removing up to 84.6% Googlebot traffic on sampled days) to give executives clean funnel metrics."
             ]
         },
         {
@@ -807,10 +836,10 @@ RESUME_DATA = {
             "period": "Project engagements: Sep 2025 & Sep 2026 – Present",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Built a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to parse binary 3D LiDAR point clouds from SICK TEMS sensors and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), using compact storage (~20–50 KB/vehicle), SQLite WAL, and automated retention purging for GPU-less VMware hosts.",
-                "Built a Thai and Lao license plate recognition system using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.",
-                "Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S) at ~200ms per plate on CPU.",
-                "Developing a computer vision module to detect vehicles crossing or straddling lane markings from highway camera images."
+                "Architected a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to ingest binary 3D LiDAR streams from SICK TEMS hardware and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), keeping storage compact (~20–50 KB/vehicle) with SQLite WAL and automated purging for GPU-less VMware hosts.",
+                "Developed a Thai and Lao license plate recognition system in PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy across validation benchmarks.",
+                "Exported Lao recognition models to ONNX for integration into existing transportation software, and rebuilt the Thai pipeline on commercially permissive models to run at ~200ms per plate on standard CPUs.",
+                "Developing a highway camera module to detect vehicles crossing or straddling lane markings."
             ]
         },
         {
@@ -819,8 +848,8 @@ RESUME_DATA = {
             "period": "May 2024 – Jul 2024",
             "location": "Bangkok, Thailand",
             "achievements": [
-                "Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.",
-                "Trained Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield from multispectral and geospatial data."
+                "Applied YOLO and OpenCV to aerial drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.",
+                "Trained Random Forest and Gradient Boosting regression models in MATLAB to predict agricultural crop yield from multispectral and geospatial data."
             ]
         }
     ],
@@ -837,19 +866,19 @@ RESUME_DATA = {
             "name": "TeleBI: Local AI Business Intelligence Assistant",
             "type": "Personal Project (Demo) • Local-First AI",
             "period": "Dec 2026 – Present",
-            "bullet": "Built a local-only AI BI app (FastAPI, DuckDB, Ollama Qwen3 14B) that converts Thai or English questions into SQL dashboards over 200K+ anonymized Weigh-In-Motion records (MSSQL .bak-to-DuckDB ETL), with sqlglot read-only guardrails and cached SQL filter slicers so customer data never leaves the machine."
+            "bullet": "Designed a 100% local AI BI studio (FastAPI, React, DuckDB, Ollama Qwen3 14B) so organizations can query 200K+ Weigh-In-Motion records in Thai or English without sending data off-premise, adding read-only SQL validation, 23 standard report templates, and fast SQL-based dashboard filters."
         },
         {
-            "name": "Thai Legal Advisory Assistant (RagLaw)",
+            "name": "Thai Legal Advisory Assistant",
             "type": "Personal Project • Hybrid RAG & LLMs",
             "period": "Mar 2026 – Sep 2026",
-            "bullet": "Built a Thai legal RAG system indexing 660,000+ text vectors on Pinecone with hybrid retrieval (dense embeddings and BM25) to improve statutory search matching. Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run."
+            "bullet": "Built a multi-channel Thai legal RAG chatbot (Web, LINE, Discord, CLI) indexing 660,000+ statutory vectors on Pinecone within free-tier limits, combining colloquial query rewriting, hybrid search (dense vectors + Thai BM25), and 4-provider LLM failover on Cloud Run."
         },
         {
             "name": "Multi-Agent Financial Research Assistant",
             "type": "Personal Project • Multi-Asset AI & Cloud",
             "period": "Dec 2025 – Dec 2026",
-            "bullet": "Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover; added shared Firestore caching (down to 2 macro calls/day) and fixed production scheduler/data bugs (64 tests passing)."
+            "bullet": "Engineered a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on Cloud Run and Firestore that runs all technical indicators and 1–2% risk sizing in Python/Pandas before LLM interpretation, using shared API caching (2 macro calls/day) and 8-provider failover; verified with 65 automated tests."
         }
     ],
     "additional": [
@@ -891,9 +920,9 @@ def main():
             "totalProjects": len(ALL_PROJECTS),
             "companyProjectsCount": len(COMPANY_PROJECTS),
             "personalProjectsCount": len(PERSONAL_PROJECTS),
-            "ocrAccuracy": "81.80%",
-            "ragGrounding": "Hybrid RRF",
-            "sttLatency": "< 320ms"
+            "ocrAccuracy": "99.42%",
+            "ragGrounding": "660K+ Vectors",
+            "sttLatency": "~2-3s E2E"
         }
     }
 

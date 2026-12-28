@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kwankhao Sivasomboon — AI Engineer Portfolio &amp; WebCV</title>
-  <meta name="description" content="AI Engineer specializing in Edge Computer Vision (OpenVINO, ONNX, YOLO, ArcFace), Hybrid RAG (Pinecone, BM25, LangGraph), and High-Performance Backend Microservices.">
+  <title>Kwankhao Sivasomboon | AI Engineer Portfolio &amp; WebCV</title>
+  <meta name="description" content="AI Engineer specializing in Edge Computer Vision (OpenVINO, ONNX, YOLO, ArcFace), Hybrid RAG (Pinecone, BM25, LangGraph), Behavioral ETL, and FastAPI Microservices.">
   <meta name="author" content="Kwankhao Sivasomboon">
 
   <style>
@@ -683,7 +683,8 @@
           <span class="lbl">DOCX (1-Page)</span>
         </a>
         <button id="theme-btn" class="action-btn" aria-label="Toggle Theme">
-          <span id="theme-icon">☀️</span>
+          <svg id="theme-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="theme-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <span id="theme-text" class="lbl">Light</span>
         </button>
       </div>
@@ -727,14 +728,14 @@
       <!-- Telemetry Strip (Restrained, Monospace figures) -->
       <div class="telemetry-strip">
         <div class="telemetry-cell">
-          <div class="telemetry-val">&lt;95ms</div>
-          <div class="telemetry-label">CPU End-to-End Latency</div>
+          <div class="telemetry-val">~200ms</div>
+          <div class="telemetry-label">CPU LPR Latency</div>
           <div class="telemetry-spec">Thai/Lao LPR (ONNX 18)</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">60+ FPS</div>
-          <div class="telemetry-label">Edge Pose &amp; Re-ID</div>
-          <div class="telemetry-spec">OpenVINO FP16 (YOLO+ArcFace)</div>
+          <div class="telemetry-val">99.42%</div>
+          <div class="telemetry-label">LPR Char Recall</div>
+          <div class="telemetry-spec">5,990 crops · 98.80% prov</div>
         </div>
         <div class="telemetry-cell">
           <div class="telemetry-val">660K+</div>
@@ -742,14 +743,14 @@
           <div class="telemetry-spec">Pinecone Serverless RAG</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">92.5%</div>
-          <div class="telemetry-label">Province Accuracy</div>
-          <div class="telemetry-spec">1,872 Vehicle Plate Benchmark</div>
+          <div class="telemetry-val">200K+</div>
+          <div class="telemetry-label">WIM DuckDB Rows</div>
+          <div class="telemetry-spec">72-col view · 23 BI templates</div>
         </div>
         <div class="telemetry-cell">
-          <div class="telemetry-val">&lt;1.0s</div>
-          <div class="telemetry-label">Voice-to-Search Speed</div>
-          <div class="telemetry-spec">Groq Whisper + Llama 3.3</div>
+          <div class="telemetry-val">65 Tests</div>
+          <div class="telemetry-label">Multi-Asset Bot Suite</div>
+          <div class="telemetry-spec">Cloud Run + Firestore Cache</div>
         </div>
       </div>
     </section>
@@ -778,20 +779,20 @@
       </button>
       <div class="bar-body">
         <p class="lead-text">
-          AI Engineer with practical startup and personal project experience architecting, optimizing, and deploying production AI systems across Computer Vision, Generative AI / Hybrid RAG, and AI backend microservices. Proven ability to take models from research to deployment:
+          AI Engineer experienced in building computer vision pipelines, RAG applications, behavioral ETL systems, and backend AI services in Python across edge devices and Google Cloud:
         </p>
         <ul class="bullet-list">
           <li class="bullet-item">
-            <span class="bullet-bold">Hardware-Accelerated Edge Inference:</span> Quantized and compiled YOLOv11 and ArcFace using Intel OpenVINO FP16, delivering real-time pose tracking and identity matching at 60+ FPS on edge CPUs with sub-50ms latency.
+            <span class="bullet-bold">Edge Computer Vision &amp; 3D LiDAR:</span> Built Thai/Lao LPR pipelines in ONNX Runtime (~200ms/plate on CPU), SICK TEMS 3D LiDAR reconstruction services (~20–50 KB/vehicle in SQLite WAL), and YOLOv11n-Pose + ArcFace (OpenVINO FP16 / ONNX) workplace vision PoCs.
           </li>
           <li class="bullet-item">
-            <span class="bullet-bold">Hybrid Information Retrieval:</span> Indexed 660,000+ Thai legal vectors on Pinecone Serverless with custom hierarchical chunking (<code>thai_law_splitter</code>), dense multilingual embeddings, and sparse BM25 fused via Reciprocal Rank Fusion (RRF).
+            <span class="bullet-bold">Hybrid Information Retrieval:</span> Indexed 660,000+ Thai legal vectors (~1.93 GB) on Pinecone Serverless with custom statutory chunking (<code>thai_law_splitter</code>), query rewriting, and weighted RRF (0.7 dense MiniLM / 0.3 PyThaiNLP BM25).
           </li>
           <li class="bullet-item">
-            <span class="bullet-bold">Autonomous Multi-Agent Systems:</span> Engineered multi-agent equity research architectures using LangGraph with deterministic math calculation decoupling to eliminate hallucinations, and resilient 8-provider LLM failover routers.
+            <span class="bullet-bold">Local BI &amp; Multi-Asset AI Agents:</span> Built TeleBI (local DuckDB + Ollama Qwen3 14B over 200K+ WIM rows with 23 templates and <code>sqlglot</code> guardrails) and a serverless multi-asset research bot with deterministic Pandas risk math, shared Firestore caching, and 8-provider LLM failover (65 tests passing).
           </li>
           <li class="bullet-item">
-            <span class="bullet-bold">Cloud &amp; Microservices Engineering:</span> Packaged low-footprint Docker containers (reducing PyTorch image sizes from 2.5 GB to ~150 MB) and deployed serverless APIs on Google Cloud Run with secure MySQL SSH tunneling.
+            <span class="bullet-bold">Behavioral ETL, QA &amp; Cloud Services:</span> Built Cloud Run + Firestore analytics pipelines (AWS RDS MySQL via SSH bastion, GA4, GSC, OpenAI/Googlebot crawler filtering), two-phase API fuzzing suites (846–876 calls/run), and multilingual XML sitemap services.
           </li>
         </ul>
       </div>
@@ -808,7 +809,7 @@
           </div>
           <span class="bar-title">Selected Engineering Projects</span>
         </div>
-        <span class="bar-meta">3 Systems (Edge CV • Hybrid RAG • Multi-Agent)</span>
+        <span class="bar-meta">5 Systems (LPR • 3D LiDAR • Local BI • Hybrid RAG • Multi-Asset Bot)</span>
       </button>
       <div class="bar-body">
 
@@ -819,7 +820,7 @@
               <span class="entry-title">Thai &amp; Lao License Plate Recognition &amp; Traffic Safety Engine</span>
               <span class="entry-role">Project-Based • TELEWORK INTEGRATION COMPANY LIMITED</span>
             </div>
-            <span class="entry-date">Sep 2025 – Sep 2026</span>
+            <span class="entry-date">Sep 2025 &amp; Sep 2026 – Present</span>
           </div>
           <div class="entry-location">
             Transport-Sector Integration • TELEWORK INTEGRATION COMPANY LIMITED
@@ -827,70 +828,96 @@
 
           <div class="flow-schematic">
             <div class="flow-label">Pipeline Architecture</div>
-            Input Stream ➔ Rect Plate Detection (PicoDet-S) ➔ 4-Point Perspective Transform (MobileNetV3) ➔ Country Split (Thai / Lao) ➔ Char &amp; Prov Cls (MobileNetV2/V4) ➔ CTC OCR Fallback ➔ BEV Lane Engine
+            Input Stream -&gt; Rect Plate Detection (PicoDet-S) -&gt; 4-Point Perspective Transform (MobileNetV3) -&gt; Country Split (Thai / Lao) -&gt; Char &amp; Prov Cls (MobileNetV2/V4) -&gt; CTC OCR Fallback -&gt; BEV Lane Engine
           </div>
 
           <ul class="bullet-list">
             <li class="bullet-item">
-              <span class="bullet-bold">2-Stage Localization &amp; Permissive Stack:</span> Engineered 2-stage plate localization (PicoDet-S rectangular plate detection + MobileNetV3 4-corner perspective transform) and Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) in ONNX Opset 18, avoiding copyleft AGPL licensing constraints.
+              <span class="bullet-bold">2-Stage Localization &amp; Permissive Stack:</span> Built 2-stage plate localization (PicoDet-S rectangular plate detection + MobileNetV3 4-corner perspective transform) and Thai/Lao routing using commercially permissive models (Apache-2.0/MIT/BSD-3) in ONNX Opset 18, avoiding copyleft AGPL constraints.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Production Integration &amp; &le;200ms CPU Latency:</span> Deployed Lao LPR modules into existing transport-sector software and standardized the Thai pipeline on PicoDet-S; resolved train-serve parity (+5.8% province accuracy) at ~200ms full-pipeline CPU inference per plate (&lt;95ms per component).
+              <span class="bullet-bold">Production Integration &amp; &le;200ms CPU Latency:</span> Exported Lao LPR modules to ONNX for existing transport-sector software and standardized the Thai pipeline on PicoDet-S; resolved train-serve parity (+5.8% province accuracy) at ~200ms full-pipeline CPU inference per plate.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Multi-Country Accuracy Benchmark:</span> Benchmarked across 8,296 validation crops, achieving 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% combined province classification accuracy (2,306 crops across 77 Thai and 19 Lao provinces); achieves 86.40% single-frame whole-plate match on 1,872 unseen real vehicle plates, scaling to &gt;95.5% via 3–5 frame temporal consensus voting.
+              <span class="bullet-bold">Multi-Country Accuracy Benchmark:</span> Benchmarked across 8,296 validation crops, achieving 99.42% combined character recall (Top-1, 5,990 crops) and 98.80% combined province accuracy (2,306 crops across 77 Thai and 19 Lao provinces); 86.40% single-frame whole-plate match on 1,872 unseen plates (&gt;95.5% via 3–5 frame consensus).
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">BEV Lane-Straddling Engine (In Development):</span> Developing a 4-point homography lane-straddling detection engine (<code>lane_engine.py</code>) for production deployment using 3.5m &times; 35m corridor calibration on a Bird's Eye View radar plane.
+              <span class="bullet-bold">BEV Lane-Straddling Engine (In Development):</span> Developing a 4-point homography lane-straddling detection engine (<code>lane_engine.py</code>) using 3.5m &times; 35m corridor calibration on a Bird's Eye View radar plane.
             </li>
           </ul>
-
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Benchmark Metric</th>
-                <th>Result</th>
-                <th>Test Scope</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Character Recall (Top-1)</td>
-                <td><strong>99.42%</strong></td>
-                <td>Combined Thai &amp; Lao (5,990 validation crops)</td>
-              </tr>
-              <tr>
-                <td>Province Accuracy</td>
-                <td><strong>98.80%</strong></td>
-                <td>Combined 77 Thai + 19 Lao provinces (2,306 crops)</td>
-              </tr>
-              <tr>
-                <td>Single-Frame Whole-Plate</td>
-                <td><strong>86.40%</strong></td>
-                <td>1,872 unseen real vehicle plates (Exact match)</td>
-              </tr>
-              <tr>
-                <td>Temporal Consensus Match</td>
-                <td><strong>&gt;95.5%</strong></td>
-                <td>3–5 frame tracklet consensus voting</td>
-              </tr>
-              <tr>
-                <td>CPU Latency (Serve Path)</td>
-                <td><strong>~75–95ms</strong></td>
-                <td>Standard CPU edge thread (ONNX Opset 18)</td>
-              </tr>
-            </tbody>
-          </table>
 
           <div class="badge-wrap">
             <span class="badge-chip active">ONNX Runtime (Opset 18)</span>
             <span class="badge-chip active">PicoDet-S (Apache-2.0)</span>
-            <span class="badge-chip">LibreDFINE (MIT)</span>
-            <span class="badge-chip">MobileNetV4</span>
+            <span class="badge-chip">MobileNetV2/V3/V4</span>
             <span class="badge-chip">BEV Homography</span>
             <span class="badge-chip">FastAPI</span>
             <span class="badge-chip">Google BigQuery</span>
             <span class="badge-chip">GCP Cloud Run</span>
+          </div>
+        </div>
+
+        <!-- Project 1B: SICK TEMS 3D LiDAR -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">SICK TEMS 3D LiDAR Vehicle Reconstruction &amp; Integration Platform</span>
+              <span class="entry-role">Project-Based • TELEWORK INTEGRATION COMPANY LIMITED</span>
+            </div>
+            <span class="entry-date">Sep 2026 – Present</span>
+          </div>
+          <div class="entry-location">
+            Transport-Sector Edge Software • Local Windows Service &amp; Desktop App
+          </div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Binary Stream Ingestion &amp; 3D Mesh:</span> Built a local Windows Background Service and WPF/WebView2 Desktop App (.NET 8/C# and Python, AI-assisted, plus Pure ES5 Three.js legacy converter) parsing SICK TEMS binary point clouds and reconstructing 3D meshes via direct scanline stitching with Flat Face Normals.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">Edge Storage &amp; Non-Blocking JSON Forwarding:</span> Persists ~20–50 KB raw <code>.data</code> files + GDI+ JPEG thumbnails in SQLite WAL with automated retention purging and on-demand <code>.glb</code>/JSON v1.1 generation, forwarding via <code>Channel&lt;string&gt;</code> to 6 downstream systems (weighing, speed, lane, axle, classification, LPR) on GPU-less VMware hosts.
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">C# (.NET 8)</span>
+            <span class="badge-chip active">WPF + WebView2</span>
+            <span class="badge-chip">Three.js</span>
+            <span class="badge-chip">SQLite WAL</span>
+            <span class="badge-chip">glTF 2.0 (.glb)</span>
+            <span class="badge-chip">Python</span>
+          </div>
+        </div>
+
+        <!-- Project 1C: TeleBI -->
+        <div class="entry-block">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">TeleBI: Local Privacy-First AI Business Intelligence Studio</span>
+              <span class="entry-role">Personal Project (Demo) • Local-First AI &amp; DuckDB</span>
+            </div>
+            <span class="entry-date">Dec 2026 – Present</span>
+          </div>
+          <div class="entry-location">
+            Personal Demo (100% Local Offline Stack)
+          </div>
+
+          <ul class="bullet-list">
+            <li class="bullet-item">
+              <span class="bullet-bold">Local NL2SQL &amp; Studio/Dashboard Versioning:</span> Built a local-only BI studio (React 19, TypeScript, FastAPI, bundled ECharts, Ollama Qwen3 14B) separating IT authoring (<code>Studio</code>) from end-user <code>Dashboard</code> views via 3-state snapshot versioning, zero-LLM CTE filter slicers, and <code>sqlglot</code> read-only/PII guardrails.
+            </li>
+            <li class="bullet-item">
+              <span class="bullet-bold">MSSQL .bak ETL, 23 Templates &amp; ER Diagram:</span> Built an MSSQL <code>.bak</code>-to-DuckDB ETL converting 200K+ anonymized Weigh-In-Motion records (~21.5 MB) into a 72-column bilingual view (<code>v_wim_mapped</code>) with 23 standard DOH WIM templates, interactive Crow's Foot ER diagrams, and C# Photino.NET / Python pywebview desktop builds.
+            </li>
+          </ul>
+
+          <div class="badge-wrap">
+            <span class="badge-chip active">Ollama (Qwen3 14B)</span>
+            <span class="badge-chip active">DuckDB / SQLite</span>
+            <span class="badge-chip">sqlglot AST</span>
+            <span class="badge-chip">React 19 / TS</span>
+            <span class="badge-chip">FastAPI</span>
+            <span class="badge-chip">Apache ECharts</span>
           </div>
         </div>
 
@@ -904,33 +931,29 @@
             <span class="entry-date">Mar 2026 – Sep 2026</span>
           </div>
           <div class="entry-location">
-            Personal Project • <a href="https://github.com/kwankhaosiva-repo/RagLaw" target="_blank" rel="noopener">GitHub Repository</a>
+            Personal Project • <a href="https://github.com/kwankhaosiva-repo/RAG_Local_Law-old" target="_blank" rel="noopener">GitHub Repository</a>
           </div>
 
           <div class="flow-schematic">
             <div class="flow-label">Retrieval Architecture</div>
-            Corpus (660K+ vectors) ➔ Hierarchical Regex Chunking ➔ Hybrid Search (Dense Embeddings + Sparse BM25) ➔ Reciprocal Rank Fusion (RRF) ➔ Statutory Article Overrides ➔ Multi-LLM Router
+            Corpus (660K+ vectors) -&gt; thai_law_splitter -&gt; Query Transform -&gt; Weighted RRF (0.7 MiniLM + 0.3 PyThaiNLP BM25) -&gt; 4-Provider LLM Failover
           </div>
 
           <ul class="bullet-list">
             <li class="bullet-item">
-              <span class="bullet-bold">Large-Scale Vector Database:</span> Built production-ready Thai legal RAG system indexing 660,000+ legal text vectors (Supreme Court precedent rulings, Civil/Commercial Code, Criminal Code) on Pinecone Serverless.
+              <span class="bullet-bold">Multi-Channel Vector Search:</span> Built a multi-channel Thai legal RAG system (Web, LINE in-request webhook, Discord, OpenClaw, CLI) indexing 660,000+ vectors (~1.93 GB) on Pinecone Serverless with weekly Ratchakitcha PDF crawling and SHA-256 deduplication.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Hierarchical Regex Chunking:</span> Engineered custom hierarchical legal chunker (<code>thai_law_splitter</code>) using regex patterns to parse and preserve statutory section, paragraph, and subsection boundaries with automatic metadata injection.
-            </li>
-            <li class="bullet-item">
-              <span class="bullet-bold">Hybrid Retrieval &amp; Multi-LLM Router:</span> Designed hybrid search combining dense multilingual embeddings and sparse BM25, re-ranked via Reciprocal Rank Fusion (RRF) with statutory article trigger overrides to eliminate false positives; orchestrated multi-LLM failover routing across 4 providers.
+              <span class="bullet-bold">Weighted Hybrid RRF &amp; Failover:</span> Built a regex statutory chunker (<code>thai_law_splitter</code>), colloquial-to-statutory query rewriting, weighted RRF (0.7 vector / 0.3 Thai BM25), and 4-provider LLM failover on GCP Cloud Run (12 unit tests passing).
             </li>
           </ul>
 
           <div class="badge-wrap">
             <span class="badge-chip active">Pinecone Serverless</span>
-            <span class="badge-chip active">Hybrid RAG</span>
-            <span class="badge-chip">Reciprocal Rank Fusion</span>
-            <span class="badge-chip">BM25</span>
+            <span class="badge-chip active">Weighted RRF (0.7/0.3)</span>
+            <span class="badge-chip">PyThaiNLP BM25</span>
             <span class="badge-chip">LangGraph</span>
-            <span class="badge-chip">Multi-LLM Router</span>
+            <span class="badge-chip">Multi-LLM Failover</span>
             <span class="badge-chip">FastAPI</span>
             <span class="badge-chip">GCP Cloud Run</span>
           </div>
@@ -951,18 +974,15 @@
 
           <div class="flow-schematic">
             <div class="flow-label">Multi-Asset Pipeline</div>
-            Cloud Scheduler / LINE -&gt; Shared Firestore Cache (FRED / CoinGecko / DefiLlama / Finnhub) -&gt; Deterministic Risk Math -&gt; LLM Failover -&gt; LINE Flex Card
+            Cloud Scheduler / LINE -&gt; Shared Firestore Cache (FRED / CoinGecko / DefiLlama / Finnhub) -&gt; Deterministic Risk Math (RSI/VWAP20/POC60) -&gt; 8-Provider LLM Failover -&gt; LINE Flex Card
           </div>
 
           <ul class="bullet-list">
             <li class="bullet-item">
-              <span class="bullet-bold">Multi-Asset Framework &amp; Deterministic Risk Math:</span> Built a serverless research bot covering Stocks, Gold, Forex, BTC, and Altcoins on GCP Cloud Run, Cloud Scheduler, and Firestore, computing Wilder's RSI, annualized log-return volatility, RVOL, and 1–2% risk-based position sizing (fractional units for crypto/gold/forex) in pure Pandas.
+              <span class="bullet-bold">Multi-Asset Framework &amp; Deterministic Risk Math:</span> Built a serverless research bot covering Stocks, Gold, Forex, BTC, and Altcoins on GCP Cloud Run, Cloud Scheduler, and Firestore, computing Wilder's RSI, annualized log-return volatility, RVOL, VWAP20, POC60, and 1–2% fractional position sizing in pure Pandas.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Shared Firestore Caching:</span> Added global caching across users to stay within free API limits (FRED macro 24h at 2 calls/day, CoinGecko/DefiLlama 6h, Finnhub 2h, market snapshots 15m).
-            </li>
-            <li class="bullet-item">
-              <span class="bullet-bold">Production Debugging &amp; Verification:</span> Resolved Cloud Run cron CPU-freeze (sync=True), UTC/ICT timezone drift, Firestore reserved doc IDs, yfinance 100x dividend yield scaling, and multi-stock digest crashes, verified by 64 automated tests.
+              <span class="bullet-bold">Shared Firestore Caching &amp; 12 Bug Fixes:</span> Added shared caching (FRED 24h at 2 calls/day, CoinGecko/DefiLlama 6h, Finnhub 2h, snapshots 15m) and fixed 12 production bugs (Cloud Run cron CPU-freeze, UTC/ICT drift, Firestore reserved IDs, yfinance dividend scaling, POC60 NaN handling), verified by 65 automated tests.
             </li>
           </ul>
 
@@ -970,9 +990,9 @@
             <span class="badge-chip active">Python / Pandas</span>
             <span class="badge-chip active">Shared Firestore Cache</span>
             <span class="badge-chip">FRED / CoinGecko / DefiLlama</span>
-            <span class="badge-chip">Multi-LLM Failover</span>
+            <span class="badge-chip">8-Provider LLM Failover</span>
             <span class="badge-chip">Cloud Run + Scheduler</span>
-            <span class="badge-chip">64 Tests</span>
+            <span class="badge-chip">65 Tests</span>
           </div>
         </div>
 
@@ -1007,19 +1027,19 @@
 
           <ul class="bullet-list">
             <li class="bullet-item">
-              <span class="bullet-bold">Edge Vision &amp; Biometric Platform (StaffLenz AI):</span> Architected a hybrid edge-to-cloud workplace intelligence platform connecting multi-stream RTSP CCTV cameras (Tapo/Hikvision), running 17-keypoint skeleton pose estimation (YOLOv11n-Pose) and 512D ArcFace biometric identification quantized via Intel OpenVINO 2025 FP16. Achieved 60+ FPS real-time tracking on edge CPUs with sub-50ms inference latency and zero cloud GPU costs.
+              <span class="bullet-bold">Edge Vision &amp; Biometric PoC (StaffLenz AI):</span> Built an edge-to-cloud workplace monitoring PoC targeting 100 cameras/workers, validated on 2 live cameras (USB and RTSP) and 10 subjects (8 reference photos each) using YOLOv11n-Pose (Intel OpenVINO FP16), InsightFace ArcFace (512D ONNX, replacing dlib 128D), ByteTrack, EMA smoothing, <code>supervision.PolygonZone</code> desk tracking, FastAPI, Firestore, Cloud Run, and a 1-click Ngrok stream bridge.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Biometric Stability &amp; Dynamic Spatial Zoning:</span> Engineered an 8-profile multi-angle face enrollment wizard (Frontal, ±30° Profiles, Downward Tilt) and cosine similarity indexing with dynamic thresholding (0.35–0.40) and head-pose angle filtering (Yaw/Pitch/Roll) to eliminate identity drift. Implemented dynamic ray-casting polygon desk zoning to detect workstation occupancy, fatigue/sleep episodes, and unauthorized seating ("Wrong Desk").
+              <span class="bullet-bold">Thai/EN Voice Search Microservice:</span> Built an async Cloud Run service (1 vCPU / 512Mi, deferred lazy init) with in-memory FFmpeg remux/transcoding, Groq Whisper-large-v3, Llama 3.3 70B JSON mode (Gemini 2.5 Flash REST fallback), bundled reference CSVs (1,937 rows), and hierarchical <code>difflib</code> fuzzy normalization mapping speech into 42 search fields in ~2–3s.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Voice-to-Parameter Ingestion Pipeline:</span> Developed an asynchronous query ingestion pipeline utilizing in-memory FFmpeg stream transcoding (ADTS/AAC to M4A/WAV), low-latency Groq Whisper-large-v3 (&lt;1s Thai STT), and dual-LLM extraction (Groq Llama 3.3 70B JSON mode &lt;0.5s with Google Gemini 2.5 Flash fallback), mapping unstructured speech into 25+ database filters with ~2–3s end-to-end cloud latency and replacing manual form filtering.
+              <span class="bullet-bold">Behavioral Analytics ETL &amp; Executive BI:</span> Built a daily Cloud Run + Cloud Scheduler pipeline ingesting AWS RDS MySQL <code>api_logs</code> (via EC2 SSH bastion), GA4, and GSC into <code>zlib</code>-compressed Firestore summaries, with 30-minute sessionization, 5-second burst merge, DataFrame slimming, and OpenAI/search-crawler filtering (removing up to 84.6% Googlebot noise on sampled days).
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Automated QA &amp; Multi-Source ETL Ingestion:</span> Built a multi-agent testing framework using Playwright, Gemini Vision coordinate estimation, and secure SSH tunneling to audit production compatibility scoring against a local Python reference engine; automated multi-channel data ingestion pipelines with TLS emulation (<code>curl_cffi</code>) and Gemini multimodal room style classification (14-color HSL segmentation).
+              <span class="bullet-bold">Two-Phase API Fuzzing &amp; MySQL QA Auditing:</span> Built a Python QA suite validating 3 compatibility API versions across 846–876 calls against preprod MySQL (via SSH tunnel) and local Numerology/Feng Shui scoring math, cutting manual regression checks from 1–4 hours to 15–30 minutes after pivoting from experimental Gemini/Playwright Flutter Web automation.
             </li>
             <li class="bullet-item">
-              <span class="bullet-bold">Production DevOps &amp; Container Footprint:</span> Constructed multi-stage Docker builds utilizing CPU-optimized PyTorch wheels, slashing container image footprint from 2.5 GB to ~150 MB and CI/CD build times from 15 minutes to ~1.5 minutes. Deployed serverless APIs to Google Cloud Run with Cloud Firestore caching and Server-Sent Events (SSE).
+              <span class="bullet-bold">Multi-Source ETL, Visual AI &amp; SEO Sitemaps:</span> Deployed 3 Cloud Run microservices across 5 Firestore DBs using <code>curl_cffi</code> TLS emulation, a 4-hour cookie heartbeat daemon, hybrid Gemini/rule-based normalization (989 rules), True Color V3 (14 colors, 76/24 weighting), Smart Image Ranking, 512px AVIF/pHash optimization, and a Firestore-cached multilingual XML sitemap service (1,000 URLs/page, 30+ pages indexed in GSC).
             </li>
           </ul>
 
@@ -1168,9 +1188,6 @@
             <span class="entry-date">2021 – 2025</span>
           </div>
           <div class="entry-location">Bangkok, Thailand</div>
-          <p class="lead-text" style="margin: 6px 0 0;">
-            <strong>Relevant Coursework:</strong> Artificial Intelligence for Engineers, Geospatial Data Science and Analysis, Numerical Methods, Spatial Database Systems, Photogrammetry &amp; Remote Sensing
-          </p>
         </div>
 
         <div class="entry-block" style="border-top: 1px solid var(--border);">
@@ -1203,7 +1220,7 @@
 ---
 
 ## Professional Summary
-AI Engineer experienced in building computer vision pipelines, RAG applications, and backend AI services in Python. Worked on edge CPU inference optimization (OpenVINO, ONNX), Thai/Lao OCR, and automated QA workflows across edge devices and Google Cloud.
+AI Engineer experienced in designing and shipping computer vision pipelines, RAG applications, and backend AI services in Python. Focused on solving real operational constraints across edge CPUs and Google Cloud, from model selection and architecture design to automated validation.
 
 ---
 
@@ -1219,15 +1236,15 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **Yourhome Platform** | AI Engineer  
 *Bangkok, Thailand* • *Mar 2026 – Aug 2026*
-- Built and benchmarked a real-time edge AI pipeline for person detection and face recognition using YOLOv11-Pose, ArcFace, and OpenVINO, reaching 60+ FPS and sub-50ms latency on edge CPUs with projected cloud GPU savings of $750–$1,260/month at a 100-camera scale.
-- Built an 8-profile multi-angle face enrollment system with desk location tracking to improve recognition stability, prototyped for a 100-employee attendance requirement (~34 minutes of manual HR check-in saved daily).
-- Built a Thai voice search service using Groq Whisper and Llama 3.3 to convert spoken queries into 25+ database filter parameters at ~2–3s end-to-end cloud latency.
-- Built a Python and Playwright testing framework to validate MySQL records across ~1,000 test cases, cutting the QA validation cycle from 3 hours to 30 minutes.
+- Designed an edge-to-cloud workplace monitoring PoC for a 100-camera requirement, moving pose and face recognition (YOLO, ArcFace, OpenVINO) onto local CPUs to avoid cloud GPU costs; validated on 2 live cameras and 10 subjects using 8-angle enrollment.
+- Solved slow local speech recognition by moving Thai/English voice search to a cloud FastAPI service (Groq Whisper, Llama 3.3, Gemini fallback), mapping spoken queries into 42 structured search fields in ~2–3s.
+- Standardized unstructured real estate listings across 5 Firestore databases using 3 Cloud Run services, pairing Gemini Vision (room color, style, and cover-photo ranking) with deterministic fallback rules and image deduplication so the pipeline stayed reliable when AI calls failed.
+- Replaced slow manual regression testing with an automated Python API and MySQL audit suite covering 3 API versions (846–876 test calls) against local scoring rules, cutting validation time from 1–4 hours to 15–30 minutes.
 
 ### **Sky Visual Imaging Venture (SKYVIV)** | AI &amp; Geospatial Intern  
 *Bangkok, Thailand* • *May 2024 – Jul 2024*
-- Applied YOLO and OpenCV to drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
-- Trained Random Forest and Gradient Boosting regression models in MATLAB to predict crop yield from multispectral and geospatial data.
+- Applied YOLO and OpenCV to aerial drone imagery for structural crack detection in pipe inspection, and processed LiDAR data for 3D modeling workflows.
+- Trained Random Forest and Gradient Boosting regression models in MATLAB to predict agricultural crop yield from multispectral and geospatial data.
 
 ---
 
@@ -1235,27 +1252,26 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
 
 ### **TELEWORK INTEGRATION COMPANY LIMITED** | AI Engineer (Project-based)  
 *Bangkok, Thailand* • *Project engagements: Sep 2025 &amp; Sep 2026 – Present*
-- Built a Thai and Lao license plate recognition system using PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy.
-- Exported Lao LPR models to ONNX for integration into existing transportation software and optimized a commercially permissive Thai pipeline (PicoDet-S) at ~200ms per plate on CPU.
-- Developing a computer vision module to detect vehicles crossing or straddling lane markings from highway camera images.
-- Built a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to parse binary 3D LiDAR point clouds from SICK TEMS sensors and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), using compact storage (~20–50 KB/vehicle), SQLite WAL, and automated retention purging for GPU-less VMware hosts.
+- Developed a Thai and Lao license plate recognition system in PyTorch, OpenCV, and ONNX Runtime, achieving 99.42% character recall and 98.80% province accuracy across validation benchmarks.
+- Exported Lao recognition models to ONNX for integration into existing transportation software, and rebuilt the Thai pipeline on commercially permissive models to run at ~200ms per plate on standard CPUs.
+- Developing a highway camera module to detect vehicles crossing or straddling lane markings.
+- Architected a local Windows service and desktop app (.NET 8/C# and Python, AI-assisted) to ingest binary 3D LiDAR streams from SICK TEMS hardware and forward JSON telemetry to 6 downstream transport systems (weighing, speed, lane, axle, classification, LPR), keeping storage compact (~20–50 KB/vehicle) with SQLite WAL and automated purging for GPU-less VMware hosts.
 
 ---
 
 ## Selected Engineering Projects
 
 ### **TeleBI: Local AI Business Intelligence Assistant** | *Personal Project (Demo) • Dec 2026 – Present*  
-- Built a local-only AI BI app (FastAPI, DuckDB, Ollama Qwen3 14B) that converts Thai or English questions into SQL dashboards over 200K+ anonymized Weigh-In-Motion records (MSSQL `.bak`-to-DuckDB ETL), with `sqlglot` read-only guardrails and cached SQL filter slicers so customer data never leaves the machine.
+- Designed a 100% local AI BI studio (FastAPI, React, DuckDB, Ollama Qwen3 14B) so organizations can query 200K+ Weigh-In-Motion records in Thai or English without sending data off-premise, adding read-only SQL validation, 23 standard report templates, and fast SQL-based dashboard filters.
 
-### **Thai Legal Advisory Assistant (RagLaw)** | *Personal Project • Hybrid RAG &amp; LLMs*  
+### **Thai Legal Advisory Assistant** | *Personal Project • Hybrid RAG &amp; LLMs*  
 *Mar 2026 – Sep 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/RAG_Local_Law-old)
-- Built a Thai legal RAG system indexing 660,000+ text vectors on Pinecone with hybrid retrieval (dense embeddings and BM25) to improve statutory search matching.
-- Implemented a LangGraph workflow with document relevance checks and multi-LLM fallback across 4 cloud providers, deployed on GCP Cloud Run.
+- Built a multi-channel Thai legal RAG chatbot (Web, LINE, Discord, CLI) indexing 660,000+ statutory vectors on Pinecone within free-tier limits, combining colloquial query rewriting and hybrid search (dense vectors + Thai BM25) to reduce wrong citations.
+- Added a LangGraph workflow with multi-provider LLM failover across 4 providers, weekly Royal Gazette ingestion, and Cloud Run deployment to keep responses grounded and available under rate limits.
 
 ### **Multi-Agent Financial Research Assistant** | *Personal Project • Multi-Asset AI &amp; Cloud*  
 *Dec 2025 – Dec 2026* • [GitHub Repository](https://github.com/kwankhaosiva-repo/SM_Stock_AIAgent-old)
-- Built a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on GCP Cloud Run and Firestore using deterministic Pandas math, 1–2% risk sizing, and multi-provider LLM failover.
-- Added shared Firestore caching to stay within free API limits (down to 2 macro calls/day) and fixed production scheduler and data bugs, verified by 64 automated tests.
+- Engineered a serverless multi-asset research bot (Stocks, Gold, Forex, Crypto) on Cloud Run and Firestore that runs all technical indicators and 1–2% risk sizing in Python/Pandas before LLM interpretation, using shared API caching (2 macro calls/day) and 8-provider failover; verified with 65 automated tests.
 
 ---
 
@@ -1270,17 +1286,20 @@ AI Engineer experienced in building computer vision pipelines, RAG applications,
   <script>
     // Theme Management (Carbon Dark & Swiss Paper Light)
     const themeBtn = document.getElementById('theme-btn');
-    const themeIcon = document.getElementById('theme-icon');
+    const themeIconSun = document.getElementById('theme-icon-sun');
+    const themeIconMoon = document.getElementById('theme-icon-moon');
     const themeText = document.getElementById('theme-text');
 
     function setTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('cv_workbench_theme', theme);
       if (theme === 'light') {
-        themeIcon.textContent = '🌙';
+        themeIconSun.style.display = 'none';
+        themeIconMoon.style.display = 'inline';
         themeText.textContent = 'Dark';
       } else {
-        themeIcon.textContent = '☀️';
+        themeIconSun.style.display = 'inline';
+        themeIconMoon.style.display = 'none';
         themeText.textContent = 'Light';
       }
     }
